@@ -8,6 +8,7 @@ const punkte = t.slice(t.indexOf('class="hinweis"')).split('</ul>')[0].match(/<l
 const lies = fs.readFileSync(new URL('./README.md', import.meta.url), 'utf8').replace(/\*\*/g, '');
 pruefe(punkte.length >= 5 && punkte.every(p => lies.includes(p)), `alle ${punkte.length} Hinweise stehen auch in der README`);
 pruefe([...lies.matchAll(/\]\((bilder\/[^)]+)\)/g)].every(m => fs.existsSync(new URL('./' + m[1], import.meta.url))), 'Bilder der README vorhanden');
+pruefe(/href="https:[^"]+\/impressum"/.test(t) && /href="https:[^"]+\/datenschutz"/.test(t), 'Impressum und Datenschutz verlinkt');
 pruefe(!/EMPFEHLUNG|Empfehlung für das/.test(t), 'keine Anbieterempfehlung');
 pruefe(!/<(script|link|img|iframe)[^>]+(src|href)=/.test(t) && !/url\(\s*["']?https?:|@import|fetch\(/.test(t), 'lädt nichts von fremden Servern');
 const js = s.slice(s.lastIndexOf('<script>') + 8, s.lastIndexOf('</script>')), kern = js.slice(0, js.indexOf('// ---------- Oberfläche'));

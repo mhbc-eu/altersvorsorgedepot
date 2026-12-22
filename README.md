@@ -2,6 +2,8 @@
 
 Förderung, Kosten und Auszahlung des Altersvorsorgedepots einfach erklärt, mit Rechner und sechs Beispielen. Eine einzelne HTML-Datei, die auch ohne Internet im Browser läuft.
 
+**➜ [Direkt im Browser öffnen](https://mhbc-eu.github.io/altersvorsorgedepot/)** (auch am Handy, ohne Herunterladen)
+
 > [!IMPORTANT]
 > **Bitte zuerst lesen**
 >
@@ -32,3 +34,5 @@ Es ist keine Installation und kein Konto nötig. Eingaben im Rechner bleiben nur
 ## Quellen und Schriften
 
 Die Quellen stehen am Ende der Seite. Eingebettete Schriften: Schibsted Grotesk und Source Sans 3, SIL Open Font License 1.1.
+
+[Impressum](https://www.mhbc.eu/impressum) · [Datenschutz](https://www.mhbc.eu/datenschutz)
