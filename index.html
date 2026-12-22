@@ -205,6 +205,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
 #mix{display:grid;gap:.4rem}#t-mix{font-size:.98rem}#t-mix td:last-child{font-weight:600}#t-mix th.n,#t-mix td.n{white-space:normal}
 #eigen{margin-top:.75rem}#eigen h4{margin:0;font:600 1.05rem/1.2 var(--disp)}.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.85rem 1rem;align-items:end}
 .knoepfe{display:flex;flex-wrap:wrap;gap:.6rem 1rem}.knoepfe .use{width:auto;padding-inline:1.25rem;background:var(--accent);color:var(--on-accent)}
+.wege{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}#e-weg-wahl{justify-self:start}
 .aendern{font:500 .94rem/1.3 var(--body);color:var(--accent);background:none;border:0;padding:.3rem .2rem;min-height:32px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .pick{font:500 1rem/1.3 var(--body);color:var(--fg);background:none;border:0;padding:.3rem 0;min-height:32px;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--form-line);text-underline-offset:4px}
 .cmp tr.on{background:var(--form)}.cmp tr.on .pick{font-weight:600;text-decoration:none}
@@ -289,12 +290,12 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
         <div class="seg voll" id="kombi" role="group" aria-label="Anzahl der Verträge"><button type="button" data-k="0">Ein Vertrag</button><div class="zwei"><button type="button" data-k="1">Zwei Verträge</button><a href="#zwei-vertraege">Was heißt das?</a></div></div>
         <div class="vertrag"><h4 id="v1" hidden>Vertrag 1</h4>
           <div class="f"><label for="anlage">Anlageform</label><select id="anlage"><option value="gleit">Standarddepot</option><option value="eigen">Freies Depot</option><option value="man">Gemanagtes Depot</option><option value="g80">Garantieprodukt 80 %</option><option value="g100">Garantieprodukt 100 %</option></select><span class="hint" id="h-anlage"></span></div>
-          <div class="f"><label for="anbieter">Anbieter</label><select id="anbieter"></select><span class="hint" id="h-anbieter"></span><span class="hint"><a href="#eigen" id="zu-eigen">Kosten ändern oder Anbieter hinzufügen</a></span></div>
+          <div class="f"><div><label for="anbieter">Anbieter</label> <span class="hint">(<a href="#anbieter-vergleich" id="zu-liste">zu den Anbietern</a>)</span></div><select id="anbieter"></select><span class="hint" id="h-anbieter"></span><span class="hint wege"><a href="#eigen" id="zu-aendern" hidden>Kosten ändern</a><a href="#eigen" id="zu-neu">Anbieter hinzufügen</a></span></div>
           <div class="f"><div class="row"><label for="aktien">Aktienanteil</label><output id="o-aktien" for="aktien"></output></div><input id="aktien" type="range" min="0" max="100" step="5"><span class="hint" id="h-aktien"></span></div>
         </div>
         <div class="vertrag" id="vertrag2" hidden><h4>Vertrag 2</h4>
           <div class="f"><label for="anlage2">Anlageform</label><select id="anlage2"><option value="gleit">Standarddepot</option><option value="eigen">Freies Depot</option><option value="man">Gemanagtes Depot</option><option value="g80">Garantieprodukt 80 %</option><option value="g100">Garantieprodukt 100 %</option></select><span class="hint" id="h-anlage2"></span></div>
-          <div class="f"><label for="anbieter2">Anbieter</label><select id="anbieter2"></select><span class="hint" id="h-anbieter2"></span><span class="hint"><a href="#eigen" id="zu-eigen2">Kosten ändern oder Anbieter hinzufügen</a></span></div>
+          <div class="f"><div><label for="anbieter2">Anbieter</label> <span class="hint">(<a href="#anbieter-vergleich" id="zu-liste2">zu den Anbietern</a>)</span></div><select id="anbieter2"></select><span class="hint" id="h-anbieter2"></span><span class="hint wege"><a href="#eigen" id="zu-aendern2" hidden>Kosten ändern</a><a href="#eigen" id="zu-neu2">Anbieter hinzufügen</a></span></div>
           <div class="f"><div class="row"><label for="aktien2">Aktienanteil</label><output id="o-aktien2" for="aktien2"></output></div><input id="aktien2" type="range" min="0" max="100" step="5"><span class="hint" id="h-aktien2"></span></div>
           <div class="f"><div class="row"><label for="teilung">Beitrag für Vertrag 1</label><output id="o-teilung" for="teilung"></output></div><input id="teilung" type="range" min="10" max="90" step="5"><span class="hint">Der Rest geht in Vertrag 2. Die Zulage verteilt sich im selben Verhältnis.</span></div>
         </div>
@@ -395,18 +396,20 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
       <div class="scroll"><table id="t-anlage"></table></div></div>
     <div id="anbieter-vergleich"><h3>Anbieter im Vergleich</h3>
       <p>So viel bleibt mit den Kosten des jeweiligen Anbieters übrig. Die Kosten laufen auch während der Auszahlung weiter, deshalb stehen hier zwei Beträge: wie viel bis zum Beginn der Auszahlung im Depot fehlt und wie viel weniger du insgesamt ausgezahlt bekommst. Die Reihenfolge ergibt sich allein aus den Kosten und ist keine Empfehlung für einen Anbieter. Die Spalte „Vorteil“ vergleicht mit dem normalen ETF-Depot in der ersten Zeile, dessen Kosten ebenfalls abgezogen sind.</p><p class="small" id="cap-b"></p>
-      <div class="opts"><div class="seg" id="b-form" role="group" aria-label="Anlageform"></div></div>
+      <div class="opts"><div class="seg" id="b-form" role="group" aria-label="Anlageform"></div><button type="button" class="reset" id="b-neu">Anbieter hinzufügen</button></div>
       <p><b id="grenze"></b></p>
+      <p>Ein Klick auf einen Anbieter übernimmt ihn in den Rechner. <a href="#h-rechner">Zurück zum Rechner</a></p>
       <div class="scroll"><table id="t-anbieter"></table></div>
-      <form class="form" id="eigen" autocomplete="off"><h4>Kosten ändern oder Anbieter hinzufügen</h4>
-        <p>Die Kosten in der Tabelle sind nur ein Stand. Hier lassen sie sich ändern, und fehlende Anbieter lassen sich ergänzen. Die Angabe gilt für die gewählte Anlageform: <b id="e-form"></b>.</p>
+      <form class="form" id="eigen" autocomplete="off"><h4>Anbieter hinzufügen oder Kosten ändern</h4>
+        <div class="seg" id="e-weg-wahl" role="group" aria-label="Was möchtest du tun?"><button type="button" data-m="neu" aria-pressed="true">Anbieter hinzufügen</button><button type="button" data-m="alt" aria-pressed="false">Kosten ändern</button></div>
+        <p><span id="e-text"></span> Die Angabe gilt für die gewählte Anlageform: <b id="e-form"></b>.</p>
         <div class="grid4">
-          <div class="f"><label for="e-anbieter">Anbieter</label><select id="e-anbieter"></select></div>
+          <div class="f" id="f-e-anbieter" hidden><label for="e-anbieter">Anbieter</label><select id="e-anbieter"></select></div>
           <div class="f" id="f-e-name"><label for="e-name">Name des neuen Anbieters</label><input id="e-name" maxlength="40"></div>
           <div class="f"><label for="e-k">Kosten im Jahr (%)</label><input id="e-k" inputmode="decimal" placeholder="z. B. 0,25"></div>
           <div class="f"><label for="e-f">Fester Betrag im Jahr (€)</label><input id="e-f" inputmode="decimal" placeholder="0"></div>
         </div>
-        <div class="knoepfe"><button type="submit" class="use">Übernehmen</button><button type="button" class="reset" id="e-weg" hidden></button><button type="button" class="reset" id="e-alle" hidden>Alle eigenen Angaben löschen</button></div>
+        <div class="knoepfe"><button type="submit" class="use">Speichern</button><button type="button" class="reset" id="e-weg" hidden></button><button type="button" class="reset" id="e-alle" hidden>Alle eigenen Angaben löschen</button></div>
         <p id="e-meldung" role="status" hidden></p>
         <p class="small">Der Prozentsatz gilt für alle Jahre. Eigene Angaben werden nicht geprüft und bleiben nur in diesem Browser. Für sie und für die damit berechneten Ergebnisse wird keine Gewähr übernommen.</p>
       </form>
@@ -912,7 +915,7 @@ function zeige(){
   $('kombi').querySelector('.zwei').classList.toggle('an',p.kombi);
   [['',p.anlage,p.anbieter],['2',p.anlage2,p.anbieter2]].forEach(([k,a,b])=>{
     const e=$('anbieter'+k);const L=rangliste(p,a,(k?p.anteil2:p.anteil)[a]);e.innerHTML=`<option value="">Noch kein Anbieter</option>`+GRUPPEN.map((g,i)=>{const z=L.filter(y=>y.gruppe===i);return z.length?`<optgroup label="${g}">${z.map(y=>`<option value="${y.x.n}"${y.ok?'':' disabled'}>${y.x.n}</option>`).join('')}</optgroup>`:'';}).join('');
-    if(b[a]&&!passtAnbieter(p,findeAnbieter(a,b[a])||{max:-1}))b[a]='';e.value=b[a];const x=findeAnbieter(a,b[a]);
+    if(b[a]&&!passtAnbieter(p,findeAnbieter(a,b[a])||{max:-1}))b[a]='';e.value=b[a];const x=findeAnbieter(a,b[a]);$('zu-aendern'+k).hidden=!x;
     $('h-anbieter'+k).textContent=x?`Kosten im Jahr: ${x.offen?'offen, gerechnet mit '+pz(x.s[0][1]):x.t}.${x.h?' '+x.h+'.':''}`:'';});
   $('h-anlage').textContent=KURZ[p.anlage];$('h-anlage2').textContent=KURZ[p.anlage2];
   [['',p.anlage,p.anteil],['2',p.anlage2,p.anteil2]].forEach(([k,a,q])=>{
@@ -1172,19 +1175,22 @@ $('laden').hidden=!/^https?:$/.test(location.protocol); // in der heruntergelade
   b.addEventListener('click',()=>{const d=w.dataset.theme!=='dark';if(d)w.dataset.theme='dark';else delete w.dataset.theme;text();try{localStorage.setItem('avd2027-ansicht',d?'dunkel':'hell');}catch(e){}});text();})();
 // Eigene Anbieter und geänderte Kosten, gespeichert nur im Browser
 const EKEY='avd2027-eigene';
-let eigenStand='';
+let eigenStand='',eWeg='neu'; // eWeg: neu = Anbieter hinzufügen, alt = Kosten ändern
 const formAktiv=()=>{const p=P();return bForm||(p.kombi&&ziel===2?p.anlage2:p.anlage);};
 function eigenForm(name){
-  const a=formAktiv(),e=$('e-anbieter'),alt=name!==undefined?name:e.value;
+  const a=formAktiv(),e=$('e-anbieter'),alt=name!==undefined?name:e.value,neu=eWeg==='neu';
   $('e-form').textContent=ANLAGE[a];
-  e.innerHTML='<option value="">Neuer Anbieter</option>'+LISTE[a].slice().sort((u,v)=>u.n.localeCompare(v.n,'de')).map(x=>`<option value="${x.n}">${x.n}</option>`).join('');
-  e.value=findeAnbieter(a,alt)?alt:'';
-  // angefangene Eingaben bleiben stehen, solange Anlageform und Anbieter gleich bleiben
-  const jetzt=a+'|'+e.value;if(name!==undefined||jetzt!==eigenStand){eigenStand=jetzt;eigenFelder();}
+  $('e-weg-wahl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===eWeg)));
+  $('e-text').textContent=neu?'Hier lässt sich ein Anbieter ergänzen, der in der Tabelle fehlt.':'Die Kosten in der Tabelle sind nur ein Stand. Hier lassen sie sich ändern.';
+  $('f-e-anbieter').hidden=neu;$('f-e-name').hidden=!neu;
+  e.innerHTML='<option value="">Bitte wählen</option>'+LISTE[a].slice().sort((u,v)=>u.n.localeCompare(v.n,'de')).map(x=>`<option value="${x.n}">${x.n}</option>`).join('');
+  e.value=!neu&&findeAnbieter(a,alt)?alt:'';
+  // angefangene Eingaben bleiben stehen, solange Weg, Anlageform und Anbieter gleich bleiben
+  const jetzt=eWeg+'|'+a+'|'+e.value;if(name!==undefined||jetzt!==eigenStand){eigenStand=jetzt;eigenFelder();}
 }
 function eigenFelder(){
   const x=findeAnbieter(formAktiv(),$('e-anbieter').value),komma=v=>String(v).replace('.',',');
-  $('f-e-name').hidden=!!x;$('e-k').value=x?komma(x.s[x.s.length-1][1]):'';$('e-f').value=x&&x.fix?komma(x.fix):'';
+  $('e-name').value='';$('e-k').value=x?komma(x.s[x.s.length-1][1]):'';$('e-f').value=x&&x.fix?komma(x.fix):'';
   $('e-weg').hidden=!(x&&(x.neu||x.geaendert));$('e-weg').textContent=x&&x.neu?'Anbieter entfernen':'Änderung zurücknehmen';
   $('e-alle').hidden=!EIGEN.neu.length&&!Object.keys(EIGEN.kosten).length;
 }
@@ -1195,22 +1201,29 @@ function eigenSpeichern(g,name,text){
   zeige();eigenForm(name);eigenMeldung(text);
 }
 $('eigen').addEventListener('submit',e=>{e.preventDefault();
-  const a=formAktiv(),x=findeAnbieter(a,$('e-anbieter').value),n=x?x.n:saubererName($('e-name').value),k=grenze($('e-k').value,5),f=grenze($('e-f').value.trim()||0,1000),g=kopie(EIGEN);
+  const a=formAktiv(),x=findeAnbieter(a,$('e-anbieter').value),neu=eWeg==='neu',n=neu?saubererName($('e-name').value):x?x.n:'',k=grenze($('e-k').value,5),f=grenze($('e-f').value.trim()||0,1000),g=kopie(EIGEN);
   const fehlt=(t,id)=>{eigenMeldung(t);$(id).focus();};
-  if(!n)return fehlt('Bitte einen Namen eingeben.','e-name');
-  if(!x&&LISTE[a].some(y=>y.n.toLowerCase()===n.toLowerCase()))return fehlt('Diesen Anbieter gibt es bei dieser Anlageform schon. Bitte oben unter „Anbieter“ auswählen.','e-anbieter');
+  if(!n)return neu?fehlt('Bitte einen Namen eingeben.','e-name'):fehlt('Bitte einen Anbieter wählen.','e-anbieter');
+  if(neu&&LISTE[a].some(y=>y.n.toLowerCase()===n.toLowerCase()))return fehlt('Diesen Anbieter gibt es bei dieser Anlageform schon. Seine Kosten lassen sich oben über „Kosten ändern“ anpassen.','e-name');
   if(k===null)return fehlt('Bitte die Kosten im Jahr als Zahl von 0 bis 5 eingeben.','e-k');
   if(f===null)return fehlt('Bitte den festen Betrag als Zahl von 0 bis 1000 eingeben.','e-f');
-  if(x&&!x.neu)g.kosten[a+'|'+n]={k,f};else{g.neu=g.neu.filter(y=>!(y.a===a&&y.n===n));g.neu.push({a,n,k,f});}
-  eigenSpeichern(g,n,`Übernommen: ${n} mit ${kostenText(k,f)}. Der Anbieter steht mit diesen Kosten in der Tabelle und im Rechner.`);});
+  if(!neu&&!x.neu)g.kosten[a+'|'+n]={k,f};else{g.neu=g.neu.filter(y=>!(y.a===a&&y.n===n));g.neu.push({a,n,k,f});}
+  eigenSpeichern(g,neu?'':n,neu?`Hinzugefügt: ${n} mit ${kostenText(k,f)}. Der Anbieter steht jetzt in der Tabelle und im Rechner zur Auswahl.`:`Geändert: ${n} mit ${kostenText(k,f)}. Tabelle und Rechner nutzen jetzt diesen Wert.`);});
 $('e-anbieter').addEventListener('change',()=>{eigenFelder();eigenMeldung('');});
 $('e-weg').addEventListener('click',()=>{const a=formAktiv(),n=$('e-anbieter').value,x=findeAnbieter(a,n),g=kopie(EIGEN);if(!x)return;
   if(x.neu)g.neu=g.neu.filter(y=>!(y.a===a&&y.n===n));else delete g.kosten[a+'|'+n];
   eigenSpeichern(g,x.neu?'':n,x.neu?`${n} ist entfernt.`:`Für ${n} gelten wieder die ursprünglichen Kosten.`);});
-$('e-alle').addEventListener('click',()=>eigenSpeichern(null,'','Alle eigenen Angaben sind gelöscht.'));
-const zumFormular=()=>$('eigen').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-$('t-anbieter').addEventListener('click',e=>{const b=e.target.closest('.aendern');if(!b)return;eigenForm(b.dataset.n);eigenMeldung('');zumFormular();$('e-k').focus({preventScroll:true});});
-[['',1],['2',2]].forEach(([k,z])=>$('zu-eigen'+k).addEventListener('click',e=>{e.preventDefault();ziel=z;bForm=null;zeige();eigenForm($('anbieter'+k).value);eigenMeldung('');zumFormular();$('e-anbieter').focus({preventScroll:true});}));
+$('e-alle').addEventListener('click',()=>{eWeg='neu';eigenSpeichern(null,'','Alle eigenen Angaben sind gelöscht.');});
+const rolle=(id,block)=>$(id).scrollIntoView({block,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+const zumFormular=(weg,name)=>{eWeg=weg;eigenForm(name);eigenMeldung('');rolle('eigen','center');$(weg==='neu'?'e-name':name?'e-k':'e-anbieter').focus({preventScroll:true});};
+$('t-anbieter').addEventListener('click',e=>{const b=e.target.closest('.aendern');if(b)zumFormular('alt',b.dataset.n);});
+$('b-neu').addEventListener('click',()=>zumFormular('neu',''));
+$('e-weg-wahl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;eWeg=b.dataset.m;eigenForm('');eigenMeldung('');});
+[['',1],['2',2]].forEach(([k,z])=>{
+  const stelle=()=>{ziel=z;bForm=null;zeige();}; // Tabelle und Formular auf die Anlageform dieses Vertrags stellen
+  $('zu-liste'+k).addEventListener('click',e=>{e.preventDefault();stelle();rolle('anbieter-vergleich','start');});
+  $('zu-neu'+k).addEventListener('click',e=>{e.preventDefault();stelle();zumFormular('neu','');});
+  $('zu-aendern'+k).addEventListener('click',e=>{e.preventDefault();stelle();zumFormular('alt',$('anbieter'+k).value);});});
 $('q-seiten').innerHTML='Anbieterseiten, abgerufen am 22. Dezember 2026: '+Object.keys(SEITEN).sort((u,v)=>u.localeCompare(v,'de')).map(n=>`<a href="${SEITEN[n]}">${n}</a>`).join(', ');
 try{setzeEigen(JSON.parse(localStorage.getItem(EKEY)));}catch(e){setzeEigen(null);}
 namen();
