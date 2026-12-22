@@ -5,4 +5,5 @@
 - Keine Anbieterempfehlungen. Die Reihenfolge ergibt sich nur aus den Kosten, bei Gleichstand alphabetisch.
 - Keine persönlichen Daten, keine Namen, keine echten Einkommen.
 - Ändern sich Daten, auch den Stand im Hinweiskasten und unter „Rechenweg“ anpassen.
+- Die Hinweise stehen wortgleich auch in `README.md` (GitHub-Startseite). Bei sichtbaren Änderungen die Screenshots in `bilder/` erneuern.
 - Vor jedem Commit: `node pruefen.mjs`. Veröffentlicht wird nur nach Freigabe.

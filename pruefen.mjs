@@ -3,6 +3,11 @@ import fs from 'node:fs';
 const s = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8'), t = s.replace(/ /g, ' ').replace(/base64,[^)]*/g, '');
 let fehler = 0; const pruefe = (ok, m) => { console.log((ok ? 'ok      ' : 'FEHLER  ') + m); if (!ok) fehler++; };
 for (const x of ['Keine Anlage- oder Steuerberatung', 'Keine Empfehlung für einen Anbieter oder ein Produkt', 'Stand der Daten:', 'Keine Garantie und keine Pflicht zur Aktualisierung']) pruefe(t.includes(x), 'Hinweis vorhanden: ' + x);
+// Die Hinweise auf der GitHub-Startseite müssen Wort für Wort denen auf der Seite entsprechen
+const punkte = t.slice(t.indexOf('class="hinweis"')).split('</ul>')[0].match(/<li>(.*?)<\/li>/g).map(x => x.replace(/<[^>]+>/g, '').trim());
+const lies = fs.readFileSync(new URL('./README.md', import.meta.url), 'utf8').replace(/\*\*/g, '');
+pruefe(punkte.length >= 5 && punkte.every(p => lies.includes(p)), `alle ${punkte.length} Hinweise stehen auch in der README`);
+pruefe([...lies.matchAll(/\]\((bilder\/[^)]+)\)/g)].every(m => fs.existsSync(new URL('./' + m[1], import.meta.url))), 'Bilder der README vorhanden');
 pruefe(!/EMPFEHLUNG|Empfehlung für das/.test(t), 'keine Anbieterempfehlung');
 pruefe(!/<(script|link|img|iframe)[^>]+(src|href)=/.test(t) && !/url\(\s*["']?https?:|@import|fetch\(/.test(t), 'lädt nichts von fremden Servern');
 const js = s.slice(s.lastIndexOf('<script>') + 8, s.lastIndexOf('</script>')), kern = js.slice(0, js.indexOf('// ---------- Oberfläche'));
