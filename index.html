@@ -21,6 +21,11 @@
   --disp:"Schibsted Grotesk","Avenir Next","Segoe UI",sans-serif;
   --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
 }
+:root[data-theme="dark"]{ /* nur auf Wunsch über den Knopf oben */
+  --bg:#0D2040; --fg:#FFFFFF; --head:#FFFFFF; --muted:#C9CED4; --line:rgba(255,255,255,.25);
+  --surface:rgba(255,255,255,.06); --form:rgba(255,255,255,.08); --form-line:rgba(255,255,255,.25); --field:#0D2040;
+  --accent:#C7D7F5; --on-accent:#0D2040; --note:rgba(255,255,255,.08); --note-fg:#FFFFFF;
+  --own:#C7D7F5; --tax:#F59E3F; --zul:#116DFF; --herz:#F59E3F; --etf:#C9CED4; --grid:rgba(255,255,255,.18); color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:400 1.0625rem/1.55 var(--body)}
 .wrap{max-width:1120px;margin-inline:auto;padding-block:2.5rem 4rem;
@@ -139,6 +144,8 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
 .hinweis{background:var(--note);color:var(--note-fg);border:2px solid var(--tax);padding:1rem 1.25rem;display:grid;gap:.4rem}
 .hinweis h2{color:var(--note-fg);font-size:1.35rem}.hinweis ul{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
 .mit{font-weight:600}.mit span{color:var(--herz)}
+.titel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
+#ansicht{font:600 .94rem/1.2 var(--body);min-height:40px;padding:.4rem .85rem;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
 .fuss{border-top:1px solid var(--line);padding-top:1.25rem;display:grid;gap:.4rem}
 .laden{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}.laden a{font:600 1rem/1.2 var(--disp);background:var(--accent);color:var(--on-accent);padding:.75rem 1.1rem;text-decoration:none}
 .lead+h2{margin-top:1.25rem}
@@ -214,11 +221,12 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
 @media (max-width:480px){.zwei{padding-inline:0;gap:0}.zwei button{padding-inline:.25rem;font-size:.94rem}.zwei a{padding-inline:.25rem;font-size:.86rem}.tabs{grid-template-columns:minmax(0,1fr);gap:.35rem}.tabs button{grid-template-columns:18px auto minmax(0,1fr);align-items:center;align-content:center}.tabs button::before{grid-row:auto;margin:0}.tabs button span{text-align:right}}
 @media (max-width:400px){.grid2{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>try{if(localStorage.getItem('avd2027-ansicht')==='dunkel')document.documentElement.dataset.theme='dark';}catch(e){}</script>
 </head>
 <body>
 <main class="wrap">
 <section>
-  <h1>Altersvorsorgedepot 2027</h1>
+  <div class="titel"><h1>Altersvorsorgedepot 2027</h1><button type="button" id="ansicht">Dunkle Ansicht</button></div>
   <div class="hinweis" role="note"><h2>Bitte zuerst lesen</h2>
     <ul>
       <li><b>Keine Anlage- oder Steuerberatung.</b> Diese Seite informiert nur und rechnet mit vereinfachten Annahmen.</li>
@@ -1110,6 +1118,9 @@ $('pausch').addEventListener('change',()=>{P().pausch=$('pausch').checked;zeige(
   $(k).addEventListener('input',()=>{const v=parseFloat($(k).value);if(isFinite(v)){P()[k]=klemm(v,a,b)/100;zeige();}}));
 let rw=0;new ResizeObserver(()=>{const w=$('svg').clientWidth;if(w!==rw&&letzte){rw=w;zeichne(...letzte);}}).observe($('svg'));
 $('laden').hidden=!/^https?:$/.test(location.protocol); // in der heruntergeladenen Datei ausblenden
+// Helle Ansicht ist der Standard, dunkel nur auf Wunsch. Die Wahl bleibt im Browser gespeichert.
+(function(){const b=$('ansicht'),w=document.documentElement,text=()=>{b.textContent=w.dataset.theme==='dark'?'Helle Ansicht':'Dunkle Ansicht';};
+  b.addEventListener('click',()=>{const d=w.dataset.theme!=='dark';if(d)w.dataset.theme='dark';else delete w.dataset.theme;text();try{localStorage.setItem('avd2027-ansicht',d?'dunkel':'hell');}catch(e){}});text();})();
 namen();
 fuelle();
 </script>
