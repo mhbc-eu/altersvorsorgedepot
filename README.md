@@ -39,6 +39,10 @@ Es ist keine Installation und kein Konto nötig. Eingaben im Rechner bleiben nur
 
 Die Quellen stehen am Ende der Seite. Eingebettete Schrift: IBM Plex Sans, SIL Open Font License 1.1.
 
+## Lizenz
+
+[MIT-Lizenz](LICENSE): Der Rechner darf frei genutzt, verändert und weitergegeben werden, solange Name und Lizenztext erhalten bleiben. Ohne Gewähr und ohne Haftung. Die eingebettete Schrift IBM Plex Sans steht unter ihrer eigenen Lizenz, der SIL Open Font License 1.1.
+
 Fehler gefunden? Bitte über [GitHub](https://github.com/mhbc-eu/altersvorsorgedepot/issues) oder die Kontaktdaten im Impressum melden.
 
 [Impressum](https://www.mhbc.eu/impressum) · [Datenschutz](https://www.mhbc.eu/datenschutz)
