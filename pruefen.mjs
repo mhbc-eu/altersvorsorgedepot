@@ -9,6 +9,9 @@ const lies = fs.readFileSync(new URL('./README.md', import.meta.url), 'utf8').re
 pruefe(punkte.length >= 5 && punkte.every(p => lies.includes(p)), `alle ${punkte.length} Hinweise stehen auch in der README`);
 pruefe([...lies.matchAll(/\]\((bilder\/[^)]+)\)/g)].every(m => fs.existsSync(new URL('./' + m[1], import.meta.url))), 'Bilder der README vorhanden');
 pruefe(/href="https:[^"]+\/impressum"/.test(t) && /href="https:[^"]+\/datenschutz"/.test(t), 'Impressum und Datenschutz verlinkt');
+const ERLAUBT = ['#0D2040', '#0D52BF', '#116DFF', '#E8730E', '#F59E3F', '#F0F5FF', '#F5F6F8', '#DFE3E8', '#1A1A1A', '#4A5056', '#6E747A', '#E3E3E3', '#C9CED4', '#C7D7F5', '#FFFFFF'];
+const fremd = [...new Set(t.match(/#[0-9a-f]{6}\b/gi).map(f => f.toUpperCase()))].filter(f => !ERLAUBT.includes(f));
+pruefe(fremd.length === 0, 'nur Farben der Palette' + (fremd.length ? ': ' + fremd : ''));
 pruefe(!/EMPFEHLUNG|Empfehlung für das/.test(t), 'keine Anbieterempfehlung');
 pruefe(!/<(script|link|img|iframe)[^>]+(src|href)=/.test(t) && !/url\(\s*["']?https?:|@import|fetch\(/.test(t), 'lädt nichts von fremden Servern');
 const js = s.slice(s.lastIndexOf('<script>') + 8, s.lastIndexOf('</script>')), kern = js.slice(0, js.indexOf('// ---------- Oberfläche'));
