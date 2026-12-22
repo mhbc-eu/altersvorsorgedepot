@@ -1,0 +1,14 @@
+// Prüft die Seite vor jeder Veröffentlichung: node pruefen.mjs
+import fs from 'node:fs';
+const s = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8'), t = s.replace(/ /g, ' ').replace(/base64,[^)]*/g, '');
+let fehler = 0; const pruefe = (ok, m) => { console.log((ok ? 'ok      ' : 'FEHLER  ') + m); if (!ok) fehler++; };
+for (const x of ['Keine Anlage- oder Steuerberatung', 'Keine Empfehlung für einen Anbieter oder ein Produkt', 'Stand der Daten:', 'Keine Garantie und keine Pflicht zur Aktualisierung']) pruefe(t.includes(x), 'Hinweis vorhanden: ' + x);
+pruefe(!/EMPFEHLUNG|Empfehlung für das/.test(t), 'keine Anbieterempfehlung');
+pruefe(!/<(script|link|img|iframe)[^>]+(src|href)=/.test(t) && !/url\(\s*["']?https?:|@import|fetch\(/.test(t), 'lädt nichts von fremden Servern');
+const js = s.slice(s.lastIndexOf('<script>') + 8, s.lastIndexOf('</script>')), kern = js.slice(0, js.indexOf('// ---------- Oberfläche'));
+const N = new Function(kern + ';return {rechne,PROFILE,ANBIETER,zulage,kostenBis}')();
+pruefe(N.zulage(1800, 0) === 540 && N.zulage(1800, 2) === 1140 && N.zulage(119, 0) === 0, 'Zulage nach §§ 84 bis 86 EStG');
+let z = 0; for (const p of Object.values(N.PROFILE)) for (const a of ['plan', 'rente', 'alles']) for (const k of [false, true]) { const r = N.rechne({ ...p, auszahlung: a, kombi: k }); if (![r.K0, r.sumA, r.sumE, r.plus].every(Number.isFinite)) z++; }
+pruefe(z === 0, 'alle Beispiele rechnen ohne Fehler');
+try { new Function(js); pruefe(true, 'Skript ist gültig'); } catch (e) { pruefe(false, 'Skript: ' + e.message); }
+process.exit(fehler ? 1 : 0);
