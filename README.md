@@ -33,7 +33,7 @@ Es ist keine Installation und kein Konto nötig. Eingaben im Rechner bleiben nur
 
 ## Quellen und Schriften
 
-Die Quellen stehen am Ende der Seite. Eingebettete Schriften: Schibsted Grotesk und Source Sans 3, SIL Open Font License 1.1.
+Die Quellen stehen am Ende der Seite. Eingebettete Schrift: IBM Plex Sans, SIL Open Font License 1.1.
 
 [Impressum](https://www.mhbc.eu/impressum) · [Datenschutz](https://www.mhbc.eu/datenschutz)
 
