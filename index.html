@@ -16,7 +16,7 @@
   --bg:#f5f7f6; --fg:#15231e; --muted:#53635c; --line:#cfd9d4;
   --surface:#ffffff; --form:#d9e8df; --form-line:#9fbcae; --field:#ffffff;
   --accent:#0f5c43; --on-accent:#ffffff; --note:#fbf0d9; --note-fg:#573a05;
-  --own:#2a6fbb; --tax:#c77f0a; --zul:#1a8f63; --etf:#6d7b75; --grid:#e3eae6;
+  --own:#2a6fbb; --tax:#c77f0a; --zul:#1a8f63; --herz:#c62839; --etf:#6d7b75; --grid:#e3eae6;
   --disp:"Schibsted Grotesk","Avenir Next","Segoe UI",sans-serif;
   --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
 }
@@ -24,12 +24,12 @@
   --bg:#101815; --fg:#e6eeea; --muted:#a3b3ab; --line:#33433c;
   --surface:#17211e; --form:#1c3329; --form-line:#4a6b5c; --field:#111b17;
   --accent:#7fcfae; --on-accent:#0b1f17; --note:#3a2d10; --note-fg:#f3dcaa;
-  --own:#4d8fd9; --tax:#ba7d18; --zul:#2f9e73; --etf:#93a29b; --grid:#263530; color-scheme:dark}}
+  --own:#4d8fd9; --tax:#ba7d18; --zul:#2f9e73; --herz:#ff7a85; --etf:#93a29b; --grid:#263530; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#101815; --fg:#e6eeea; --muted:#a3b3ab; --line:#33433c;
   --surface:#17211e; --form:#1c3329; --form-line:#4a6b5c; --field:#111b17;
   --accent:#7fcfae; --on-accent:#0b1f17; --note:#3a2d10; --note-fg:#f3dcaa;
-  --own:#4d8fd9; --tax:#ba7d18; --zul:#2f9e73; --etf:#93a29b; --grid:#263530; color-scheme:dark}
+  --own:#4d8fd9; --tax:#ba7d18; --zul:#2f9e73; --herz:#ff7a85; --etf:#93a29b; --grid:#263530; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:400 1.0625rem/1.55 var(--body)}
 .wrap{max-width:1120px;margin-inline:auto;padding-block:2.5rem 4rem;
@@ -147,6 +147,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
 .merk{background:var(--form);padding:.85rem 1rem;line-height:1.45}
 .hinweis{background:var(--note);color:var(--note-fg);border:2px solid var(--tax);padding:1rem 1.25rem;display:grid;gap:.4rem}
 .hinweis h2{font-size:1.35rem}.hinweis ul{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+.mit{font-weight:600}.mit span{color:var(--herz)}
 .fuss{border-top:1px solid var(--line);padding-top:1.25rem;display:grid;gap:.4rem}
 .laden{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}.laden a{font:600 1rem/1.2 var(--disp);background:var(--accent);color:var(--on-accent);padding:.75rem 1.1rem;text-decoration:none}
 .lead+h2{margin-top:1.25rem}
@@ -595,7 +596,8 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
   </ul>
 </section>
 <footer class="fuss"><p><a href="https://www.mhbc.eu/impressum">Impressum</a> · <a href="https://www.mhbc.eu/datenschutz">Datenschutz</a></p>
-  <p class="small">Die Seite liegt bei GitHub Pages. GitHub verarbeitet beim Aufruf technische Daten wie die IP-Adresse. Die Seite selbst setzt keine Cookies und hat keine Besucherstatistik. Eingaben im Rechner bleiben nur im eigenen Browser gespeichert.</p></footer>
+  <p class="small">Die Seite liegt bei GitHub Pages. GitHub verarbeitet beim Aufruf technische Daten wie die IP-Adresse. Die Seite selbst setzt keine Cookies und hat keine Besucherstatistik. Eingaben im Rechner bleiben nur im eigenen Browser gespeichert.</p>
+  <p class="mit" lang="en">Made with <span role="img" aria-label="love">&#9829;&#65038;</span> and AI (Claude)</p></footer>
 </main>
 <script>
 // ---------- Rechenkern (reine Funktionen) ----------
