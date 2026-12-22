@@ -12,5 +12,5 @@
 - Schrift: IBM Plex Sans (400 bis 600), in der Datei eingebettet.
 - Farben: nur die Palette in `pruefen.mjs` (`ERLAUBT`), auch in Diagrammen. Die Seite startet immer hell, auch bei dunkel eingestelltem Gerät. Dunkel gibt es nur über den Knopf oben. Überschriften Marine, Links und Knöpfe Dunkelblau, Orange nur für Hinweiskasten, Herz und eine Diagrammreihe.
 - Die Hinweise stehen wortgleich auch in `README.md` (GitHub-Startseite). Bei sichtbaren Änderungen die Screenshots in `bilder/` erneuern.
-- Vor jedem Commit: `node pruefen.mjs`. Veröffentlicht wird nur nach Freigabe.
+- Vor jedem Commit: `node pruefen.mjs`. Kleine Änderungen an Bedienung und Darstellung dürfen danach direkt veröffentlicht werden. Vorher fragen bei Hinweistexten, Aussagen über den Betreiber, Anbieterdaten, Rechenweg und größeren Umbauten.
 - Commit-Nachrichten ohne Co-Autor- oder Werkzeugzeilen. An dem Projekt wird mit verschiedenen Werkzeugen gearbeitet.
