@@ -8,6 +8,7 @@ const punkte = t.slice(t.indexOf('class="hinweis"')).split('</ul>')[0].match(/<l
 const lies = fs.readFileSync(new URL('./README.md', import.meta.url), 'utf8').replace(/\*\*/g, '');
 pruefe(punkte.length >= 5 && punkte.every(p => lies.includes(p)), `alle ${punkte.length} Hinweise stehen auch in der README`);
 pruefe([...lies.matchAll(/\]\((bilder\/[^)]+)\)/g)].every(m => fs.existsSync(new URL('./' + m[1], import.meta.url))), 'Bilder der README vorhanden');
+pruefe(/class="hinweis" role="note"><details open>/.test(t), 'Hinweiskasten startet ausgeklappt');
 pruefe(/href="https:[^"]+\/impressum"/.test(t) && /href="https:[^"]+\/datenschutz"/.test(t), 'Impressum und Datenschutz verlinkt');
 const ERLAUBT = ['#0D2040', '#0D52BF', '#116DFF', '#E8730E', '#F59E3F', '#F0F5FF', '#F5F6F8', '#DFE3E8', '#1A1A1A', '#4A5056', '#6E747A', '#E3E3E3', '#C9CED4', '#C7D7F5', '#FFFFFF'];
 const fremd = [...new Set(t.match(/#[0-9a-f]{6}\b/gi).map(f => f.toUpperCase()))].filter(f => !ERLAUBT.includes(f));

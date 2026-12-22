@@ -2,6 +2,7 @@
 
 - `index.html` ist Quelle und fertige Seite zugleich: eine Datei, ohne Build, ohne fremde Server.
 - Der Hinweiskasten steht direkt unter dem Titel, über der Zeile „Beispiele“, und bleibt vollständig: keine Anlage- oder Steuerberatung, keine Empfehlung, keine Provisionen, Offenlegung (Wortlaut nicht ohne Rücksprache ändern), Stand der Daten, keine Garantie, keine Pflicht zur Aktualisierung.
+- Der Hinweiskasten ist einklappbar, startet aber bei jedem Aufruf ausgeklappt. Das Einklappen wird nicht gespeichert.
 - Keine Anbieterempfehlungen. Die Reihenfolge ergibt sich nur aus den Kosten, bei Gleichstand alphabetisch.
 - Keine Ratschläge: Texte beschreiben, was gilt oder möglich ist, und sagen nicht, was jemand tun soll. `pruefen.mjs` sucht nach bekannten Formulierungen.
 - Anbieterkosten nur von der Seite des Anbieters übernehmen und die Adresse in `SEITEN` eintragen. Wer dort fehlt, bekommt in der Tabelle automatisch den Zusatz „Nicht auf der Anbieterseite geprüft“. Sperren von Webseiten nicht umgehen.
