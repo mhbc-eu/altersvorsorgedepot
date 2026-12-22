@@ -9,8 +9,11 @@ Förderung, Kosten und Auszahlung des Altersvorsorgedepots einfach erklärt, mit
 >
 > - **Keine Anlage- oder Steuerberatung.** Diese Seite informiert nur und rechnet mit vereinfachten Annahmen.
 > - **Keine Empfehlung für einen Anbieter oder ein Produkt.** Die Reihenfolge der Anbieter folgt allein den angekündigten Kosten. Wo Angaben fehlen, steht die Annahme dabei.
-> - **Stand der Daten: 22. Dezember 2026.** Die Anbieterkosten wurden am 21. Dezember 2026 erfasst.
+> - **Keine Provisionen.** Für diese Seite gibt es von keinem Anbieter Provisionen, sonstige Vergünstigungen oder Kickbacks.
+> - **Offenlegung.** Der Betreiber dieser Seite ist teilweise als Berater für Unternehmen tätig, die hier aufgeführt sind. Das hat keinen Einfluss darauf, welche Kosten hier für die einzelnen Anbieter stehen und in welcher Reihenfolge die Anbieter in der Tabelle „Anbieter im Vergleich“ und in der Auswahl im Rechner erscheinen.
+> - **Stand der Daten: 22. Dezember 2026.** Die Anbieterkosten sind eine Momentaufnahme. Wo sie sich nicht auf der Seite des Anbieters nachlesen ließen, steht das dabei.
 > - **Keine Garantie und keine Pflicht zur Aktualisierung.** Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen. Kosten und Gesetze können sich jederzeit ändern.
+> - **Eigene Angaben ohne Gewähr.** Kosten lassen sich ändern und Anbieter hinzufügen. Diese Werte bleiben nur im eigenen Browser und werden nicht geprüft.
 > - **Verluste sind möglich.** Wertpapiere können an Wert verlieren. Vor einem Abschluss die Unterlagen des Anbieters prüfen und bei Bedarf fachlich beraten lassen.
 
 ![Rechner mit Beispielauswahl links und Ergebnis in acht Fragen rechts](bilder/rechner.png)
@@ -26,6 +29,7 @@ Es ist keine Installation und kein Konto nötig. Eingaben im Rechner bleiben nur
 ## Was drin ist
 
 - **Rechner:** Beitrag, Zulage, Steuererstattung, Depotwert, Anbieterkosten und Auszahlung, verglichen mit einem normalen ETF-Depot
+- **Eigene Anbieter:** Kosten ändern und Anbieter ergänzen, gespeichert nur im eigenen Browser
 - **Beispiele:** Angestellt, Freiberuflich, Familienvater, Berufseinstieg, Alleinerziehend und Teilzeit
 - **Erklärungen:** Anlageformen, Auszahlungsarten, ein oder zwei Verträge, Steuer und Regeln
 
@@ -34,6 +38,8 @@ Es ist keine Installation und kein Konto nötig. Eingaben im Rechner bleiben nur
 ## Quellen und Schriften
 
 Die Quellen stehen am Ende der Seite. Eingebettete Schrift: IBM Plex Sans, SIL Open Font License 1.1.
+
+Fehler gefunden? Bitte über [GitHub](https://github.com/mhbc-eu/altersvorsorgedepot/issues) oder die Kontaktdaten im Impressum melden.
 
 [Impressum](https://www.mhbc.eu/impressum) · [Datenschutz](https://www.mhbc.eu/datenschutz)
 

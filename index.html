@@ -203,6 +203,9 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
 #t-anbieter .ref th,#t-anbieter .ref td{border-bottom:2px solid var(--fg);font-weight:600}#t-anbieter .ref th{padding-left:.6rem}#t-anbieter .ref small{font-weight:400}
 #t-anbieter .aus{color:var(--muted)}#t-anbieter .aus th{padding-left:.6rem}
 #mix{display:grid;gap:.4rem}#t-mix{font-size:.98rem}#t-mix td:last-child{font-weight:600}#t-mix th.n,#t-mix td.n{white-space:normal}
+#eigen{margin-top:.75rem}#eigen h4{margin:0;font:600 1.05rem/1.2 var(--disp)}.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.85rem 1rem;align-items:end}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.6rem 1rem}.knoepfe .use{width:auto;padding-inline:1.25rem;background:var(--accent);color:var(--on-accent)}
+.aendern{font:500 .94rem/1.3 var(--body);color:var(--accent);background:none;border:0;padding:.3rem .2rem;min-height:32px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .pick{font:500 1rem/1.3 var(--body);color:var(--fg);background:none;border:0;padding:.3rem 0;min-height:32px;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--form-line);text-underline-offset:4px}
 .cmp tr.on{background:var(--form)}.cmp tr.on .pick{font-weight:600;text-decoration:none}
 .cmp th:first-child{padding-left:.6rem}.cmp td.n:last-child,.cmp th.n:last-child{padding-right:.6rem}
@@ -231,8 +234,11 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
     <ul>
       <li><b>Keine Anlage- oder Steuerberatung.</b> Diese Seite informiert nur und rechnet mit vereinfachten Annahmen.</li>
       <li><b>Keine Empfehlung für einen Anbieter oder ein Produkt.</b> Die Reihenfolge der Anbieter folgt allein den angekündigten Kosten. Wo Angaben fehlen, steht die Annahme dabei.</li>
-      <li><b>Stand der Daten: 22. Dezember 2026.</b> Die Anbieterkosten wurden am 21. Dezember 2026 erfasst.</li>
+      <li><b>Keine Provisionen.</b> Für diese Seite gibt es von keinem Anbieter Provisionen, sonstige Vergünstigungen oder Kickbacks.</li>
+      <li><b>Offenlegung.</b> Der Betreiber dieser Seite ist teilweise als Berater für Unternehmen tätig, die hier aufgeführt sind. Das hat keinen Einfluss darauf, welche Kosten hier für die einzelnen Anbieter stehen und in welcher Reihenfolge die Anbieter in der Tabelle „Anbieter im Vergleich“ und in der Auswahl im Rechner erscheinen.</li>
+      <li><b>Stand der Daten: 22. Dezember 2026.</b> Die Anbieterkosten sind eine Momentaufnahme. Wo sie sich nicht auf der Seite des Anbieters nachlesen ließen, steht das dabei.</li>
       <li><b>Keine Garantie und keine Pflicht zur Aktualisierung.</b> Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen. Kosten und Gesetze können sich jederzeit ändern.</li>
+      <li><b>Eigene Angaben ohne Gewähr.</b> Kosten lassen sich ändern und Anbieter hinzufügen. Diese Werte bleiben nur im eigenen Browser und werden nicht geprüft.</li>
       <li><b>Verluste sind möglich.</b> Wertpapiere können an Wert verlieren. Vor einem Abschluss die Unterlagen des Anbieters prüfen und bei Bedarf fachlich beraten lassen.</li>
     </ul></div>
   <div class="laden" id="laden" hidden><a href="index.html" download="Altersvorsorgedepot-2027.html">Seite herunterladen</a><span class="small">Eine HTML-Datei, die ohne Internet im Browser läuft. Eingaben im Rechner bleiben nur in deinem Browser.</span></div>
@@ -280,15 +286,15 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
           <input id="beitrag" type="range" min="120" max="6840" step="60"><span class="hint">Gefördert werden bis 1.800 €, einzahlen darf man bis 6.840 € je Vertrag.</span></div>
       </fieldset>
       <fieldset><legend>3. Wie wird das Geld angelegt?</legend>
-        <div class="seg voll" id="kombi" role="group" aria-label="Anzahl der Verträge"><button type="button" data-k="0">Ein Vertrag</button><div class="zwei"><button type="button" data-k="1">Zwei Verträge</button><a href="#zwei-vertraege">Lohnt sich das?</a></div></div>
+        <div class="seg voll" id="kombi" role="group" aria-label="Anzahl der Verträge"><button type="button" data-k="0">Ein Vertrag</button><div class="zwei"><button type="button" data-k="1">Zwei Verträge</button><a href="#zwei-vertraege">Was heißt das?</a></div></div>
         <div class="vertrag"><h4 id="v1" hidden>Vertrag 1</h4>
           <div class="f"><label for="anlage">Anlageform</label><select id="anlage"><option value="gleit">Standarddepot</option><option value="eigen">Freies Depot</option><option value="man">Gemanagtes Depot</option><option value="g80">Garantieprodukt 80 %</option><option value="g100">Garantieprodukt 100 %</option></select><span class="hint" id="h-anlage"></span></div>
-          <div class="f"><label for="anbieter">Anbieter</label><select id="anbieter"></select><span class="hint" id="h-anbieter"></span></div>
+          <div class="f"><label for="anbieter">Anbieter</label><select id="anbieter"></select><span class="hint" id="h-anbieter"></span><span class="hint"><a href="#eigen" id="zu-eigen">Kosten ändern oder Anbieter hinzufügen</a></span></div>
           <div class="f"><div class="row"><label for="aktien">Aktienanteil</label><output id="o-aktien" for="aktien"></output></div><input id="aktien" type="range" min="0" max="100" step="5"><span class="hint" id="h-aktien"></span></div>
         </div>
         <div class="vertrag" id="vertrag2" hidden><h4>Vertrag 2</h4>
           <div class="f"><label for="anlage2">Anlageform</label><select id="anlage2"><option value="gleit">Standarddepot</option><option value="eigen">Freies Depot</option><option value="man">Gemanagtes Depot</option><option value="g80">Garantieprodukt 80 %</option><option value="g100">Garantieprodukt 100 %</option></select><span class="hint" id="h-anlage2"></span></div>
-          <div class="f"><label for="anbieter2">Anbieter</label><select id="anbieter2"></select><span class="hint" id="h-anbieter2"></span></div>
+          <div class="f"><label for="anbieter2">Anbieter</label><select id="anbieter2"></select><span class="hint" id="h-anbieter2"></span><span class="hint"><a href="#eigen" id="zu-eigen2">Kosten ändern oder Anbieter hinzufügen</a></span></div>
           <div class="f"><div class="row"><label for="aktien2">Aktienanteil</label><output id="o-aktien2" for="aktien2"></output></div><input id="aktien2" type="range" min="0" max="100" step="5"><span class="hint" id="h-aktien2"></span></div>
           <div class="f"><div class="row"><label for="teilung">Beitrag für Vertrag 1</label><output id="o-teilung" for="teilung"></output></div><input id="teilung" type="range" min="10" max="90" step="5"><span class="hint">Der Rest geht in Vertrag 2. Die Zulage verteilt sich im selben Verhältnis.</span></div>
         </div>
@@ -349,7 +355,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
       <p>Du eröffnest bei einer Bank oder App ein Altersvorsorgedepot und zahlst ein, monatlich oder einmal im Jahr. Du kannst jederzeit pausieren.</p>
       <p>Von dem Geld werden Fonds gekauft, zum Beispiel ein ETF. Das ist ein Korb mit Aktien von sehr vielen Firmen. Geht es einer Firma schlecht, fällt das kaum auf.</p>
       <p>Der Wert schwankt trotzdem. In schlechten Jahren kann er deutlich fallen. Wer das nicht möchte, mischt einen sicheren Fonds dazu oder nimmt ein Garantieprodukt. Auf Gewinne zahlst du beim Sparen keine Steuern.</p>
-      <p class="merk"><b>Merke:</b> Je länger das Geld liegen kann, desto mehr Aktien sind vertretbar.</p>
+      <p class="merk"><b>Merke:</b> Je länger das Geld liegt, desto mehr Zeit haben Kursrückgänge, sich zu erholen. Sicher ist das nicht.</p>
     </article>
     <article><h3>2. Förderung</h3>
       <p>Der Staat hilft zweimal. Zuerst mit der Zulage: Für die ersten 360 € gibt es 50 Cent je Euro, für die nächsten 1.440 € noch 25 Cent. Das macht zusammen höchstens 540 € im Jahr.</p>
@@ -392,7 +398,19 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
       <div class="opts"><div class="seg" id="b-form" role="group" aria-label="Anlageform"></div></div>
       <p><b id="grenze"></b></p>
       <div class="scroll"><table id="t-anbieter"></table></div>
-      <p class="small">Alle Kosten sind Ankündigungen der Anbieter, Stand 21. Dezember 2026, ohne Gewähr. „Offen“ heißt: Der Anbieter hat noch keine Kosten veröffentlicht. Dann ist beim Standarddepot die gesetzliche Obergrenze von 1,0 % angesetzt, sonst 1,25 % als Annahme. Nur Fondskosten: gerechnet mit 0,2 % für einen Welt-ETF.</p></div>
+      <form class="form" id="eigen" autocomplete="off"><h4>Kosten ändern oder Anbieter hinzufügen</h4>
+        <p>Die Kosten in der Tabelle sind nur ein Stand. Hier lassen sie sich ändern, und fehlende Anbieter lassen sich ergänzen. Die Angabe gilt für die gewählte Anlageform: <b id="e-form"></b>.</p>
+        <div class="grid4">
+          <div class="f"><label for="e-anbieter">Anbieter</label><select id="e-anbieter"></select></div>
+          <div class="f" id="f-e-name"><label for="e-name">Name des neuen Anbieters</label><input id="e-name" maxlength="40"></div>
+          <div class="f"><label for="e-k">Kosten im Jahr (%)</label><input id="e-k" inputmode="decimal" placeholder="z. B. 0,25"></div>
+          <div class="f"><label for="e-f">Fester Betrag im Jahr (€)</label><input id="e-f" inputmode="decimal" placeholder="0"></div>
+        </div>
+        <div class="knoepfe"><button type="submit" class="use">Übernehmen</button><button type="button" class="reset" id="e-weg" hidden></button><button type="button" class="reset" id="e-alle" hidden>Alle eigenen Angaben löschen</button></div>
+        <p id="e-meldung" role="status" hidden></p>
+        <p class="small">Der Prozentsatz gilt für alle Jahre. Eigene Angaben werden nicht geprüft und bleiben nur in diesem Browser. Für sie und für die damit berechneten Ergebnisse wird keine Gewähr übernommen.</p>
+      </form>
+      <p class="small">Alle Kosten sind Ankündigungen der Anbieter, Stand 22. Dezember 2026, ohne Gewähr. „Offen“ heißt: Der Anbieter hat noch keine Kosten veröffentlicht. Dann ist beim Standarddepot die gesetzliche Obergrenze von 1,0 % angesetzt, sonst 1,25 % als Annahme. Nur Fondskosten: gerechnet mit 0,2 % für einen Welt-ETF.</p></div>
     <div><h3>Auszahlungsarten im Vergleich</h3><p class="small" id="cap-z"></p><div class="scroll"><table id="t-aus"></table></div></div>
     <p class="small">Ein Klick auf einen Betrag oder eine Auszahlungsart übernimmt die Auswahl in den Rechner. Das Eigenheim berechnet der Rechner nicht. Der Crash trifft im Modell direkt vor der ersten Auszahlung und senkt nur den Aktienanteil um 40 %. Beim Garantieprodukt 80 % und 100 % steht dort der zugesagte Mindestbetrag. Ein Strich bedeutet, dass so viele Aktien kaum zur Zusage passen.</p>
   </div>
@@ -400,46 +418,46 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
 
 <section id="formen">
   <h2>Die Anlageformen erklärt</h2>
-  <p>Die Förderung ist überall gleich. Entscheidend sind zwei Fragen: Wie viel Sicherheit brauchst du, und wer soll die Fonds auswählen? Pro Person sind zwei neue Verträge möglich. Du kannst also zwei Anlageformen kombinieren, zum Beispiel ein Garantieprodukt 100 % für die Sicherheit und ein Freies Depot für die Rendite. Im Rechner geht das in Schritt 3 mit „Zwei Verträge“.</p>
+  <p>Die Förderung ist überall gleich. Die Anlageformen unterscheiden sich in zwei Punkten: wie viel Sicherheit sie bieten und wer die Fonds auswählt. Pro Person sind zwei neue Verträge möglich. Du kannst also zwei Anlageformen kombinieren, zum Beispiel ein Garantieprodukt 100 % für die Sicherheit und ein Freies Depot für die Rendite. Im Rechner geht das in Schritt 3 mit „Zwei Verträge“.</p>
   <div class="tiles">
     <article class="tile" data-tile="gleit">
       <h3>Standarddepot</h3>
       <p>Dein Geld liegt in zwei Fonds: einem mit Aktien und einem sicheren. Je näher die Auszahlung rückt, desto mehr verschiebt der Anbieter in den sicheren Fonds. Du musst nichts tun, kannst die Aufteilung aber ändern.</p>
       <figure><div class="sk" data-sk="gleit"></div><figcaption>Fünf Jahre vorher höchstens 50 % Aktien, zwei Jahre vorher höchstens 30 %</figcaption></figure>
       <dl><dt>Garantie</dt><dd>keine</dd><dt>Aktienanteil</dt><dd>wählbar, ab fünf Jahren vorher begrenzt</dd><dt>Renditechance</dt><dd>mittel, zum Ende hin geringer</dd><dt>Kosten im Jahr</dt><dd>0 bis 0,8 %, höchstens 1,0 %</dd><dt>Wer entscheidet</dt><dd>Anbieter, du kannst eingreifen</dd><dt>Anbieter</dt><dd>jeder muss es anbieten</dd></dl>
-      <p class="fit"><b>Passt, wenn</b> du dich nicht kümmern willst und kurz vor der Rente weniger Schwankung möchtest.</p>
+      <p class="fit"><b>Typisch:</b> wenig eigener Aufwand, kurz vor der Auszahlung weniger Schwankung.</p>
       <div class="live"><p data-live="gleit"></p><button type="button" class="use" data-use="gleit">In den Rechner übernehmen</button></div>
     </article>
     <article class="tile" data-tile="eigen">
       <h3>Freies Depot</h3>
       <p>Du suchst die Fonds selbst aus der Liste des Anbieters aus, zum Beispiel einen Welt-ETF. Du kannst alles in Aktien stecken, alles in Geldmarktfonds oder mischen, und jederzeit steuerfrei umschichten.</p>
       <figure><div class="sk" data-sk="eigen"></div><figcaption>Aktienanteil frei wählbar, von 0 bis 100 %</figcaption></figure>
-      <dl><dt>Garantie</dt><dd>keine</dd><dt>Aktienanteil</dt><dd>frei wählbar</dd><dt>Renditechance</dt><dd>hoch bei vielen Aktien</dd><dt>Kosten im Jahr</dt><dd>meist nur die Fondskosten</dd><dt>Wer entscheidet</dt><dd>du allein</dd><dt>Anbieter</dt><dd>etwa Trade Republic, Scalable, ING, Smartbroker+</dd></dl>
-      <p class="fit"><b>Passt, wenn</b> du dich mit ETFs auskennst, Kursrückgänge aushältst und selbst ans Umschichten denkst.</p>
+      <dl><dt>Garantie</dt><dd>keine</dd><dt>Aktienanteil</dt><dd>frei wählbar</dd><dt>Renditechance</dt><dd>hoch bei vielen Aktien</dd><dt>Kosten im Jahr</dt><dd>meist nur die Fondskosten</dd><dt>Wer entscheidet</dt><dd>du allein</dd><dt>Anbieter</dt><dd><a href="#anbieter-vergleich">siehe Anbieter im Vergleich</a></dd></dl>
+      <p class="fit"><b>Typisch:</b> volle Auswahl, dafür liegen Fondswahl und Umschichten allein bei dir.</p>
       <div class="live"><p data-live="eigen"></p><button type="button" class="use" data-use="eigen">In den Rechner übernehmen</button></div>
     </article>
     <article class="tile" data-tile="man">
       <h3>Gemanagtes Depot</h3>
       <p>Fondsmanager wählen die Fonds aus und passen den Aktienanteil laufend an. Meist gibst du nur an, wie viel Risiko du möchtest. Diese Arbeit bezahlst du mit höheren Kosten, einen Mehrertrag sichert dir niemand zu.</p>
       <figure><div class="sk" data-sk="man"></div><figcaption>Der Anbieter ändert den Aktienanteil laufend (Beispielverlauf)</figcaption></figure>
-      <dl><dt>Garantie</dt><dd>keine</dd><dt>Aktienanteil</dt><dd>je nach Risikoprofil</dd><dt>Renditechance</dt><dd>mittel, Kosten zehren daran</dd><dt>Kosten im Jahr</dt><dd>0,3 bis 1,5 %</dd><dt>Wer entscheidet</dt><dd>Anbieter</dd><dt>Anbieter</dt><dd>etwa Deka, DWS, Fidelity, quirion</dd></dl>
-      <p class="fit"><b>Passt, wenn</b> dir Beratung und Betreuung den Aufpreis wert sind.</p>
+      <dl><dt>Garantie</dt><dd>keine</dd><dt>Aktienanteil</dt><dd>je nach Risikoprofil</dd><dt>Renditechance</dt><dd>mittel, Kosten zehren daran</dd><dt>Kosten im Jahr</dt><dd>0,3 bis 1,5 %</dd><dt>Wer entscheidet</dt><dd>Anbieter</dd><dt>Anbieter</dt><dd><a href="#anbieter-vergleich">siehe Anbieter im Vergleich</a></dd></dl>
+      <p class="fit"><b>Typisch:</b> Betreuung und weniger eigene Entscheidungen, dafür höhere Kosten.</p>
       <div class="live"><p data-live="man"></p><button type="button" class="use" data-use="man">In den Rechner übernehmen</button></div>
     </article>
     <article class="tile" data-tile="g80">
       <h3>Garantieprodukt 80 %</h3>
       <p>Zu Beginn der Auszahlung sind mindestens 80 % deiner Beiträge und Zulagen da, auch nach einem Crash. Mit dem übrigen Spielraum legt der Anbieter etwas chancenreicher an. Kündigst du früher, gilt die Zusage nicht.</p>
       <figure><div class="sk" data-sk="g80"></div><figcaption>Von 100 € Beitrag und Zulage sind 80 € zugesagt</figcaption></figure>
-      <dl><dt>Garantie</dt><dd>80 % von Beiträgen und Zulagen</dd><dt>Aktienanteil</dt><dd>legt der Anbieter fest</dd><dt>Renditechance</dt><dd>gering bis mittel</dd><dt>Kosten im Jahr</dt><dd>R+V ab 1,13 %, sonst offen</dd><dt>Wer entscheidet</dt><dd>Anbieter</dd><dt>Anbieter</dt><dd>etwa Allianz, R+V, LV 1871, HUK-Coburg</dd></dl>
-      <p class="fit"><b>Passt, wenn</b> du einen Verlust begrenzen, aber nicht ganz auf Rendite verzichten willst.</p>
+      <dl><dt>Garantie</dt><dd>80 % von Beiträgen und Zulagen</dd><dt>Aktienanteil</dt><dd>legt der Anbieter fest</dd><dt>Renditechance</dt><dd>gering bis mittel</dd><dt>Kosten im Jahr</dt><dd>R+V ab 1,13 %, sonst offen</dd><dt>Wer entscheidet</dt><dd>Anbieter</dd><dt>Anbieter</dt><dd><a href="#anbieter-vergleich">siehe Anbieter im Vergleich</a></dd></dl>
+      <p class="fit"><b>Typisch:</b> begrenzter Verlust, dafür weniger Renditechance.</p>
       <div class="live"><p data-live="g80"></p><button type="button" class="use" data-use="g80">In den Rechner übernehmen</button></div>
     </article>
     <article class="tile" data-tile="g100">
       <h3>Garantieprodukt 100 %</h3>
       <p>Zu Beginn der Auszahlung ist mindestens alles da, was du und der Staat eingezahlt haben. Damit das sicher klappt, steckt der Anbieter das meiste in Anleihen. Die Inflation gleicht die Garantie nicht aus.</p>
       <figure><div class="sk" data-sk="g100"></div><figcaption>Von 100 € Beitrag und Zulage sind 100 € zugesagt</figcaption></figure>
-      <dl><dt>Garantie</dt><dd>100 % von Beiträgen und Zulagen</dd><dt>Aktienanteil</dt><dd>legt der Anbieter fest</dd><dt>Renditechance</dt><dd>gering</dd><dt>Kosten im Jahr</dt><dd>noch nicht veröffentlicht</dd><dt>Wer entscheidet</dt><dd>Anbieter</dd><dt>Anbieter</dt><dd>etwa Union Investment, HUK-Coburg, DEVK</dd></dl>
-      <p class="fit"><b>Passt, wenn</b> du auf keinen Fall weniger herausbekommen willst, als eingezahlt wurde.</p>
+      <dl><dt>Garantie</dt><dd>100 % von Beiträgen und Zulagen</dd><dt>Aktienanteil</dt><dd>legt der Anbieter fest</dd><dt>Renditechance</dt><dd>gering</dd><dt>Kosten im Jahr</dt><dd>noch nicht veröffentlicht</dd><dt>Wer entscheidet</dt><dd>Anbieter</dd><dt>Anbieter</dt><dd><a href="#anbieter-vergleich">siehe Anbieter im Vergleich</a></dd></dl>
+      <p class="fit"><b>Typisch:</b> Einzahlungen und Zulagen sind zugesagt, dafür geringe Renditechance.</p>
       <div class="live"><p data-live="g100"></p><button type="button" class="use" data-use="g100">In den Rechner übernehmen</button></div>
     </article>
     <article class="tile" data-tile="haus">
@@ -447,7 +465,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
       <p>Statt fürs Alter Fonds zu kaufen, tilgst du einen geförderten Kredit für deine selbst genutzte Wohnung. Alternativ entnimmst du angespartes Kapital für Kauf, Entschuldung oder Umbau. Versteuert wird der geförderte Betrag im Alter.</p>
       <figure><div class="sk" data-sk="haus"></div><figcaption>Die Förderung hilft, den Kredit schneller zu tilgen (Beispielverlauf)</figcaption></figure>
       <dl><dt>Garantie</dt><dd>entfällt, du sparst Zinsen</dd><dt>Aktienanteil</dt><dd>keiner</dd><dt>Renditechance</dt><dd>in Höhe des Kreditzinses</dd><dt>Kosten im Jahr</dt><dd>je nach Kredit</dd><dt>Wer entscheidet</dt><dd>du, im Rahmen der Regeln</dd><dt>Anbieter</dt><dd>nicht jeder Vertrag erlaubt es, vorher fragen</dd></dl>
-      <p class="fit"><b>Passt, wenn</b> du selbst im Eigenheim wohnst und noch Schulden darauf hast oder kaufen willst.</p>
+      <p class="fit"><b>Typisch:</b> selbst genutztes Eigenheim mit Restschuld oder geplantem Kauf.</p>
       <div class="live"><p class="none">Nicht im Rechner, die Besteuerung läuft über ein eigenes Wohnförderkonto.</p></div>
     </article>
   </div>
@@ -462,18 +480,18 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
 
 <section id="zwei-vertraege">
   <h2>Ein Vertrag oder zwei?</h2>
-  <p><b>Meist reicht ein Vertrag.</b> Mehr Förderung gibt es mit zwei Verträgen nicht, gefördert werden zusammen höchstens 1.800 € im Jahr.</p>
+  <p><b>Die Förderung ist gleich hoch.</b> Mehr gibt es mit zwei Verträgen nicht, gefördert werden zusammen höchstens 1.800 € im Jahr.</p>
   <div class="duo">
-    <div><h3>Zwei Verträge sind sinnvoll</h3><ul class="pts">
+    <div><h3>Was mit zwei Verträgen möglich ist</h3><ul class="pts">
       <li><strong>Garantie nur für einen Teil des Geldes</strong>Zum Beispiel ein Garantieprodukt 100 % und dazu ein Freies Depot.</li>
       <li><strong>Zwei Auszahlungsarten</strong>Ein Teil als lebenslange Rente, der andere als Auszahlplan.</li>
       <li><strong>Deutlich mehr als 1.800 € im Jahr</strong>Der ungeförderte Teil bleibt getrennt. Willst du früher an dieses Geld, musst du dafür keine Förderung zurückzahlen.</li>
       <li><strong>Mehr als 6.840 € im Jahr</strong>Das ist die Grenze für Einzahlungen je Vertrag.</li>
     </ul></div>
-    <div><h3>Ein Vertrag ist besser</h3><ul class="pts">
-      <li><strong>Aktien und sichere Anlagen mischen</strong>Das geht in einem Freien Depot, meist günstiger als mit einem Garantieprodukt.</li>
+    <div><h3>Was mit einem Vertrag einfacher ist</h3><ul class="pts">
+      <li><strong>Aktien und sichere Anlagen mischen</strong>Das geht auch in einem einzigen Freien Depot. Eine Zusage des Anbieters gibt es dort nicht.</li>
       <li><strong>Anbieter mit festen Gebühren</strong>Die fallen bei zwei Verträgen doppelt an.</li>
-      <li><strong>Anbieter wechseln</strong>Übertrag den alten Vertrag, statt einen weiteren zu eröffnen. Ab dem dritten neuen Vertrag entfällt für diesen die Förderung, auch ruhende Verträge zählen mit.</li>
+      <li><strong>Anbieter wechseln</strong>Der alte Vertrag lässt sich übertragen, ein weiterer ist dafür nicht nötig. Ab dem dritten neuen Vertrag entfällt für diesen die Förderung, auch ruhende Verträge zählen mit.</li>
     </ul></div>
   </div>
   <p><a href="#h-rechner">Zurück zum Rechner</a></p>
@@ -489,13 +507,13 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
     <tr><th scope="row">Alles auf einmal bei kleinem Depotwert</th><td>Ergibt der Depotwert höchstens 61,95 € im Monat (Wert 2027), darf der Anbieter ihn ohne Verlust der Förderung auszahlen, wenn der Vertrag das vorsieht. Bei einem Auszahlplan von 67 bis 85 entspricht das rund 13.400 €.</td></tr>
     <tr><th scope="row">Mindestanlagedauer</th><td>Das Gesetz nennt keine. Es gibt aber Altersgrenzen: Die Auszahlung beginnt frühestens mit 65 und spätestens mit 70. Bis dahin ist das Geld gebunden.</td></tr>
     <tr><th scope="row">Vorgaben der Anbieter</th><td>DKB, Traders Place und Sunrise verlangen drei Jahre bis zur Auszahlung, die Württembergische sechs, AXA acht (auf Anfrage fünf), Helvetia zehn. Quirion, Fidelity und Trading 212 nannten Finanztip keine Frist.</td></tr>
-    <tr><th scope="row">Sinnvolle Dauer</th><td>Für reine Aktien-ETFs nennt Finanztip mindestens 15 Jahre als Richtwert. Mit 57 bleiben höchstens 13 Jahre bis zum spätesten Beginn, mit 50 sind es 20. Im Auszahlplan bleibt das Geld allerdings weiter angelegt.</td></tr>
+    <tr><th scope="row">Richtwert für Aktien-ETFs</th><td>Für reine Aktien-ETFs nennt Finanztip mindestens 15 Jahre als Richtwert. Mit 57 bleiben höchstens 13 Jahre bis zum spätesten Beginn, mit 50 sind es 20. Im Auszahlplan bleibt das Geld allerdings weiter angelegt.</td></tr>
     <tr><th scope="row">Einzahlen</th><td>Monatlich oder einmal im Jahr, beides zählt gleich. Pausieren ist jederzeit möglich, in dieser Zeit gibt es keine neue Zulage.</td></tr>
   </tbody></table>
 </section>
 
 <section>
-  <h2>Was je nach Situation besonders zählt</h2>
+  <h2>Besonderheiten der sechs Beispiele</h2>
   <div class="duo trio">
     <div><h3>Angestellt, 57</h3><ul class="pts">
       <li><strong>Förderberechtigt über die Rentenversicherungspflicht</strong>Das Gehalt spielt keine Rolle. Mit einer vollen Altersrente endet die Förderung in der Regel.</li>
@@ -507,7 +525,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
     <div><h3>Freiberuflich, 50</h3><ul class="pts">
       <li><strong>Neu dabei ab 2027</strong>Selbständige sind erstmals direkt förderberechtigt. Nötig sind Einkünfte aus freier Tätigkeit (§ 18) oder Gewerbe (§ 15), eine Steuererklärung und ein Alter unter 67. Ein Gehalt aus der eigenen GmbH zählt dafür nicht.</li>
       <li><strong>Krankenversicherung im Alter klären</strong>Beitragsfrei ist die Auszahlung für Pflichtversicherte in der gesetzlichen Kasse. Freiwillig gesetzlich Versicherte zahlen auf ihr gesamtes Einkommen Beiträge. Das zehrt einen großen Teil des Vorteils auf.</li>
-      <li><strong>Die Basisrente ist der größere Steuerhebel</strong>Dort sind 2027 rund 32.300 € absetzbar, gemeinsam mit Beiträgen zu Versorgungswerk oder gesetzlicher Rente. Dafür gibt es nur eine lebenslange Rente, das Kapital ist weder auszahlbar noch vererblich.</li>
+      <li><strong>Bei der Basisrente ist mehr absetzbar</strong>Dort sind 2027 rund 32.300 € absetzbar, gemeinsam mit Beiträgen zu Versorgungswerk oder gesetzlicher Rente. Dafür gibt es nur eine lebenslange Rente, das Kapital ist weder auszahlbar noch vererblich.</li>
       <li><strong>Mehr als 1.800 € einzahlen</strong>Nach zwölf Jahren Vertragslaufzeit ist beim ungeförderten Teil nur der halbe Gewinn steuerpflichtig. Der Vorteil gegenüber einem normalen ETF-Depot bleibt klein, das Geld ist gebunden.</li>
     </ul></div>
     <div><h3>Familienvater, 40</h3><ul class="pts">
@@ -518,9 +536,9 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
     </ul></div>
     <div><h3>Berufseinstieg, 23</h3><ul class="pts">
       <li><strong>Einmalig 200 € extra</strong>Den Bonus gibt es, wenn man zu Beginn des Jahres noch keine 25 ist und mindestens 120 € einzahlt.</li>
-      <li><strong>Kleine Beiträge reichen</strong>Auf die ersten 360 € im Jahr legt der Staat die Hälfte drauf. Das sind 30 € im Monat.</li>
-      <li><strong>Viel Zeit, viele Aktien</strong>Bei über 40 Jahren Laufzeit lassen sich Kursrückgänge eher aussitzen. Umso mehr zählen niedrige Kosten.</li>
-      <li><strong>Lange gebunden</strong>Vor 65 kommt man an das Geld nur gegen Rückzahlung der Förderung. Geld für die nächsten Jahre gehört nicht hinein.</li>
+      <li><strong>Förderung schon bei kleinen Beiträgen</strong>Auf die ersten 360 € im Jahr legt der Staat die Hälfte drauf. Das sind 30 € im Monat.</li>
+      <li><strong>Lange Laufzeit</strong>Bei über 40 Jahren haben Kursrückgänge mehr Zeit, sich zu erholen. Auch die Kosten wirken entsprechend lange.</li>
+      <li><strong>Lange gebunden</strong>Vor 65 kommt man an das Geld nur gegen Rückzahlung der Förderung. Für Geld, das früher gebraucht wird, ist der Vertrag nicht gedacht.</li>
     </ul></div>
     <div><h3>Alleinerziehend, 35</h3><ul class="pts">
       <li><strong>Kinderzulage ohne Abstimmung</strong>Wer das Kindergeld bekommt, bekommt auch die Kinderzulage.</li>
@@ -530,7 +548,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
     </ul></div>
     <div><h3>Teilzeit, 48</h3><ul class="pts">
       <li><strong>Die Zulage zählt, nicht die Steuer</strong>Bei kleinem Einkommen gibt es kaum eine Steuererstattung, die Zulage aber in voller Höhe.</li>
-      <li><strong>360 € im Jahr sind der beste Einstieg</strong>Dafür gibt es 180 € Zulage, also 50 %. Darüber sind es 25 %.</li>
+      <li><strong>Höchste Förderung je Euro bis 360 € im Jahr</strong>Dafür gibt es 180 € Zulage, also 50 %. Darüber sind es 25 %.</li>
       <li><strong>Vorsicht beim Minijob</strong>Wer sich von der Rentenversicherung befreien lässt, ist nicht mehr direkt förderberechtigt.</li>
       <li><strong>Wenig Steuer im Alter</strong>Bei kleiner Rente bleibt von der Auszahlung mehr übrig.</li>
     </ul></div>
@@ -553,13 +571,13 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
 </section>
 
 <section>
-  <h2>So kann man vorgehen</h2>
+  <h2>Ablauf und Fristen</h2>
   <ol class="steps">
-    <li>Nichts überstürzen. Wer erst im Dezember 2027 abschließt und bis Jahresende 1.800 € einzahlt, bekommt trotzdem die volle Förderung für 2027.</li>
-    <li>Vorab klären: Gibt es alte Riester-Verträge, und wie bist du im Alter krankenversichert?</li>
-    <li>Ab Januar die endgültigen Kosten vergleichen, dazu Mindestlaufzeit, Auszahlplan und die Kosten nach Ende der Startangebote.</li>
-    <li>Bis zu 1.800 € im Jahr einzahlen, möglichst mindestens 360 €, und die Zulage über den Anbieter beantragen. Selbständige ohne Zulagenummer beantragen auch diese dort.</li>
-    <li>Den Beitrag in der Steuererklärung angeben (bisher Anlage AV), damit das Finanzamt den zusätzlichen Vorteil erstattet.</li>
+    <li>Für die Förderung zählt das ganze Jahr. Auch wer erst im Dezember 2027 abschließt und bis Jahresende 1.800 € einzahlt, bekommt die volle Förderung für 2027.</li>
+    <li>Alte Riester-Verträge und die Krankenversicherung im Alter können das Ergebnis deutlich verändern.</li>
+    <li>Die endgültigen Kosten, Mindestlaufzeiten und Auszahlungsarten stehen in den Unterlagen der Anbieter, ebenso die Kosten nach Ende der Startangebote.</li>
+    <li>Gefördert werden Beiträge ab 120 € und bis 1.800 € im Jahr. Die Zulage wird über den Anbieter beantragt. Selbständige ohne Zulagenummer beantragen auch diese dort.</li>
+    <li>Der Beitrag gehört in die Steuererklärung (bisher Anlage AV). Das Finanzamt prüft dann, ob es über die Zulage hinaus etwas erstattet.</li>
   </ol>
 </section>
 
@@ -586,7 +604,9 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
     <li><a href="https://www.gesetze-im-internet.de/estg/__32a.html">§ 32a EStG (Steuertarif)</a>, <a href="https://www.gesetze-im-internet.de/estg/__22.html">§ 22 EStG (Besteuerung im Alter)</a>, <a href="https://www.gesetze-im-internet.de/estg/__93.html">§ 93 EStG (schädliche Verwendung)</a>, <a href="https://www.gesetze-im-internet.de/solzg_1995/__4.html">§ 4 SolzG</a></li>
     <li><a href="https://newstime.joyn.de/themen/stiftung-warentest/stiftung-warentest-sofortrente-extrarente-fuer100000-euro-einzahlung-218064">Joyn Newstime: Sofortrenten im Test der Stiftung Warentest</a></li>
     <li><a href="https://www.finanztip.de/presse/altersvorsorgedepot-von-kostenlos-bis-1-komma-5-prozent-im-jahr/">Finanztip: Kosten und Auszahlungsformen, Oktober 2026</a></li>
-    <li><a href="https://www.avdepot.expert/anbieter-monitor.html">avdepot.expert: Anbieter-Monitor, Konditionen laut Anbieterseiten</a> (abgerufen am 21. Dezember 2026)</li>
+    <li id="q-seiten"></li>
+    <li><a href="https://www.avdepot.expert/anbieter-monitor.html">avdepot.expert: Anbieter-Monitor, Konditionen laut Anbieterseiten</a>, für Anbieter mit dem Zusatz „Nicht auf der Anbieterseite geprüft“ (abgerufen am 21. Dezember 2026)</li>
+    <li><a href="https://www.fonds-super-markt.de/altersvorsorgedepot/dws/">FondsSuperMarkt: DWS Altersvorsorgedepots</a>, <a href="https://www.fundresearch.de/altersvorsorge/auch-union-investment-bietet-guenstiges-altersvorsorgedepot-an.php">Fundresearch: Angebot von Union Investment</a></li>
     <li><a href="https://www.cash-online.de/a/altersvorsorgedepot-2027-blackrock-und-morgenfund-starten-angebot-fuer-vermittler-730569/">Cash.Online: MorgenFund und BlackRock</a></li>
     <li><a href="https://www.test.de/Altersvorsorgedepot-Preiskampf-der-Anbieter-ING-Trade-Republic-Smartbroker-6335719-0/">Stiftung Warentest: Anbieterüberblick</a></li>
     <li><a href="https://www.finanztip.de/presse/altersvorsorgedepot-erste-anbieter-schliessen-aeltere-sparer-aus-schon-jahre-vor-der-rente/">Finanztip: Altersgrenzen und Mindestlaufzeiten</a>, <a href="https://www.finanztip.de/altersvorsorgedepot-vergleich/">Finanztip: Vergleich 12/2026</a></li>
@@ -596,6 +616,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
 </section>
 <footer class="fuss"><p><a href="https://www.mhbc.eu/impressum">Impressum</a> · <a href="https://www.mhbc.eu/datenschutz">Datenschutz</a></p>
   <p class="small">Die Seite liegt bei GitHub Pages. GitHub verarbeitet beim Aufruf technische Daten wie die IP-Adresse. Die Seite selbst setzt keine Cookies und hat keine Besucherstatistik. Eingaben im Rechner bleiben nur im eigenen Browser gespeichert.</p>
+  <p class="small">Fehler gefunden? Bitte über <a href="https://github.com/mhbc-eu/altersvorsorgedepot/issues">GitHub</a> oder die Kontaktdaten im Impressum melden.</p>
   <p class="mit" lang="en">Made with <span role="img" aria-label="love">&#9829;&#65038;</span> and AI (Claude)</p></footer>
 </main>
 <script>
@@ -641,57 +662,63 @@ const ANBIETER={
 gleit:[
  {n:'Trade Republic',s:[[1,0]],t:'0 % bei ausgewählten ETFs'},
  {n:'quirion',s:[[1,0]],t:'0 %, ETF-Kosten werden erstattet',h:'Kein Enddatum der Erstattung genannt'},
- {n:'flatex',s:[[1,0],[6,.07]],t:'0 % für fünf Jahre, danach höchstens 0,07 %'},
+ {n:'flatex',s:[[1,0],[6,.07]],t:'0 % für fünf Jahre, danach 0,06 bis 0,07 %'},
  {n:'finanzen.net ZERO',s:[[1,0],[5,.09]],t:'0 % bis Ende 2030, danach 0,09 %',h:'Erstattung nur mit aktivem Sparplan und zweitem Depot dort'},
  {n:'N26',s:[[1,0],[3,.09]],t:'0 % bis Ende 2028, danach rund 0,09 %',h:'Gilt bei Eröffnung bis 30. Juni 2027'},
  {n:'Consorsbank',s:[[1,0],[5,.12]],t:'0 % bis Ende 2030, danach 0,10 bis 0,12 %'},
- {n:'Scalable Capital',s:[[1,0],[2,.15]],ann:1,t:'0 % im Jahr 2027, danach widersprüchliche Angaben',h:'Ab 2028 mit 0,15 % gerechnet'},
- {n:'Smartbroker+',s:[[1,0],[4,.15]],ann:1,t:'0 % für drei Jahre, danach voraussichtlich unter 0,15 %',h:'Erstattung bis 25.000 € Depotwert'},
+ {n:'Scalable Capital',s:[[1,0],[2,.2]],ann:1,t:'0 %, ETF-Kosten werden erstattet',h:'Dauer der Erstattung nicht genannt, ab 2028 mit 0,2 % gerechnet'},
+ {n:'Smartbroker+',s:[[1,0],[4,.2]],ann:1,t:'0 % für drei Jahre, danach Fondskosten',h:'Danach mit 0,2 % gerechnet. Erstattung bis 25.000 €, ab dem vierten Jahr nur mit 15 Trades im Vorjahr'},
  {n:'Targobank',s:[[1,0],[3,.15]],t:'0 % für zwei Jahre, danach 0,14 bis 0,15 %'},
  {n:'Revolut',s:[[1,0],[7,.2]],ann:1,t:'0 % für sechs Jahre, danach übliche Fondskosten',h:'Danach mit 0,2 % gerechnet'},
  {n:'Bitpanda',s:[[1,0],[4,.2]],ann:1,t:'0 % bis Ende 2029, danach Fondskosten',h:'Danach mit 0,2 % gerechnet'},
- {n:'Traders Place',s:[[1,0],[3,.2]],ann:1,min:3,t:'0 % bis Ende 2028, danach Fondskosten',h:'Danach mit 0,2 % gerechnet, Erstattung bis 20.000 €'},
+ {n:'Traders Place',s:[[1,0],[3,.2]],ann:1,min:3,t:'0 % bis Ende 2028, danach Fondskosten',h:'Danach mit 0,2 % gerechnet. Erstattung bis 20.000 €'},
  {n:'Sparkassen (Deka)',s:[[1,.1]],t:'0,10 %'},
  {n:'comdirect',s:[[1,.1]],t:'0,10 % mit Einwilligung in E-Mail-Werbung',h:'Ohne Einwilligung 0,25 bis 0,40 %'},
  {n:'DKB',s:[[1,.19]],min:3,t:'0,19 %'},
  {n:'ING',s:[[1,.2]],t:'0,20 % plus Transaktionskosten'},
  {n:'Deutsche Bank, Postbank',s:[[1,.1],[3,.28]],t:'0,10 % für zwei Jahre, danach 0,28 %'},
- {n:'Accountable',s:[[1,.35]],max:64,t:'0,35 %',h:'Für Selbständige gedacht'},
+ {n:'Accountable',s:[[1,.35]],max:64,t:'voraussichtlich unter 0,35 %',h:'Für Selbständige gedacht'},
  {n:'apoBank',s:[[1,.35]],t:'höchstens 0,35 % erwartet'},
  {n:'Fidelity',s:[[1,.35]],fix:12,t:'rund 0,35 % plus 1 € im Monat'},
  {n:'DWS',s:[[1,.42]],t:'0,42 % (ETF-Variante)'},
  {n:'DEVK',s:[[1,.46]],t:'0,46 % bei 20 Jahren Laufzeit',h:'Für kürzere Laufzeiten nennt DEVK keinen Wert'},
- {n:'Oskar',s:[[1,.25],[2,.5]],t:'0,25 % im ersten Jahr, danach 0,50 %'},
- {n:'Hannoversche',s:[[1,.5]],t:'höchstens 0,50 %'},
- {n:'Union Investment',s:[[1,.65]],t:'rund 0,65 % Effektivkosten',h:'Über Volks- und Raiffeisenbanken'},
+ {n:'Oskar',s:[[1,.25],[2,.5]],t:'0,25 % im Jahr 2027, danach 0,50 %'},
+ {n:'Hannoversche',s:[[1,.5]],t:'höchstens 0,50 %',h:'Obergrenze vom Anbieter garantiert'},
+  {n:'UnitPlus',s:[[1,.52]],t:'0,49 bis 0,55 %'},
+  {n:'UmweltBank',s:[[1,.61]],max:63,t:'0,42 bis 0,80 % je nach Aufteilung',h:'Mit dem Mittelwert 0,61 % gerechnet'},
+ {n:'Union Investment Basis',s:[[1,.65]],t:'rund 0,65 % Effektivkosten',h:'Über Volks- und Raiffeisenbanken'},
+  {n:'Union Investment Lite',s:[[1,.2]],ann:1,t:'0,10 % plus Fondskosten',h:'Mit 0,2 % gerechnet, voraussichtlich ab Frühjahr 2027'},
  {n:'R+V',s:[[1,.73]],t:'ab 0,73 % Effektivkosten'},
  {n:'Commerzbank',s:[[1,.8]],t:'0,80 %',h:'Mit Beratung, gemanagte Fonds'},
- {n:'MorgenFund',s:[[1,1]],offen:1,h:'Verträge mit J.P. Morgan und Amundi sind zertifiziert. Abschluss nur über Vermittler'},
+ {n:'MorgenFund',s:[[1,1]],offen:1,h:'Verträge mit J.P. Morgan und Amundi sind zertifiziert. Abschluss online oder über Vermittler'},
  {n:'Allianz',s:[[1,1]],offen:1},
  {n:'LV 1871',s:[[1,1]],offen:1,max:65},
  {n:'Württembergische',s:[[1,1]],offen:1,min:6},
  {n:'AXA',s:[[1,1]],offen:1,max:62,min:8,h:'Auf Anfrage fünf statt acht Jahre'},
- {n:'Helvetia',s:[[1,1]],offen:1,max:59,min:10}],
+ {n:'Helvetia',s:[[1,1]],offen:1,max:59,min:10},
+  {n:'HUK-Coburg',s:[[1,1]],offen:1,h:'Genannt sind nur die Fondskosten von 0,06 bis 0,09 %'}],
 eigen:[
  {n:'Trade Republic',s:[[1,0]],t:'0 % bei ausgewählten ETFs'},
- {n:'Scalable Capital',s:[[1,0]],t:'ab 0 % bei ausgewählten ETFs',h:'Dauer der Erstattung widersprüchlich angegeben'},
+ {n:'Scalable Capital',s:[[1,0],[2,.2]],ann:1,t:'0 % bei ausgewählten ETFs',h:'Dauer der Erstattung nicht genannt, ab 2028 mit 0,2 % gerechnet'},
  {n:'ING',s:[[1,.2]],ann:1,t:'nur Fondskosten, ab 0,03 %'},
  {n:'flatex',s:[[1,.2]],ann:1,t:'nur Fondskosten, 0,03 bis 0,85 %'},
  {n:'Smartbroker+',s:[[1,.2]],ann:1,t:'nur Fondskosten',h:'Orders unter 500 € kosten 1 €'},
  {n:'Traders Place',s:[[1,.2]],ann:1,min:3,t:'nur Fondskosten',h:'Orders unter 500 € kosten 0,95 €'},
  {n:'Consorsbank',s:[[1,.2]],ann:1,t:'nur Fondskosten'},
- {n:'comdirect',s:[[1,.2]],ann:1,t:'nur Fondskosten bei rund 600 ETFs',h:'0,25 % Entgelt auf jede Auszahlung, nicht eingerechnet'},
+ {n:'N26',s:[[1,.2]],ann:1,t:'nur Fondskosten',h:'Orders außerhalb des Sparplans kosten 0,90 €'},
+  {n:'Bitpanda',s:[[1,.2]],ann:1,t:'nur Fondskosten',h:'Orders bei manchen Fonds kosten 1 €'},
+  {n:'comdirect',s:[[1,.2]],ann:1,t:'nur Fondskosten bei rund 600 ETFs',h:'0,25 % Entgelt auf jede Auszahlung, nicht eingerechnet'},
  {n:'Targobank',s:[[1,.2],[3,.35]],ann:1,t:'Fondskosten, ab dem dritten Jahr plus 0,15 %'},
  {n:'FNZ Bank',s:[[1,.55]],ann:1,t:'0,35 % (mindestens 56 € im Jahr) plus Fondskosten',mindest:56},
  {n:'DWS',s:[[1,1.05]],t:'0,83 bis 1,28 % je nach Auswahl'},
  {n:'R+V',s:[[1,1.02]],t:'ab 1,02 % Effektivkosten'}],
 man:[
  {n:'Trade Republic',s:[[1,.3]],t:'0,30 %, bei ausgewählten ETFs ohne Fondskosten'},
- {n:'UnitPlus',s:[[1,.53]],t:'0,49 bis 0,55 %'},
+ {n:'UnitPlus',s:[[1,.53]],t:'0,53 %'},
  {n:'Ginmon',s:[[1,.61]],t:'0,49 % plus 0,09 bis 0,15 % Fondskosten'},
  {n:'quirion',s:[[1,.65]],t:'0,48 % plus 0,13 bis 0,20 % Fondskosten'},
  {n:'Fidelity',s:[[1,.6]],fix:24,t:'rund 0,60 % plus 2 € im Monat'},
- {n:'growney',s:[[1,.85]],max:69,t:'0,68 % plus 0,06 bis 0,27 % Fondskosten'},
+ {n:'growney',s:[[1,.85]],max:69,t:'0,68 % plus 0,06 bis 0,27 % Fondskosten',h:'Ab 50.000 € Depotwert 0,38 % statt 0,68 %, nicht eingerechnet'},
  {n:'Deutsche Bank, Postbank',s:[[1,.99]],t:'0,99 % plus Transaktionskosten',h:'Mit Beratung, im Laufe von 2027'},
  {n:'Union Investment',s:[[1,1]],t:'1,0 %',h:'Endgültiger Preis erst zum Start'},
  {n:'DWS',s:[[1,1.13]],t:'1,13 %'},
@@ -703,7 +730,28 @@ g80:[
  {n:'Allianz',s:[[1,1.25]],offen:1},{n:'LV 1871',s:[[1,1.25]],offen:1,max:65},{n:'HUK-Coburg',s:[[1,1.25]],offen:1},{n:'DEVK',s:[[1,1.25]],offen:1,h:'Ab dem zweiten Quartal 2027'}],
 g100:[
  {n:'Union Investment',s:[[1,1.25]],offen:1,min:5},{n:'HUK-Coburg',s:[[1,1.25]],offen:1},{n:'DEVK',s:[[1,1.25]],offen:1,h:'Ab dem zweiten Quartal 2027'}]};
-const findeAnbieter=(a,n)=>n?ANBIETER[a].find(x=>x.n===n):null;
+// Anbieterseiten, auf denen die Kosten am 22. Dezember 2026 nachgelesen wurden. Wer hier fehlt, bekommt in der Tabelle den Zusatz „Nicht auf der Anbieterseite geprüft“.
+const SEITEN={'quirion':'https://www.quirion.de/altersvorsorgedepot-2027','flatex':'https://www.flatex.de/altersvorsorgedepot/','N26':'https://n26.com/de-de/altersvorsorgedepot','Consorsbank':'https://www.consorsbank.de/altersvorsorgedepot','Scalable Capital':'https://de.scalable.capital/altersvorsorgedepot','Smartbroker+':'https://smartbrokerplus.de/de-de/altersvorsorgedepot/','Targobank':'https://www.targobank.de/de/vermoegen/altersvorsorgedepot.html','Bitpanda':'https://www.bitpanda.com/de/altersvorsorgedepot','Traders Place':'https://tradersplace.de/angebot/uebersicht/altersvorsorgedepot','Sparkassen (Deka)':'https://www.deka.de/privatkunden/aktuelles-themen/informationen/altersvorsorge-reform','DKB':'https://www.dkb.de/privatkunden/investieren/altersvorsorgedepot','ING':'https://www.ing.de/sparen-anlegen/altersvorsorge-depot/','Deutsche Bank, Postbank':'https://www.postbank.de/privatkunden/produkte/versicherungen-vorsorge/altersvorsorge/altersvorsorgedepot.html','Accountable':'https://www.accountable.de/altersvorsorgedepot/','apoBank':'https://www.apobank.de/unsere-leistungen/vorsorge/altersvorsorgedepot','Fidelity':'https://www.fidelity.de/produkte-services/anlageloesungen/fidelity-vorsorgedepot/','DEVK':'https://www.devk.de/produkte/altersvorsorge/riester-oder-altersvorsorgedepot','Oskar':'https://www.oskar.de/kosten/','Hannoversche':'https://www.hannoversche.de/altersvorsorge/altersvorsorgedepot/standarddepot','UnitPlus':'https://unitplus.eu/altersvorsorgedepot','UmweltBank':'https://www.umweltbank.de/lp/altersvorsorgedepot/','R+V':'https://www.ruv.de/altersvorsorge/private-rentenversicherung/altersvorsorgedepot','Commerzbank':'https://www.commerzbank.de/privatkunden/investieren/depot/altersvorsorgedepot/','MorgenFund':'https://www.morgenfund.com/de/faq-vorsorgedepot','LV 1871':'https://www.lv1871.de/altersvorsorgedepot/','Württembergische':'https://www.wuerttembergische.de/vermoegen-vorsorge/altersvorsorgedepot/','AXA':'https://www.axa.de/pk/altersvorsorge/p/altersvorsorgedepot','HUK-Coburg':'https://www.huk.de/gesundheit-vorsorge-vermoegen/altersvorsorge/standarddepot.html','growney':'https://growney.de/kosten'};
+// Eigene Angaben des Besuchers: neue Anbieter und geänderte Kosten. k: Prozent im Jahr, f: fester Betrag in Euro im Jahr
+let EIGEN={neu:[],kosten:{}},LISTE={};
+const saubererName=n=>String(n==null?'':n).replace(/[<>"&`]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
+const grenze=(v,max)=>{const n=typeof v==='number'?v:parseFloat(String(v==null?'':v).trim().replace(',','.'));return isFinite(n)&&n>=0&&n<=max?n:null;};
+const kostenText=(k,f)=>k.toLocaleString('de-DE',{maximumFractionDigits:3})+' %'+(f?' plus '+f.toLocaleString('de-DE',{maximumFractionDigits:2})+' € im Jahr':'');
+// prüft die Angaben (auch gespeicherte) und baut daraus die Listen, aus denen alle Teile der Seite lesen
+function setzeEigen(g){
+  EIGEN={neu:[],kosten:{}};
+  const ok=e=>{const k=e?grenze(e.k,5):null,f=e?grenze(e.f||0,1000):null;return k===null||f===null?null:{k,f};};
+  for(const a in ANBIETER){
+    const namen=new Set(ANBIETER[a].map(x=>x.n.toLowerCase()));
+    for(const x of ANBIETER[a]){const e=ok(g&&g.kosten&&g.kosten[a+'|'+x.n]);if(e)EIGEN.kosten[a+'|'+x.n]=e;}
+    for(const y of g&&Array.isArray(g.neu)?g.neu.slice(0,200):[]){const e=y&&y.a===a?ok(y):null,n=e?saubererName(y.n):'';if(n&&!namen.has(n.toLowerCase())){namen.add(n.toLowerCase());EIGEN.neu.push({a,n,k:e.k,f:e.f});}}
+    LISTE[a]=[...ANBIETER[a].map(x=>{const e=EIGEN.kosten[a+'|'+x.n];
+      return e?{n:x.n,max:x.max,min:x.min,s:[[1,e.k]],fix:e.f,t:kostenText(e.k,e.f),h:'Von dir geändert, vorher: '+(x.offen?'offen':x.t),geaendert:1}:x;}),
+      ...EIGEN.neu.filter(y=>y.a===a).map(y=>({n:y.n,s:[[1,y.k]],fix:y.f,t:kostenText(y.k,y.f),h:'Von dir hinzugefügt',neu:1}))];
+  }
+}
+setzeEigen(null);
+const findeAnbieter=(a,n)=>n?LISTE[a].find(x=>x.n===n):null;
 const passtAnbieter=(p,x)=>!(x.max&&p.alter>x.max)&&!(x.min&&p.start-p.alter<x.min);
 // Kosten eines Vertrags im Vertragsjahr t (1 = 2027): Prozentsatz und fester Betrag
 function kosten(p,v,t){
@@ -883,7 +931,7 @@ function zeige(){
   if(F.erst<=0.5)h.push('Dein Steuersatz bringt keinen Vorteil über die Zulage hinaus. Es bleibt bei der Zulage.');
   if(F.u>0)h.push(`${eur(F.u)} im Jahr liegen über der Fördergrenze. Dafür gibt es weder Zulage noch Steuerabzug.`);
   if(r.V.some(v=>v.anlage==='gleit'&&v.q>.5)&&p.start-p.alter<=5)h.push('Das Standarddepot startet hier wegen der kurzen Laufzeit direkt mit höchstens 50 % Aktienfonds.');
-  if(p.kv>0)h.push('Mit freiwilliger gesetzlicher Versicherung fallen Beiträge auf die Auszahlung an. Prüfe, ob du im Alter pflichtversichert sein kannst.');
+  if(p.kv>0)h.push('Mit freiwilliger gesetzlicher Versicherung fallen Beiträge auf die Auszahlung an. Für Pflichtversicherte gilt das nicht.');
   if(r.boden)h.push(`Zugesagt sind mindestens ${eur(r.boden)} zu Beginn der Auszahlung.`);
   if(p.auszahlung==='alles')h.push(`Zurückzuzahlen sind ${eur(r.rueck)} Förderung. Das setzt voraus, dass der Vertrag eine Kündigung mit Auszahlung erlaubt.`);
   if(p.auszahlung==='rente')h.push('Die Rente läuft lebenslang. Beim Tod verfällt der restliche Wert, wenn keine Rentengarantiezeit vereinbart ist.');
@@ -948,7 +996,7 @@ const FRAGEN=[
   {f:()=>'Was bekomme ich ausgezahlt?',n:'Nach Steuern',w:(r,p)=>p.auszahlung==='alles'?eur(r.lumpNet)+' einmalig':eur(r.m1)+' im Monat',
    t:(r,p)=>p.auszahlung==='alles'?'Alles auf einmal, nach Steuern und nach Rückzahlung der Förderung.'
      :`Die Monatsrate im 1. Jahr, nach Steuern.${p.teil?` Dazu kommt ein Sofortbetrag von ${eur(r.lumpNet)}.`:''} ${p.auszahlung==='rente'?`Sie läuft lebenslang. Bis ${p.ende} sind es`:`Bis ${p.ende} sind es`} zusammen ${eur(r.sumA)}.`},
-  {f:()=>'Lohnt sich das?',n:'Vorteil gegenüber normalem ETF-Depot, nach Steuern',w:r=>r.plus>=0?eur(r.plus)+' mehr':eur(-r.plus)+' weniger',
+  {f:()=>'Wie viel ist das im Vergleich?',n:'Vorteil gegenüber normalem ETF-Depot, nach Steuern',w:r=>r.plus>=0?eur(r.plus)+' mehr':eur(-r.plus)+' weniger',
    t:(r,p)=>`Verglichen mit einem normalen ETF-Depot ohne Förderung, in das du gleich viel selbst bezahlst. Dort wären es bis ${p.ende} nach Steuern und ${pz(p.kEtf*100)} Kosten im Jahr ${eur(r.sumE)} statt ${eur(r.sumA)}. ${grenzText(p)}`}
 ];
 function lage(r,p){
@@ -990,7 +1038,7 @@ function formen(){
 let bForm=null;
 // Reihenfolge allein nach Kosten bis zum Ende der Auszahlung, dann Kosten offen, dann nicht möglich. Gleichstand: alphabetisch.
 function rangliste(p,a,q){
-  return ANBIETER[a].map(x=>{const b=einzeln(p,a,q);b.anbieter=Object.assign({},b.anbieter,{[a]:x.n});const r=rechne(b),ok=passtAnbieter(p,x);
+  return LISTE[a].map(x=>{const b=einzeln(p,a,q);b.anbieter=Object.assign({},b.anbieter,{[a]:x.n});const r=rechne(b),ok=passtAnbieter(p,x);
     return {x,r,k:kostenBis(b,r),ok,gruppe:!ok?2:x.offen?1:0};})
     .sort((u,v)=>(u.gruppe-v.gruppe)||(Math.round(u.k.ende)-Math.round(v.k.ende))||u.x.n.localeCompare(v.x.n,'de'));
 }
@@ -1006,13 +1054,14 @@ function anbieterTabelle(){
   const p=P(),zwei=p.kombi&&ziel===2,aktiv=zwei?p.anlage2:p.anlage,a=bForm||aktiv,q=(zwei?p.anteil2:p.anteil)[a],wahl=(zwei?p.anbieter2:p.anbieter)[a];
   $('b-form').innerHTML=Object.keys(MAXQ).map(k=>`<button type="button" data-b="${k}" aria-pressed="${k===a}">${ANLAGE[k]}</button>`).join('');
   $('cap-b').textContent=`${kopf(p)}. Anlageform: ${ANLAGE[a]} mit ${Math.round(q*100)} % Aktien, Beitrag ${eur(p.beitrag)} pro Jahr in einem Vertrag, Auszahlung ab ${p.start}, Auszahlungsart: ${AUSZAHLUNG[p.auszahlung]}. Kosten bis ${p.start} vor Steuern, alle übrigen Beträge nach Steuern.`;
+  eigenForm();
   const zeilen=rangliste(p,a,q);
   const vorteil=x=>(x>=0?'+ ':'– ')+eur(Math.abs(x)),e0=zeilen[0].r,ek=etfKostenBis(einzeln(p,a,q),e0);
   $('grenze').textContent=grenzText(einzeln(p,a,q));
   const etf=`<tr class="ref"><th scope="row">Normales ETF-Depot</th><td>${pz(p.kEtf*100)}<small>Zum Vergleich: ohne Förderung, gleich viel selbst bezahlt</small></td><td class="n">${eur(ek.start)}</td><td class="n">${eur(ek.ende)}</td><td class="n">${eur(e0.sumE)}</td><td class="n">–</td></tr>`;
   $('t-anbieter').innerHTML=`<thead><tr><th scope="col">Anbieter</th><th scope="col">Kosten im Jahr</th><th scope="col" class="n">Kosten bis ${p.start}</th><th scope="col" class="n">Kosten bis ${p.ende}</th><th scope="col" class="n">Ausgezahlt bis ${p.ende}</th><th scope="col" class="n">Vorteil</th></tr></thead><tbody>${etf}`+zeilen.map(({x,r,k,ok})=>{
     const an=aktiv===a&&wahl===x.n,text=x.offen?`Offen, gerechnet mit ${pz(x.s[0][1])}`:x.t,vor=x.offen?(a==='gleit'?'bis ':'ca. '):'';
-    return `<tr class="${an?'on':''}${ok?'':' aus'}"><th scope="row">${ok?`<button type="button" class="pick" data-n="${x.n}" aria-pressed="${an}">${x.n}</button>`:x.n}</th><td>${text}${x.h?`<small>${x.h}</small>`:''}${ok?'':`<small><b>Nicht möglich:</b> ${grund(p,x)}</small>`}</td>${ok?`<td class="n">${vor}${eur(k.start)}</td><td class="n">${vor}${eur(k.ende)}</td><td class="n">${eur(r.sumA)}</td><td class="n">${vorteil(r.plus)}</td>`:'<td class="n">–</td>'.repeat(4)}</tr>`;}).join('')+'</tbody>';
+    return `<tr class="${an?'on':''}${ok?'':' aus'}"><th scope="row">${ok?`<button type="button" class="pick" data-n="${x.n}" aria-pressed="${an}">${x.n}</button>`:x.n}</th><td>${text} <button type="button" class="aendern" data-n="${x.n}" aria-label="Kosten von ${x.n} ändern">ändern</button>${x.h?`<small>${x.h}</small>`:''}${SEITEN[x.n]||x.neu||x.geaendert?'':'<small>Nicht auf der Anbieterseite geprüft</small>'}${ok?'':`<small><b>Nicht möglich:</b> ${grund(p,x)}</small>`}</td>${ok?`<td class="n">${vor}${eur(k.start)}</td><td class="n">${vor}${eur(k.ende)}</td><td class="n">${eur(r.sumA)}</td><td class="n">${vorteil(r.plus)}</td>`:'<td class="n">–</td>'.repeat(4)}</tr>`;}).join('')+'</tbody>';
 }
 function kacheln(){
   const p=P();
@@ -1121,6 +1170,49 @@ $('laden').hidden=!/^https?:$/.test(location.protocol); // in der heruntergelade
 // Helle Ansicht ist der Standard, dunkel nur auf Wunsch. Die Wahl bleibt im Browser gespeichert.
 (function(){const b=$('ansicht'),w=document.documentElement,text=()=>{b.textContent=w.dataset.theme==='dark'?'Helle Ansicht':'Dunkle Ansicht';};
   b.addEventListener('click',()=>{const d=w.dataset.theme!=='dark';if(d)w.dataset.theme='dark';else delete w.dataset.theme;text();try{localStorage.setItem('avd2027-ansicht',d?'dunkel':'hell');}catch(e){}});text();})();
+// Eigene Anbieter und geänderte Kosten, gespeichert nur im Browser
+const EKEY='avd2027-eigene';
+let eigenStand='';
+const formAktiv=()=>{const p=P();return bForm||(p.kombi&&ziel===2?p.anlage2:p.anlage);};
+function eigenForm(name){
+  const a=formAktiv(),e=$('e-anbieter'),alt=name!==undefined?name:e.value;
+  $('e-form').textContent=ANLAGE[a];
+  e.innerHTML='<option value="">Neuer Anbieter</option>'+LISTE[a].slice().sort((u,v)=>u.n.localeCompare(v.n,'de')).map(x=>`<option value="${x.n}">${x.n}</option>`).join('');
+  e.value=findeAnbieter(a,alt)?alt:'';
+  // angefangene Eingaben bleiben stehen, solange Anlageform und Anbieter gleich bleiben
+  const jetzt=a+'|'+e.value;if(name!==undefined||jetzt!==eigenStand){eigenStand=jetzt;eigenFelder();}
+}
+function eigenFelder(){
+  const x=findeAnbieter(formAktiv(),$('e-anbieter').value),komma=v=>String(v).replace('.',',');
+  $('f-e-name').hidden=!!x;$('e-k').value=x?komma(x.s[x.s.length-1][1]):'';$('e-f').value=x&&x.fix?komma(x.fix):'';
+  $('e-weg').hidden=!(x&&(x.neu||x.geaendert));$('e-weg').textContent=x&&x.neu?'Anbieter entfernen':'Änderung zurücknehmen';
+  $('e-alle').hidden=!EIGEN.neu.length&&!Object.keys(EIGEN.kosten).length;
+}
+const eigenMeldung=t=>{$('e-meldung').textContent=t;$('e-meldung').hidden=!t;};
+function eigenSpeichern(g,name,text){
+  setzeEigen(g);try{localStorage.setItem(EKEY,JSON.stringify(EIGEN));}catch(e){}
+  PERSONEN.forEach(k=>['anbieter','anbieter2'].forEach(f=>{for(const a in S[k][f])if(S[k][f][a]&&!findeAnbieter(a,S[k][f][a]))S[k][f][a]='';}));
+  zeige();eigenForm(name);eigenMeldung(text);
+}
+$('eigen').addEventListener('submit',e=>{e.preventDefault();
+  const a=formAktiv(),x=findeAnbieter(a,$('e-anbieter').value),n=x?x.n:saubererName($('e-name').value),k=grenze($('e-k').value,5),f=grenze($('e-f').value.trim()||0,1000),g=kopie(EIGEN);
+  const fehlt=(t,id)=>{eigenMeldung(t);$(id).focus();};
+  if(!n)return fehlt('Bitte einen Namen eingeben.','e-name');
+  if(!x&&LISTE[a].some(y=>y.n.toLowerCase()===n.toLowerCase()))return fehlt('Diesen Anbieter gibt es bei dieser Anlageform schon. Bitte oben unter „Anbieter“ auswählen.','e-anbieter');
+  if(k===null)return fehlt('Bitte die Kosten im Jahr als Zahl von 0 bis 5 eingeben.','e-k');
+  if(f===null)return fehlt('Bitte den festen Betrag als Zahl von 0 bis 1000 eingeben.','e-f');
+  if(x&&!x.neu)g.kosten[a+'|'+n]={k,f};else{g.neu=g.neu.filter(y=>!(y.a===a&&y.n===n));g.neu.push({a,n,k,f});}
+  eigenSpeichern(g,n,`Übernommen: ${n} mit ${kostenText(k,f)}. Der Anbieter steht mit diesen Kosten in der Tabelle und im Rechner.`);});
+$('e-anbieter').addEventListener('change',()=>{eigenFelder();eigenMeldung('');});
+$('e-weg').addEventListener('click',()=>{const a=formAktiv(),n=$('e-anbieter').value,x=findeAnbieter(a,n),g=kopie(EIGEN);if(!x)return;
+  if(x.neu)g.neu=g.neu.filter(y=>!(y.a===a&&y.n===n));else delete g.kosten[a+'|'+n];
+  eigenSpeichern(g,x.neu?'':n,x.neu?`${n} ist entfernt.`:`Für ${n} gelten wieder die ursprünglichen Kosten.`);});
+$('e-alle').addEventListener('click',()=>eigenSpeichern(null,'','Alle eigenen Angaben sind gelöscht.'));
+const zumFormular=()=>$('eigen').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+$('t-anbieter').addEventListener('click',e=>{const b=e.target.closest('.aendern');if(!b)return;eigenForm(b.dataset.n);eigenMeldung('');zumFormular();$('e-k').focus({preventScroll:true});});
+[['',1],['2',2]].forEach(([k,z])=>$('zu-eigen'+k).addEventListener('click',e=>{e.preventDefault();ziel=z;bForm=null;zeige();eigenForm($('anbieter'+k).value);eigenMeldung('');zumFormular();$('e-anbieter').focus({preventScroll:true});}));
+$('q-seiten').innerHTML='Anbieterseiten, abgerufen am 22. Dezember 2026: '+Object.keys(SEITEN).sort((u,v)=>u.localeCompare(v,'de')).map(n=>`<a href="${SEITEN[n]}">${n}</a>`).join(', ');
+try{setzeEigen(JSON.parse(localStorage.getItem(EKEY)));}catch(e){setzeEigen(null);}
 namen();
 fuelle();
 </script>
