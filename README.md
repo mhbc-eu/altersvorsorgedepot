@@ -7,14 +7,14 @@ Förderung, Kosten und Auszahlung des Altersvorsorgedepots einfach erklärt, mit
 > [!IMPORTANT]
 > **Bitte zuerst lesen**
 >
-> - **Keine Anlage- oder Steuerberatung.** Diese Seite informiert nur und rechnet mit vereinfachten Annahmen.
-> - **Keine Empfehlung für einen Anbieter oder ein Produkt.** Die Reihenfolge der Anbieter folgt allein den angekündigten Kosten. Wo Angaben fehlen, steht die Annahme dabei.
+> - **Keine Anlage- oder Steuerberatung.** Die Modellrechnung dient der Orientierung. Sie ist keine Prognose. Höhere Auszahlungen im Modell sagen nichts darüber aus, ob ein Produkt zu dir passt.
+> - **Keine Empfehlung für einen Anbieter oder ein Produkt.** Die Anbieter sind nach der berechneten Kostenwirkung sortiert. Offene Kosten und nicht verfügbare Angebote stehen in eigenen Gruppen.
 > - **Keine Provisionen.** Für diese Seite gibt es von keinem Anbieter Provisionen, sonstige Vergünstigungen oder Kickbacks.
 > - **Offenlegung.** Der Betreiber dieser Seite ist teilweise als Berater für Unternehmen tätig, die hier aufgeführt sind. Das hat keinen Einfluss darauf, welche Kosten hier für die einzelnen Anbieter stehen und in welcher Reihenfolge die Anbieter in der Tabelle „Anbieter im Vergleich“ und in der Auswahl im Rechner erscheinen.
-> - **Stand der Daten: 22. Dezember 2026.** Die Anbieterkosten sind eine Momentaufnahme. Wo sie sich nicht auf der Seite des Anbieters nachlesen ließen, steht das dabei.
+> - **Stand der Daten: 23. Dezember 2026.** Die Anbieterkosten sind eine Momentaufnahme. Wo sie sich nicht auf der Seite des Anbieters nachlesen ließen, steht das dabei.
 > - **Keine Garantie und keine Pflicht zur Aktualisierung.** Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen. Kosten und Gesetze können sich jederzeit ändern.
 > - **Eigene Angaben ohne Gewähr.** Kosten lassen sich ändern und Anbieter hinzufügen. Diese Werte bleiben nur im eigenen Browser und werden nicht geprüft.
-> - **Verluste sind möglich.** Wertpapiere können an Wert verlieren. Vor einem Abschluss die Unterlagen des Anbieters prüfen und bei Bedarf fachlich beraten lassen.
+> - **Verluste sind möglich.** Renditen, Kosten, Steuern und Sozialabgaben können sich ändern. Die tatsächlichen Auszahlungen können deutlich niedriger ausfallen.
 
 ![Rechner mit Beispielauswahl links und Ergebnis in acht Fragen rechts](bilder/rechner.png)
 
@@ -28,7 +28,7 @@ Es ist keine Installation und kein Konto nötig. Eingaben im Rechner bleiben nur
 
 ## Was drin ist
 
-- **Rechner:** Beitrag, Zulage, Steuererstattung, Depotwert, Anbieterkosten und Auszahlung, verglichen mit einem normalen ETF-Depot
+- **Rechner:** Beitrag, Zulage, Steuerersparnis, Depotwert, Anbieterkosten und Auszahlung, verglichen mit einem normalen ETF-Depot
 - **Eigene Anbieter:** Kosten ändern und Anbieter ergänzen, gespeichert nur im eigenen Browser
 - **Beispiele:** Angestellt, Freiberuflich, Familienvater, Berufseinstieg, Alleinerziehend und Teilzeit
 - **Erklärungen:** Anlageformen, Auszahlungsarten, ein oder zwei Verträge, Steuer und Regeln

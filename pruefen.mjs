@@ -17,7 +17,7 @@ pruefe(!/prefers-color-scheme/.test(t) && t.includes('id="ansicht"'), 'startet i
 pruefe(!/EMPFEHLUNG|Empfehlung für das|Passt, wenn|Lohnt sich das|sind sinnvoll|ist besser<|beste Einstieg|Nichts überstürzen/.test(t), 'keine Empfehlungen und keine Ratschläge');
 pruefe(!/<(script|link|img|iframe)[^>]+(src|href)=/.test(t) && !/url\(\s*["']?https?:|@import|fetch\(/.test(t), 'lädt nichts von fremden Servern');
 const js = s.slice(s.lastIndexOf('<script>') + 8, s.lastIndexOf('</script>')), kern = js.slice(0, js.indexOf('// ---------- Oberfläche'));
-const N = new Function(kern + ';return {rechne,PROFILE,ANBIETER,zulage,kostenBis,setzeEigen,findeAnbieter,liste:()=>LISTE,einzeln}')();
+const N = new Function(kern + ';return {rechne,rentenvergleich,kvBeitrag,PROFILE,ANBIETER,zulage,kostenBis,setzeEigen,findeAnbieter,liste:()=>LISTE,einzeln}')();
 pruefe(N.zulage(1800, 0) === 540 && N.zulage(1800, 2) === 1140 && N.zulage(119, 0) === 0, 'Zulage nach §§ 84 bis 86 EStG');
 let z = 0; for (const p of Object.values(N.PROFILE)) for (const a of ['plan', 'rente', 'alles']) for (const k of [false, true]) { const r = N.rechne({ ...p, auszahlung: a, kombi: k }); if (![r.K0, r.sumA, r.sumE, r.plus].every(Number.isFinite)) z++; }
 pruefe(z === 0, 'alle Beispiele rechnen ohne Fehler');
@@ -28,5 +28,38 @@ const neu = N.liste().gleit.filter(x => x.neu);
 pruefe(neu.length === 1 && !/[<>"]/.test(neu[0].n) && Math.abs(mitAnbieter(neu[0].n) - dkb) < .01, 'eigener Anbieter wird bereinigt und richtig gerechnet');
 pruefe(mitAnbieter('DKB') < dkb && !N.findeAnbieter('gleit', 'quirion').geaendert, 'geänderte Kosten wirken, ungültige werden verworfen');
 N.setzeEigen(null); pruefe(JSON.stringify(N.liste()) === vorher && mitAnbieter('DKB') === dkb, 'eigene Angaben lassen sich vollständig zurücknehmen');
+const varianten = new Function(kern + js.slice(js.indexOf('const pct='),js.indexOf('const KEY=')) +
+  js.slice(js.indexOf('function szenarien('),js.indexOf('function zeigeSzenarien(')) + ';return szenarien')();
+const offen = ['gleit','eigen'].flatMap(a => N.liste()[a].filter(x => x.s[0][1] === 0 && x.h?.includes('offener Dauer')));
+pruefe(offen.length === 5 && offen.every(x => x.s[1][0] === 2 && x.s[1][1] === (x.n === 'quirion' ? .08 : .2)), 'gleiche Dauer und getrennte Fondskosten bei offenen Fristen');
+let korrekt = true;
+for (const profil of Object.values(N.PROFILE)) for (const auszahlung of ['plan','rente','alles']) for (const kombi of [false,true]) {
+  const p = {...profil,auszahlung,kombi}, vor = JSON.stringify(p), r = N.rechne(p);
+  const rows = varianten(p,r);
+  korrekt &&= rows.length === 4 && rows.every(([,x]) => Number.isFinite(x.plus)) &&
+    rows[0][1] === r && rows[3][1].sumE === r.sumE && rows[3][1].sumA <= r.sumA && JSON.stringify(p) === vor;
+}
+pruefe(korrekt, 'Szenarien für alle Beispiele, Auszahlungsarten und Vertragszahlen ohne Änderung der Eingaben');
+const freiwillig = {...N.PROFILE.person2,kv:.21,kvAndere:75500};
+pruefe(N.kvBeitrag(freiwillig,2000)===210 && N.kvBeitrag(freiwillig,500)===105 &&
+  N.kvBeitrag({...freiwillig,kvAndere:80000},2000)===0, 'Beiträge nur bis zur verbleibenden Beitragsbemessungsgrenze');
+let deckel=true,crash=true;
+for (const profil of Object.values(N.PROFILE)) for (const kombi of [true,false]) {
+  const p={...profil,kombi,teil:.3};
+  for (const auszahlung of ['plan','rente','alles']) {
+    const a=N.rechne({...p,auszahlung}),b=N.rechne({...p,auszahlung,kv:.21,kvAndere:76500});
+    deckel &&= a.sumA===b.sumA && a.sumE===b.sumE;
+  }
+  const raten=q=>N.rechne(q).reihe.filter(j=>j.phase==='aus').map(j=>j.nettoA);
+  const a=raten(p),b=raten({...p,crashImPlan:true});
+  crash &&= a[0]===b[0] && a[1]===b[1] && a[2]>b[2];
+}
+pruefe(deckel,'keine Zusatzbeiträge bei ausgeschöpfter Grenze in beiden Depots');
+pruefe(crash,'Aktiencrash im zweiten Jahr verändert erst die dritte Rate');
+const ohneAktien={...P1,anteil:{...P1.anteil,gleit:0}};
+pruefe(N.rechne(ohneAktien).sumA===N.rechne({...ohneAktien,crashImPlan:true}).sumA,'kein Crashverlust ohne Aktien');
+const muster={...N.PROFILE.person2,rAktien:0,rSicher:0,kAvd:0,rf:40,zveAlter:0};
+pruefe(N.rentenvergleich(muster).ab===88 && N.rentenvergleich({...muster,rf:15}).ab===null &&
+  N.rentenvergleich({...muster,auszahlung:'alles',teil:.3}).teil===0,'Rentenvergleich inklusive fehlendem Vorsprung und Einmalzahlung');
 try { new Function(js); pruefe(true, 'Skript ist gültig'); } catch (e) { pruefe(false, 'Skript: ' + e.message); }
 process.exit(fehler ? 1 : 0);

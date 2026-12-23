@@ -110,7 +110,7 @@ details .in{display:grid;gap:.85rem;padding-top:.5rem}
 #vergleich .stand{background:var(--form)}#vergleich .stand th{box-shadow:-.75rem 0 0 var(--form)}#vergleich .stand td:last-child{box-shadow:.75rem 0 0 var(--form)}
 .scroll.rand{margin-inline:-.75rem;padding-inline:.75rem}
 .fragen li:last-child{border-bottom:2px solid var(--fg)}
-#vergleich th small{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+#vergleich small{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
 .notes{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .notes li{background:var(--note);color:var(--note-fg);padding:.65rem .85rem;font-size:.98rem;line-height:1.45}
 .chart{position:relative;background:var(--surface);border:1px solid var(--line);padding:1rem .75rem .5rem}
@@ -233,14 +233,14 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
   <div class="titel"><h1>Altersvorsorgedepot 2027</h1><button type="button" id="ansicht">Dunkle Ansicht</button></div>
   <div class="hinweis" role="note"><details open><summary><h2>Bitte zuerst lesen</h2></summary>
     <ul>
-      <li><b>Keine Anlage- oder Steuerberatung.</b> Diese Seite informiert nur und rechnet mit vereinfachten Annahmen.</li>
-      <li><b>Keine Empfehlung für einen Anbieter oder ein Produkt.</b> Die Reihenfolge der Anbieter folgt allein den angekündigten Kosten. Wo Angaben fehlen, steht die Annahme dabei.</li>
+      <li><b>Keine Anlage- oder Steuerberatung.</b> Die Modellrechnung dient der Orientierung. Sie ist keine Prognose. Höhere Auszahlungen im Modell sagen nichts darüber aus, ob ein Produkt zu dir passt.</li>
+      <li><b>Keine Empfehlung für einen Anbieter oder ein Produkt.</b> Die Anbieter sind nach der berechneten Kostenwirkung sortiert. Offene Kosten und nicht verfügbare Angebote stehen in eigenen Gruppen.</li>
       <li><b>Keine Provisionen.</b> Für diese Seite gibt es von keinem Anbieter Provisionen, sonstige Vergünstigungen oder Kickbacks.</li>
       <li><b>Offenlegung.</b> Der Betreiber dieser Seite ist teilweise als Berater für Unternehmen tätig, die hier aufgeführt sind. Das hat keinen Einfluss darauf, welche Kosten hier für die einzelnen Anbieter stehen und in welcher Reihenfolge die Anbieter in der Tabelle „Anbieter im Vergleich“ und in der Auswahl im Rechner erscheinen.</li>
-      <li><b>Stand der Daten: 22. Dezember 2026.</b> Die Anbieterkosten sind eine Momentaufnahme. Wo sie sich nicht auf der Seite des Anbieters nachlesen ließen, steht das dabei.</li>
+      <li><b>Stand der Daten: 23. Dezember 2026.</b> Die Anbieterkosten sind eine Momentaufnahme. Wo sie sich nicht auf der Seite des Anbieters nachlesen ließen, steht das dabei.</li>
       <li><b>Keine Garantie und keine Pflicht zur Aktualisierung.</b> Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen. Kosten und Gesetze können sich jederzeit ändern.</li>
       <li><b>Eigene Angaben ohne Gewähr.</b> Kosten lassen sich ändern und Anbieter hinzufügen. Diese Werte bleiben nur im eigenen Browser und werden nicht geprüft.</li>
-      <li><b>Verluste sind möglich.</b> Wertpapiere können an Wert verlieren. Vor einem Abschluss die Unterlagen des Anbieters prüfen und bei Bedarf fachlich beraten lassen.</li>
+      <li><b>Verluste sind möglich.</b> Renditen, Kosten, Steuern und Sozialabgaben können sich ändern. Die tatsächlichen Auszahlungen können deutlich niedriger ausfallen.</li>
     </ul></details></div>
   <div class="laden" id="laden" hidden><a href="index.html" download="Altersvorsorgedepot-2027.html">Seite herunterladen</a><span class="small">Eine HTML-Datei, die ohne Internet im Browser läuft. Eingaben im Rechner bleiben nur in deinem Browser.</span></div>
   <p class="bsp" id="bsp"></p>
@@ -249,7 +249,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
   <p>Wähle zwei oder drei Beispiele für die Tabelle. Klickst du ein viertes an, fällt das zuerst gewählte weg.</p>
   <div class="chips" id="wahl" role="group" aria-label="Beispiele für die Tabelle"></div>
   <div class="scroll rand"><table id="vergleich"></table></div>
-  <p class="small">Es sind Rechenbeispiele, die Beträge sind nicht um die Inflation bereinigt. Beim Familienvater ist nur sein eigener Vertrag gerechnet, seine Frau verdient 20.000 € brutto. Alle Angaben lassen sich im Rechner ändern, die Tabelle rechnet mit. Ein normales ETF-Depot ist das gewöhnliche Wertpapierdepot ohne Förderung. Stand der Recherche: 22. Dezember 2026.</p>
+  <p class="small">Modellrechnung in künftigen Euro. „Heute“ zeigt die Kaufkraft bei 2 % Inflation pro Jahr. Beim Familienvater ist nur sein eigener Vertrag gerechnet, seine Frau verdient 20.000 € brutto. Alle Angaben lassen sich im Rechner ändern, die Tabelle rechnet mit. Ein normales ETF-Depot ist das gewöhnliche Wertpapierdepot ohne Förderung. Stand der Recherche: 23. Dezember 2026.</p>
 </section>
 
 <section aria-labelledby="h-rechner">
@@ -312,12 +312,17 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
         <div class="f" id="f-teil"><div class="row"><label for="teil">Sofortbetrag zu Beginn</label><output id="o-teil" for="teil"></output></div><input id="teil" type="range" min="0" max="30" step="5"></div>
         <div class="f"><label for="zveAlter">Übriges zu versteuerndes Einkommen im Alter (€ pro Jahr)</label><input id="zveAlter" inputmode="numeric" data-euro><span class="hint">Rente, Mieten und Ähnliches. Bei Zusammenveranlagung für beide. Platzhalter, bitte anpassen.</span></div>
         <div class="f"><label for="kv">Krankenversicherung im Alter</label><select id="kv"><option value="0">pflichtversichert (KVdR) oder privat</option><option value="0.21">freiwillig gesetzlich, rund 21 %</option></select></div>
+        <div class="f" id="f-kvAndere" hidden>
+          <label for="kvAndere">Sonstige beitragspflichtige Einnahmen im Alter (€ pro Jahr, optional)</label>
+          <input id="kvAndere" inputmode="numeric" data-euro placeholder="0" aria-describedby="kv-hilfe">
+          <span class="hint" id="kv-hilfe"></span>
+        </div>
       </fieldset>
       <details id="mehr"><summary>Rendite und Kosten</summary><div class="in">
         <p class="small">Die Kosten hier gelten, solange in Schritt 3 kein Anbieter gewählt ist.</p>
         <div class="grid2">
           <div class="f"><label for="rAktien">Aktien-ETF, % pro Jahr</label><input id="rAktien" type="number" step="0.5" min="-5" max="12"></div>
-          <div class="f"><label for="rSicher">Sicherer Fonds, % pro Jahr</label><input id="rSicher" type="number" step="0.25" min="-2" max="6"></div>
+          <div class="f"><label for="rSicher">Risikoärmerer Fonds, % pro Jahr</label><input id="rSicher" type="number" step="0.25" min="-2" max="6"></div>
           <div class="f"><label for="kAvd">Kosten Standarddepot und Freies Depot, %</label><input id="kAvd" type="number" step="0.05" min="0" max="2"></div>
           <div class="f"><label for="kMan">Kosten Gemanagtes Depot, %</label><input id="kMan" type="number" step="0.05" min="0" max="3"></div>
           <div class="f"><label for="kGar">Kosten Garantieprodukt 80 % und 100 %, %</label><input id="kGar" type="number" step="0.05" min="0" max="3"></div>
@@ -328,7 +333,18 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
       <button type="button" class="reset" id="reset">Dieses Beispiel zurücksetzen</button>
     </form>
     <div class="res" id="res" aria-live="off">
-      <div><h3 class="big">Dein Ergebnis in acht Fragen</h3><ol class="fragen" id="fragen"></ol></div>
+      <div><h3 class="big">Deine Modellrechnung in acht Fragen</h3><ol class="fragen" id="fragen"></ol></div>
+      <details id="szenarien"><summary>Wie wirken sich andere Renditen und Kosten aus?</summary>
+        <div class="in"><p class="small" id="szenario-hinweis"></p>
+          <div class="scroll"><table id="szenario-tabelle"></table></div>
+          <p class="small">Jede Zeile ändert nur eine Annahme. Eine andere Aktienrendite gilt für beide Depots. Die zusätzlichen Kosten gelten nur für das Altersvorsorgedepot, bei zwei Verträgen für beide. Die Szenarien zeigen keine Eintrittswahrscheinlichkeiten.</p>
+        </div>
+      </details>
+      <details id="crash-plan" hidden><summary>Was passiert bei einem Aktiencrash im zweiten Auszahlungsjahr?</summary>
+        <div class="in"><p id="crash-rate"></p>
+          <p class="small">Im Modell wird die Rate jedes Jahr neu berechnet. Nach der zweiten Jahresentnahme verlieren die Aktien in diesem Jahr 40 % statt der angenommenen Rendite. Der risikoärmere Fonds entwickelt sich wie bisher. Ab dem dritten Jahr gelten wieder die ursprünglichen Renditen. Eine Garantie zu Beginn schützt spätere Raten nicht.</p>
+        </div>
+      </details>
       <div id="mix" hidden><h3>Deine Kombination</h3><div class="scroll"><table id="t-mix"></table></div></div>
       <ul class="notes" id="notes"></ul>
       <div class="chart" id="chart"><h3>Depotwert nach Alter</h3>
@@ -345,22 +361,22 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
   <p class="lead">Stell dir ein Sparschwein fürs Alter vor. Du steckst Geld hinein, der Staat legt etwas dazu, und das Geld wird angelegt. Dafür bleibt das Sparschwein zu, bis du mindestens 65 bist.</p>
   <p id="flow-t"></p>
   <div class="flow" id="flow" role="group" aria-label="Beispiel für ein Jahr"></div>
-  <div><h3>Steuererstattung nach Einkommen, bei 1.800 € Beitrag ohne Kinder</h3>
+  <div><h3>Steuerersparnis nach Einkommen, bei 1.800 € Beitrag ohne Kinder</h3>
   <div class="scroll"><table class="erst"><thead><tr><th scope="col">Zu versteuerndes Einkommen im Jahr</th><th scope="col" class="n">20.000 €</th><th scope="col" class="n">40.000 €</th><th scope="col" class="n">60.000 €</th><th scope="col" class="n">80.000 €</th><th scope="col" class="n">120.000 €</th></tr></thead><tbody>
     <tr><th scope="row">Einzeln veranlagt</th><td class="n">30 €</td><td class="n">190 €</td><td class="n">350 €</td><td class="n">500 €</td><td class="n">470 €</td></tr>
     <tr><th scope="row">Verheiratet, Einkommen zusammen</th><td class="n">0 €</td><td class="n">30 €</td><td class="n">120 €</td><td class="n">200 €</td><td class="n">360 €</td></tr>
   </tbody></table></div>
-  <p class="small">Gerundet, ohne Kirchensteuer, Steuertarif 2026. Mit Kinderzulage fällt die Steuererstattung kleiner aus oder ganz weg, dafür ist die Zulage höher.</p></div>
+  <p class="small">Gerundet, ohne Kirchensteuer, Steuertarif 2026. Mit Kinderzulage fällt die Steuerersparnis kleiner aus oder ganz weg, dafür ist die Zulage höher.</p></div>
   <div class="easy">
     <article><h3>1. Sparen</h3>
       <p>Du eröffnest bei einer Bank oder App ein Altersvorsorgedepot und zahlst ein, monatlich oder einmal im Jahr. Du kannst jederzeit pausieren.</p>
       <p>Von dem Geld werden Fonds gekauft, zum Beispiel ein ETF. Das ist ein Korb mit Aktien von sehr vielen Firmen. Geht es einer Firma schlecht, fällt das kaum auf.</p>
-      <p>Der Wert schwankt trotzdem. In schlechten Jahren kann er deutlich fallen. Wer das nicht möchte, mischt einen sicheren Fonds dazu oder nimmt ein Garantieprodukt. Auf Gewinne zahlst du beim Sparen keine Steuern.</p>
+      <p>Der Wert schwankt trotzdem. In schlechten Jahren kann er deutlich fallen. Ein risikoärmerer Fonds kann ebenfalls an Wert verlieren. Auf Gewinne zahlst du beim Sparen keine Steuern.</p>
       <p class="merk"><b>Merke:</b> Je länger das Geld liegt, desto mehr Zeit haben Kursrückgänge, sich zu erholen. Sicher ist das nicht.</p>
     </article>
     <article><h3>2. Förderung</h3>
       <p>Der Staat hilft zweimal. Zuerst mit der Zulage: Für die ersten 360 € gibt es 50 Cent je Euro, für die nächsten 1.440 € noch 25 Cent. Das macht zusammen höchstens 540 € im Jahr.</p>
-      <p>Dann mit der Steuererstattung: Auf das eingezahlte Geld musst du jetzt keine Einkommensteuer zahlen. Je mehr du verdienst, desto mehr bekommst du deshalb über die Steuererklärung zurück.</p>
+      <p>Zusätzlich kann sich deine Einkommensteuer verringern. Das passiert, wenn der Steuervorteil aus dem Sonderausgabenabzug höher ist als die Zulage.</p>
       <p>Wer einzeln veranlagt ist und 80.000 € versteuert, zahlt von 1.800 € am Ende nur rund 1.300 € selbst. Die Zulage beantragst du über den Anbieter, den Rest regelt die Steuererklärung.</p>
       <p class="merk"><b>Merke:</b> Gefördert werden 1.800 € im Jahr. Mehr einzahlen geht, bringt aber keine zusätzliche Förderung.</p>
     </article>
@@ -374,8 +390,8 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
   <h3>Wichtige Wörter</h3>
   <table class="rules"><tbody>
     <tr><th scope="row">Depot</th><td>Ein Konto, auf dem Fonds statt Geld liegen. Die Fonds gehören dir, auch wenn die Bank pleitegeht.</td></tr>
-    <tr><th scope="row">Zulage</th><td>Zuschuss vom Staat. Er landet direkt im Depot und nicht auf deinem Girokonto.</td></tr>
-    <tr><th scope="row">Steuererstattung</th><td>Geld, das du nach der Steuererklärung vom Finanzamt zurückbekommst. Es landet auf dem Girokonto. Steuererstattung und Zulage zusammen sind die Förderung vom Staat.</td></tr>
+    <tr><th scope="row">Zulage</th><td>Zuschuss vom Staat. Er landet direkt im Depot und nicht sind die Steuerersparnis.</td></tr>
+    <tr><th scope="row">Steuerersparnis</th><td>Sie kann die Erstattung vom Finanzamt erhöhen oder eine Nachzahlung verringern. Steuerersparnis und Zulage zusammen sind die Förderung vom Staat.</td></tr>
     <tr><th scope="row">Grenzsteuersatz</th><td>Der Anteil, den das Finanzamt von deinem zuletzt verdienten Euro nimmt. Ab rund 70.000 € zu versteuerndem Einkommen sind das bei Einzelveranlagung 42 Cent, dazu kommt etwas Solidaritätszuschlag.</td></tr>
     <tr><th scope="row">Auszahlplan</th><td>Das Depot wird Monat für Monat geleert. Ist das Ende erreicht, kommt nichts mehr. Was beim Tod übrig ist, kann vererbt werden, die Förderung geht dabei zurück.</td></tr>
     <tr><th scope="row">Lebenslange Rente</th><td>Eine Versicherung zahlt bis zum Lebensende, auch mit 100. Dafür ist die Monatsrate meist kleiner und der Depotwert in der Regel weg, wenn man früh stirbt.</td></tr>
@@ -395,7 +411,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
       </div>
       <div class="scroll"><table id="t-anlage"></table></div></div>
     <div id="anbieter-vergleich"><h3>Anbieter im Vergleich</h3>
-      <p>So viel bleibt mit den Kosten des jeweiligen Anbieters übrig. Die Kosten laufen auch während der Auszahlung weiter, deshalb stehen hier zwei Beträge: wie viel bis zum Beginn der Auszahlung im Depot fehlt und wie viel weniger du insgesamt ausgezahlt bekommst. Die Reihenfolge ergibt sich allein aus den Kosten und ist keine Empfehlung für einen Anbieter. Die Spalte „Vorteil“ vergleicht mit dem normalen ETF-Depot in der ersten Zeile, dessen Kosten ebenfalls abgezogen sind.</p><p class="small" id="cap-b"></p>
+      <p>So viel bleibt mit den Kosten des jeweiligen Anbieters übrig. Die Kosten laufen auch während der Auszahlung weiter, deshalb stehen hier zwei Beträge: wie viel bis zum Beginn der Auszahlung im Depot fehlt und wie viel weniger du insgesamt ausgezahlt bekommst. Innerhalb jeder Gruppe zählt die Differenz der Nettoauszahlungen gegenüber demselben Vertrag ohne Kosten. Bei Gleichstand gilt die alphabetische Reihenfolge. Die Spalte „Differenz“ vergleicht mit dem normalen ETF-Depot in der ersten Zeile, dessen Kosten ebenfalls abgezogen sind.</p><p class="small" id="cap-b"></p>
       <div class="opts"><div class="seg" id="b-form" role="group" aria-label="Anlageform"></div><button type="button" class="reset" id="b-neu">Anbieter hinzufügen</button></div>
       <p><b id="grenze"></b></p>
       <p>Ein Klick auf einen Anbieter übernimmt ihn in den Rechner. <a href="#h-rechner">Zurück zum Rechner</a></p>
@@ -413,8 +429,11 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
         <p id="e-meldung" role="status" hidden></p>
         <p class="small">Der Prozentsatz gilt für alle Jahre. Eigene Angaben werden nicht geprüft und bleiben nur in diesem Browser. Für sie und für die damit berechneten Ergebnisse wird keine Gewähr übernommen.</p>
       </form>
-      <p class="small">Alle Kosten sind Ankündigungen der Anbieter, Stand 22. Dezember 2026, ohne Gewähr. „Offen“ heißt: Der Anbieter hat noch keine Kosten veröffentlicht. Dann ist beim Standarddepot die gesetzliche Obergrenze von 1,0 % angesetzt, sonst 1,25 % als Annahme. Nur Fondskosten: gerechnet mit 0,2 % für einen Welt-ETF.</p></div>
-    <div><h3>Auszahlungsarten im Vergleich</h3><p class="small" id="cap-z"></p><div class="scroll"><table id="t-aus"></table></div></div>
+      <p class="small">Stand der Modellrechnung 23. Dezember 2026. Anbieterangaben ohne Gewähr. „Offen“ heißt: Der Anbieter hat noch keine Kosten veröffentlicht. Dann ist beim Standarddepot die gesetzliche Obergrenze von 1,0 % angesetzt, sonst 1,25 % als Annahme. Bei fehlenden Fondskosten rechnet das Modell mit 0,2 % pro Jahr.</p></div>
+    <div><h3>Auszahlungsarten im Vergleich</h3><p class="small" id="cap-z"></p><div class="scroll"><table id="t-aus"></table></div>
+      <h4>Ab wann hat die lebenslange Rente insgesamt mehr ausgezahlt?</h4>
+      <p id="rentenvergleich"></p>
+      <p class="small">Verglichen werden die bis zum jeweiligen Geburtstag aufsummierten Nettoauszahlungen ohne Inflationsausgleich. Der Auszahlplan endet zum gewählten Alter. Die lebenslange Rente sichert auch die Zeit danach ab. Der Rentenfaktor ist eine Annahme und kann beim Anbieter anders ausfallen.</p></div>
     <p class="small">Ein Klick auf einen Betrag oder eine Auszahlungsart übernimmt die Auswahl in den Rechner. Das Eigenheim berechnet der Rechner nicht. Der Crash trifft im Modell direkt vor der ersten Auszahlung und senkt nur den Aktienanteil um 40 %. Beim Garantieprodukt 80 % und 100 % steht dort der zugesagte Mindestbetrag. Ein Strich bedeutet, dass so viele Aktien kaum zur Zusage passen.</p>
   </div>
 </section>
@@ -425,9 +444,9 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
   <div class="tiles">
     <article class="tile" data-tile="gleit">
       <h3>Standarddepot</h3>
-      <p>Dein Geld liegt in zwei Fonds: einem mit Aktien und einem sicheren. Je näher die Auszahlung rückt, desto mehr verschiebt der Anbieter in den sicheren Fonds. Du musst nichts tun, kannst die Aufteilung aber ändern.</p>
-      <figure><div class="sk" data-sk="gleit"></div><figcaption>Fünf Jahre vorher höchstens 50 % Aktien, zwei Jahre vorher höchstens 30 %</figcaption></figure>
-      <dl><dt>Garantie</dt><dd>keine</dd><dt>Aktienanteil</dt><dd>wählbar, ab fünf Jahren vorher begrenzt</dd><dt>Renditechance</dt><dd>mittel, zum Ende hin geringer</dd><dt>Kosten im Jahr</dt><dd>0 bis 0,8 %, höchstens 1,0 %</dd><dt>Wer entscheidet</dt><dd>Anbieter, du kannst eingreifen</dd><dt>Anbieter</dt><dd>jeder muss es anbieten</dd></dl>
+      <p>Der Anbieter legt zwei Fonds mit unterschiedlichen Risiken fest. Vor der Auszahlung schichtet er automatisch in den risikoärmeren Fonds um. Du kannst eine andere Aufteilung vereinbaren. Auch der risikoärmere Fonds kann Verluste machen.</p>
+      <figure><div class="sk" data-sk="gleit"></div><figcaption>Im Modell fünf Jahre vor der Auszahlung höchstens 50 % Aktien, zwei Jahre vorher höchstens 30 %</figcaption></figure>
+      <dl><dt>Garantie</dt><dd>keine</dd><dt>Aktienanteil</dt><dd>im Modell vereinfacht aus der Fondsaufteilung abgeleitet</dd><dt>Renditechance</dt><dd>mittel, zum Ende hin geringer</dd><dt>Kosten im Jahr</dt><dd>höchstens 1,0 % Effektivkosten</dd><dt>Wer entscheidet</dt><dd>Anbieter, du kannst eingreifen</dd><dt>Anbieter</dt><dd>auch über Kooperationen, Ausnahme bei reiner Eigenheimrente</dd></dl>
       <p class="fit"><b>Typisch:</b> wenig eigener Aufwand, kurz vor der Auszahlung weniger Schwankung.</p>
       <div class="live"><p data-live="gleit"></p><button type="button" class="use" data-use="gleit">In den Rechner übernehmen</button></div>
     </article>
@@ -492,7 +511,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
       <li><strong>Mehr als 6.840 € im Jahr</strong>Das ist die Grenze für Einzahlungen je Vertrag.</li>
     </ul></div>
     <div><h3>Was mit einem Vertrag einfacher ist</h3><ul class="pts">
-      <li><strong>Aktien und sichere Anlagen mischen</strong>Das geht auch in einem einzigen Freien Depot. Eine Zusage des Anbieters gibt es dort nicht.</li>
+      <li><strong>Aktien und risikoärmere Anlagen mischen</strong>Das geht auch in einem einzigen Freien Depot. Eine Zusage des Anbieters gibt es dort nicht.</li>
       <li><strong>Anbieter mit festen Gebühren</strong>Die fallen bei zwei Verträgen doppelt an.</li>
       <li><strong>Anbieter wechseln</strong>Der alte Vertrag lässt sich übertragen, ein weiterer ist dafür nicht nötig. Ab dem dritten neuen Vertrag entfällt für diesen die Förderung, auch ruhende Verträge zählen mit.</li>
     </ul></div>
@@ -521,13 +540,13 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
     <div><h3>Angestellt, 57</h3><ul class="pts">
       <li><strong>Förderberechtigt über die Rentenversicherungspflicht</strong>Das Gehalt spielt keine Rolle. Mit einer vollen Altersrente endet die Förderung in der Regel.</li>
       <li><strong>Kind in Ausbildung</strong>Solange noch Kindergeld läuft, längstens bis 25, gibt es bis zu 300 € Kinderzulage im Jahr dazu.</li>
-      <li><strong>Kurze Laufzeit, deshalb zählt der Aktienanteil</strong>Bis 67 bleiben zehn Beitragsjahre. Das Standarddepot begrenzt den Aktienfonds fünf Jahre vor der Auszahlung auf 50 % und zwei Jahre vorher auf 30 %. Diese Werte lassen sich ändern. Finanztip nennt für reine Aktien-ETFs mindestens 15 Jahre als Richtwert.</li>
+      <li><strong>Kurze Laufzeit, deshalb zählt der Aktienanteil</strong>Bis 67 bleiben zehn Beitragsjahre. Der Rechner begrenzt beim Standarddepot den Aktienanteil fünf Jahre vor der Auszahlung auf 50 % und zwei Jahre vorher auf 30 %. Im Vertrag kann eine andere Aufteilung vereinbart werden. Finanztip nennt für reine Aktien-ETFs mindestens 15 Jahre als Richtwert.</li>
       <li><strong>Manche Anbieter fallen weg</strong>Helvetia nimmt Kunden bis 59 und verlangt zehn Jahre bis zur Auszahlung. AXA verlangt acht Jahre (auf Anfrage fünf), die Württembergische sechs.</li>
       <li><strong>Alter Riester-Vertrag?</strong>Wer ab 2027 einen neuen Vertrag abschließt, wechselt mit allen Verträgen in die neue Förderung. Der Bestandsschutz endet unwiderruflich.</li>
     </ul></div>
     <div><h3>Freiberuflich, 50</h3><ul class="pts">
       <li><strong>Neu dabei ab 2027</strong>Selbständige sind erstmals direkt förderberechtigt. Nötig sind Einkünfte aus freier Tätigkeit (§ 18) oder Gewerbe (§ 15), eine Steuererklärung und ein Alter unter 67. Ein Gehalt aus der eigenen GmbH zählt dafür nicht.</li>
-      <li><strong>Krankenversicherung im Alter klären</strong>Beitragsfrei ist die Auszahlung für Pflichtversicherte in der gesetzlichen Kasse. Freiwillig gesetzlich Versicherte zahlen auf ihr gesamtes Einkommen Beiträge. Das zehrt einen großen Teil des Vorteils auf.</li>
+      <li><strong>Krankenversicherung im Alter</strong>Bei freiwilliger gesetzlicher Versicherung können zusätzliche Beiträge anfallen. Sind die sonstigen beitragspflichtigen Einnahmen bereits so hoch wie die Beitragsbemessungsgrenze, bleibt die Auszahlung im Modell ohne zusätzliche Belastung.</li>
       <li><strong>Bei der Basisrente ist mehr absetzbar</strong>Dort sind 2027 rund 32.300 € absetzbar, gemeinsam mit Beiträgen zu Versorgungswerk oder gesetzlicher Rente. Dafür gibt es nur eine lebenslange Rente, das Kapital ist weder auszahlbar noch vererblich.</li>
       <li><strong>Mehr als 1.800 € einzahlen</strong>Nach zwölf Jahren Vertragslaufzeit ist beim ungeförderten Teil nur der halbe Gewinn steuerpflichtig. Der Vorteil gegenüber einem normalen ETF-Depot bleibt klein, das Geld ist gebunden.</li>
     </ul></div>
@@ -535,7 +554,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
       <li><strong>Die Kinderzulage macht den Unterschied</strong>Schon 300 € Beitrag im Jahr bringen 750 € Zulage: 150 € Grundzulage und zweimal 300 € für die Kinder.</li>
       <li><strong>Nur ein Elternteil bekommt sie</strong>2027 ist das bei verheirateten Eltern die Mutter, auf gemeinsamen Antrag der Vater. Ab 2028 zählt, wer das Kindergeld bekommt, wenn die Eltern nichts anderes erklären.</li>
       <li><strong>Auch die Mutter kann sparen</strong>Mit einem rentenversicherungspflichtigen Job bekommt sie in einem eigenen Vertrag die volle Grundzulage. Ohne eigenen Anspruch sind es bis zu 175 €, dafür muss sie mindestens 120 € im Jahr einzahlen.</li>
-      <li><strong>Oft keine Steuererstattung</strong>Bei diesem Einkommen ist die Zulage schon höher als der Steuervorteil. Endet das Kindergeld, fällt die Kinderzulage weg und eine kleine Steuererstattung kommt dazu.</li>
+      <li><strong>Oft keine Steuerersparnis</strong>Bei diesem Einkommen ist die Zulage schon höher als der Steuervorteil. Endet das Kindergeld, fällt die Kinderzulage weg und eine kleine Steuerersparnis kommt dazu.</li>
     </ul></div>
     <div><h3>Berufseinstieg, 23</h3><ul class="pts">
       <li><strong>Einmalig 200 € extra</strong>Den Bonus gibt es, wenn man zu Beginn des Jahres noch keine 25 ist und mindestens 120 € einzahlt.</li>
@@ -550,7 +569,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
       <li><strong>Pausieren ist erlaubt</strong>Wird das Geld knapp, kann der Vertrag ruhen.</li>
     </ul></div>
     <div><h3>Teilzeit, 48</h3><ul class="pts">
-      <li><strong>Die Zulage zählt, nicht die Steuer</strong>Bei kleinem Einkommen gibt es kaum eine Steuererstattung, die Zulage aber in voller Höhe.</li>
+      <li><strong>Die Zulage zählt, nicht die Steuer</strong>Bei kleinem Einkommen gibt es kaum eine Steuerersparnis, die Zulage aber in voller Höhe.</li>
       <li><strong>Höchste Förderung je Euro bis 360 € im Jahr</strong>Dafür gibt es 180 € Zulage, also 50 %. Darüber sind es 25 %.</li>
       <li><strong>Vorsicht beim Minijob</strong>Wer sich von der Rentenversicherung befreien lässt, ist nicht mehr direkt förderberechtigt.</li>
       <li><strong>Wenig Steuer im Alter</strong>Bei kleiner Rente bleibt von der Auszahlung mehr übrig.</li>
@@ -563,7 +582,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
   <table class="rules"><tbody>
     <tr><th scope="row">Grundzulage</th><td>50 % auf die ersten 360 € Beitrag, 25 % auf die nächsten 1.440 €. Höchstens 540 € im Jahr, mindestens 120 € Eigenbeitrag.</td></tr>
     <tr><th scope="row">Kinderzulage</th><td>100 % auf bis zu 300 € Beitrag je Kind mit Kindergeld, also bis 300 € je Kind. Sie steht einem Elternteil zu.</td></tr>
-    <tr><th scope="row">Steuererstattung</th><td>Bis 1.800 € plus Zulage sind als Sonderausgaben absetzbar. Das Finanzamt prüft automatisch, was günstiger ist, und zahlt nur den Teil aus, der über die Zulage hinausgeht. Die Steuererstattung geht aufs Girokonto, die Zulage ins Depot.</td></tr>
+    <tr><th scope="row">Steuerersparnis</th><td>Bis 1.800 € plus Zulage sind als Sonderausgaben absetzbar. Das Finanzamt prüft automatisch, ob der Steuervorteil die Zulage übersteigt. Nur die Differenz senkt zusätzlich die Einkommensteuer.</td></tr>
     <tr><th scope="row">Ansparphase</th><td>Erträge und Umschichtungen bleiben steuerfrei. Höchstens 6.840 € Einzahlung pro Vertrag und Jahr, höchstens zwei neue Verträge.</td></tr>
     <tr><th scope="row">Steuer im Alter</th><td>Der geförderte Teil ist voll steuerpflichtig, also Beiträge, Zulagen und Erträge. Beim ungeförderten Teil zählt im Auszahlplan nur der Gewinn, nach zwölf Jahren Laufzeit und ab 62 nur zur Hälfte.</td></tr>
     <tr><th scope="row">Früher ans Geld</th><td>Die Förderung ist zurückzuzahlen. Ausnahme: selbst genutztes Wohneigentum, sofern der Vertrag das vorsieht.</td></tr>
@@ -589,16 +608,18 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
   <ul class="plain">
     <li>Steuertarif 2026. Die Einkommensteuerreform 2027 wurde vor dem Jahreswechsel nicht beschlossen und soll im Januar kommen. Nach dem Entwurf bliebe es im Beispiel „Freiberuflich“ bei 42 % Grenzsteuersatz.</li>
     <li>Das zu versteuernde Einkommen ist geschätzt: beim Gehalt nach Abzug von Sozialbeiträgen und Pauschalen, beim Gewinn nach pauschal 15.000 € für Kranken- und Pflegeversicherung. Die Zahl aus dem letzten Steuerbescheid ist genauer.</li>
-    <li>In das normale ETF-Depot fließt im Vergleich genau das, was du selbst bezahlst, also der Beitrag minus Steuererstattung. Ein normales ETF-Depot ist das gewöhnliche Wertpapierdepot ohne Förderung. Auch dort fallen Kosten an: Angesetzt sind 0,2 % Fondskosten im Jahr für einen Welt-ETF und einem Broker ohne Depotgebühr. Es zahlt Abgeltungsteuer mit 30 % Teilfreistellung auf den Aktienanteil. Vorabpauschale und Steuern beim Umschichten sind dort nicht abgezogen, das rechnet das normale ETF-Depot etwas zu gut.</li>
-    <li>Renditen sind Annahmen: 6 % für Aktien-ETFs (Wert von Finanztip), 2 % für den sicheren Fonds, je 0,2 % Kosten. In der Auszahlungsphase liegt der Aktienanteil des Standarddepots bei höchstens 30 %, bei den anderen Anlageformen bleibt er gleich. Schwankungen bildet der Rechner nicht ab.</li>
+    <li>In das normale ETF-Depot fließt im Vergleich genau das, was du selbst bezahlst, also der Beitrag minus Steuerersparnis. Ein normales ETF-Depot ist das gewöhnliche Wertpapierdepot ohne Förderung. Auch dort fallen Kosten an: Angesetzt sind 0,2 % Fondskosten im Jahr für einen Welt-ETF und einem Broker ohne Depotgebühr. Es zahlt Abgeltungsteuer mit 30 % Teilfreistellung auf den Aktienanteil. Vorabpauschale und Steuern beim Umschichten sind dort nicht abgezogen, das rechnet das normale ETF-Depot etwas zu gut.</li>
+    <li>Bei 0 % Kosten ohne belegte Laufzeit rechnet das Modell mit einem Jahr zu 0 %. Danach gelten die genannten Fondskosten, bei einer Spanne deren oberer Wert. Fehlen Angaben, sind 0,2 % pro Jahr angesetzt. Das ist eine Annahme über die Dauer, kein angekündigtes Ende der Erstattung. Bekannte Fristen und eigene Kosteneingaben haben Vorrang.</li>
+    <li>Renditen sind Annahmen: 6 % für Aktien-ETFs (Wert von Finanztip), 2 % für den risikoärmeren Fonds, je 0,2 % Kosten. In der Auszahlungsphase liegt der Aktienanteil des Standarddepots bei höchstens 30 %, bei den anderen Anlageformen bleibt er gleich. Schwankungen bildet der Rechner nicht ab.</li>
     <li>Gemanagtes Depot: 60 % Aktienanteil und 1,25 % Kosten im Jahr sind Annahmen, die Mitte der angekündigten 1,0 bis 1,5 %.</li>
     <li>Garantieprodukt 80 % und 100 %: Den Aktienanteil legt der Anbieter fest. Angesetzt sind 45 % und 20 %, höchstens einstellbar sind 80 % und 40 %. Dazu kommen 1,25 % Kosten im Jahr. Das sind Annahmen, bisher nennt nur R+V Kosten (ab 1,13 %).</li>
     <li>Zwei Verträge: Der geförderte Beitrag bleibt insgesamt bei 1.800 € im Jahr. Beitrag, Zulage und Auszahlung verteilen sich nach dem gewählten Verhältnis. Zwischen den Verträgen wird nicht umgeschichtet.</li>
+    <li>Bei freiwilliger gesetzlicher Versicherung schätzt der Rechner zusätzliche Kranken- und Pflegeversicherungsbeiträge mit 21 %. Die Beitragsbemessungsgrenze von <span id="kv-grenze"></span> pro Jahr (2027) bleibt im Modell konstant. Sonstige beitragspflichtige Einnahmen belegen diese Grenze zuerst. Ein leeres Feld zählt als 0 €. Beim Auszahlplan zählen geförderte Auszahlungen und ungeförderte Gewinne, bei einer laufenden Rente die volle Rate, beim normalen ETF-Depot und bei Kündigung die Gewinne. Das vereinfachte Jahresmodell berücksichtigt weder Mindestbeiträge noch eine Verteilung von Einmalzahlungen über mehrere Jahre. Die tatsächliche Einstufung kann abweichen.</li>
     <li>Lebenslange Rente: 33 € Monatsrate je 10.000 € Depotwert mit 67, pro Jahr früher oder später 1 € weniger oder mehr. Grundlage sind 313 bis 334 € je 100.000 €, die Stiftung Warentest laut Medienberichten für 66-Jährige fand. Mögliche Überschüsse sind nicht enthalten.</li>
     <li>Alles auf einmal: Zulagen und die festgestellte Einkommensteuer-Ersparnis gehen zurück, gerechnet nach § 93 und § 22 Nr. 5 EStG. Das normale ETF-Depot wird im Vergleich dann ebenfalls auf einmal verkauft.</li>
     <li>Beiträge laufen höchstens bis zum 67. Geburtstag. Steuertarif und Einkommen bleiben über die Jahre gleich. Die Kinderzulage endet nach der angegebenen Zahl von Jahren, im Beispiel „Angestellt“ nach 5, beim „Familienvater“ nach 15 und bei „Alleinerziehend“ nach 12. Kinderzulage und Kindergeld sind dort dem Vater zugeordnet, ein eigener Vertrag der Mutter ist nicht eingerechnet. Im Auszahlplan entsteht die Rate aus dem restlichen Depotwert geteilt durch die Restjahre.</li>
     <li>Ob und wann es ein staatlich organisiertes Standarddepot gibt, ist offen.</li>
-    <li>Diese Seite ist keine Anlage- oder Steuerberatung und keine Empfehlung für einen Anbieter. Stand der Daten: 22. Dezember 2026, ohne Garantie und ohne Pflicht zur Aktualisierung.</li>
+    <li>Diese Seite ist keine Anlage- oder Steuerberatung und keine Empfehlung für einen Anbieter. Stand der Daten: 23. Dezember 2026, ohne Garantie und ohne Pflicht zur Aktualisierung.</li>
   </ul>
   <h3>Quellen</h3>
   <ul class="plain">
@@ -607,6 +628,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
     <li><a href="https://www.gesetze-im-internet.de/estg/__32a.html">§ 32a EStG (Steuertarif)</a>, <a href="https://www.gesetze-im-internet.de/estg/__22.html">§ 22 EStG (Besteuerung im Alter)</a>, <a href="https://www.gesetze-im-internet.de/estg/__93.html">§ 93 EStG (schädliche Verwendung)</a>, <a href="https://www.gesetze-im-internet.de/solzg_1995/__4.html">§ 4 SolzG</a></li>
     <li><a href="https://newstime.joyn.de/themen/stiftung-warentest/stiftung-warentest-sofortrente-extrarente-fuer100000-euro-einzahlung-218064">Joyn Newstime: Sofortrenten im Test der Stiftung Warentest</a></li>
     <li><a href="https://www.finanztip.de/presse/altersvorsorgedepot-von-kostenlos-bis-1-komma-5-prozent-im-jahr/">Finanztip: Kosten und Auszahlungsformen, Oktober 2026</a></li>
+    <li><a href="https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2027.html">Bundesministerium für Arbeit und Soziales – Rechengrößen 2027</a> und <a href="https://www.gesetze-im-internet.de/sgb_5/__223.html">§ 223 SGB V – Beitragsbemessungsgrenze</a></li>
     <li id="q-seiten"></li>
     <li><a href="https://www.avdepot.expert/anbieter-monitor.html">avdepot.expert: Anbieter-Monitor, Konditionen laut Anbieterseiten</a>, für Anbieter mit dem Zusatz „Nicht auf der Anbieterseite geprüft“ (abgerufen am 21. Dezember 2026)</li>
     <li><a href="https://www.fonds-super-markt.de/altersvorsorgedepot/dws/">FondsSuperMarkt: DWS Altersvorsorgedepots</a>, <a href="https://www.fundresearch.de/altersvorsorge/auch-union-investment-bietet-guenstiges-altersvorsorgedepot-an.php">Fundresearch: Angebot von Union Investment</a></li>
@@ -639,9 +661,12 @@ function zulage(f,kinder){
   if(f<120) return 0;
   return 0.5*Math.min(f,360)+0.25*Math.max(0,Math.min(f,1800)-360)+kinder*Math.min(f,300);
 }
+const KV_GRENZE=76500;
+const kvRest=p=>Math.max(0,KV_GRENZE-(p.kvAndere||0));
+const kvBeitrag=(p,basis)=>p.kv*Math.min(kvRest(p),Math.max(0,basis));
 function schaetzeZvE(status,ein){
   if(status==='angestellt'){
-    const v=ein-1230-0.093*Math.min(ein,106200)-0.105*Math.min(ein,76500)-36;
+    const v=ein-1230-0.093*Math.min(ein,106200)-0.105*Math.min(ein,KV_GRENZE)-36;
     return Math.max(0,Math.round(v/100)*100);
   }
   return Math.max(0,Math.round((ein-Math.min(15000,0.2*ein)-36)/100)*100);
@@ -661,15 +686,21 @@ function anteil(v,y){ return v.anlage==='gleit'?Math.min(v.q,y>5?1:(y>2?0.5:0.3)
 const zusage=a=>a==='g100'?1:a==='g80'?0.8:0;
 // Anbieter je Anlageform. s: Kostenstufen [ab Vertragsjahr, % pro Jahr], fix: Euro pro Jahr, offen: Kosten nicht veröffentlicht,
 // ann: ein Teil der Kosten ist Annahme, max: Höchstalter bei Abschluss, min: Mindestjahre bis zur Auszahlung. Stand 21.12.2026.
+// Ohne belegte Laufzeit gilt dieselbe Erstattungsdauer für alle.
+function offeneDauer(n,t,ter){
+  const k=ter??0.2;
+  const grund=ter==null?'angenommene Fondskosten':'oberer Wert der genannten Fondskosten';
+  return {n,t,s:[[1,0],[2,k]],ann:1,h:'Modell bei offener Dauer: 0 % im ersten Jahr, danach '+k.toLocaleString('de-DE')+' % pro Jahr ('+grund+')'};
+}
 const ANBIETER={
 gleit:[
- {n:'Trade Republic',s:[[1,0]],t:'0 % bei ausgewählten ETFs'},
- {n:'quirion',s:[[1,0]],t:'0 %, ETF-Kosten werden erstattet',h:'Kein Enddatum der Erstattung genannt'},
+ offeneDauer('Trade Republic','0 % bei ausgewählten ETFs'),
+ offeneDauer('quirion','0 %, ETF-Kosten werden erstattet',0.08),
  {n:'flatex',s:[[1,0],[6,.07]],t:'0 % für fünf Jahre, danach 0,06 bis 0,07 %'},
  {n:'finanzen.net ZERO',s:[[1,0],[5,.09]],t:'0 % bis Ende 2030, danach 0,09 %',h:'Erstattung nur mit aktivem Sparplan und zweitem Depot dort'},
  {n:'N26',s:[[1,0],[3,.09]],t:'0 % bis Ende 2028, danach rund 0,09 %',h:'Gilt bei Eröffnung bis 30. Juni 2027'},
  {n:'Consorsbank',s:[[1,0],[5,.12]],t:'0 % bis Ende 2030, danach 0,10 bis 0,12 %'},
- {n:'Scalable Capital',s:[[1,0],[2,.2]],ann:1,t:'0 %, ETF-Kosten werden erstattet',h:'Dauer der Erstattung nicht genannt, ab 2028 mit 0,2 % gerechnet'},
+ offeneDauer('Scalable Capital','0 %, ETF-Kosten werden erstattet'),
  {n:'Smartbroker+',s:[[1,0],[4,.2]],ann:1,t:'0 % für drei Jahre, danach Fondskosten',h:'Danach mit 0,2 % gerechnet. Erstattung bis 25.000 €, ab dem vierten Jahr nur mit 15 Trades im Vorjahr'},
  {n:'Targobank',s:[[1,0],[3,.15]],t:'0 % für zwei Jahre, danach 0,14 bis 0,15 %'},
  {n:'Revolut',s:[[1,0],[7,.2]],ann:1,t:'0 % für sechs Jahre, danach übliche Fondskosten',h:'Danach mit 0,2 % gerechnet'},
@@ -701,8 +732,8 @@ gleit:[
  {n:'Helvetia',s:[[1,1]],offen:1,max:59,min:10},
   {n:'HUK-Coburg',s:[[1,1]],offen:1,h:'Genannt sind nur die Fondskosten von 0,06 bis 0,09 %'}],
 eigen:[
- {n:'Trade Republic',s:[[1,0]],t:'0 % bei ausgewählten ETFs'},
- {n:'Scalable Capital',s:[[1,0],[2,.2]],ann:1,t:'0 % bei ausgewählten ETFs',h:'Dauer der Erstattung nicht genannt, ab 2028 mit 0,2 % gerechnet'},
+ offeneDauer('Trade Republic','0 % bei ausgewählten ETFs'),
+ offeneDauer('Scalable Capital','0 % bei ausgewählten ETFs'),
  {n:'ING',s:[[1,.2]],ann:1,t:'nur Fondskosten, ab 0,03 %'},
  {n:'flatex',s:[[1,.2]],ann:1,t:'nur Fondskosten, 0,03 bis 0,85 %'},
  {n:'Smartbroker+',s:[[1,.2]],ann:1,t:'nur Fondskosten',h:'Orders unter 500 € kosten 1 €'},
@@ -733,7 +764,7 @@ g80:[
  {n:'Allianz',s:[[1,1.25]],offen:1},{n:'LV 1871',s:[[1,1.25]],offen:1,max:65},{n:'HUK-Coburg',s:[[1,1.25]],offen:1},{n:'DEVK',s:[[1,1.25]],offen:1,h:'Ab dem zweiten Quartal 2027'}],
 g100:[
  {n:'Union Investment',s:[[1,1.25]],offen:1,min:5},{n:'HUK-Coburg',s:[[1,1.25]],offen:1},{n:'DEVK',s:[[1,1.25]],offen:1,h:'Ab dem zweiten Quartal 2027'}]};
-// Anbieterseiten, auf denen die Kosten am 22. Dezember 2026 nachgelesen wurden. Wer hier fehlt, bekommt in der Tabelle den Zusatz „Nicht auf der Anbieterseite geprüft“.
+// Anbieterseiten, auf denen die Kosten am 23. Dezember 2026 nachgelesen wurden. Wer hier fehlt, bekommt in der Tabelle den Zusatz „Nicht auf der Anbieterseite geprüft“.
 const SEITEN={'quirion':'https://www.quirion.de/altersvorsorgedepot-2027','flatex':'https://www.flatex.de/altersvorsorgedepot/','N26':'https://n26.com/de-de/altersvorsorgedepot','Consorsbank':'https://www.consorsbank.de/altersvorsorgedepot','Scalable Capital':'https://de.scalable.capital/altersvorsorgedepot','Smartbroker+':'https://smartbrokerplus.de/de-de/altersvorsorgedepot/','Targobank':'https://www.targobank.de/de/vermoegen/altersvorsorgedepot.html','Bitpanda':'https://www.bitpanda.com/de/altersvorsorgedepot','Traders Place':'https://tradersplace.de/angebot/uebersicht/altersvorsorgedepot','Sparkassen (Deka)':'https://www.deka.de/privatkunden/aktuelles-themen/informationen/altersvorsorge-reform','DKB':'https://www.dkb.de/privatkunden/investieren/altersvorsorgedepot','ING':'https://www.ing.de/sparen-anlegen/altersvorsorge-depot/','Deutsche Bank, Postbank':'https://www.postbank.de/privatkunden/produkte/versicherungen-vorsorge/altersvorsorge/altersvorsorgedepot.html','Accountable':'https://www.accountable.de/altersvorsorgedepot/','apoBank':'https://www.apobank.de/unsere-leistungen/vorsorge/altersvorsorgedepot','Fidelity':'https://www.fidelity.de/produkte-services/anlageloesungen/fidelity-vorsorgedepot/','DEVK':'https://www.devk.de/produkte/altersvorsorge/riester-oder-altersvorsorgedepot','Oskar':'https://www.oskar.de/kosten/','Hannoversche':'https://www.hannoversche.de/altersvorsorge/altersvorsorgedepot/standarddepot','UnitPlus':'https://unitplus.eu/altersvorsorgedepot','UmweltBank':'https://www.umweltbank.de/lp/altersvorsorgedepot/','R+V':'https://www.ruv.de/altersvorsorge/private-rentenversicherung/altersvorsorgedepot','Commerzbank':'https://www.commerzbank.de/privatkunden/investieren/depot/altersvorsorgedepot/','MorgenFund':'https://www.morgenfund.com/de/faq-vorsorgedepot','LV 1871':'https://www.lv1871.de/altersvorsorgedepot/','Württembergische':'https://www.wuerttembergische.de/vermoegen-vorsorge/altersvorsorgedepot/','AXA':'https://www.axa.de/pk/altersvorsorge/p/altersvorsorgedepot','HUK-Coburg':'https://www.huk.de/gesundheit-vorsorge-vermoegen/altersvorsorge/standarddepot.html','growney':'https://growney.de/kosten'};
 // Eigene Angaben des Besuchers: neue Anbieter und geänderte Kosten. k: Prozent im Jahr, f: fester Betrag in Euro im Jahr
 let EIGEN={neu:[],kosten:{}},LISTE={};
@@ -780,11 +811,13 @@ function rechne(p){
   const F=foerderung(p), G=p.kinder?foerderung(Object.assign({},p,{kinder:0})):F, a0=p.alter, s=p.start, e=p.ende, art=p.auszahlung;
   const bonus=p.alter<25?foerderung(Object.assign({},p,{bonus:true})):null;
   const jahr=t=>t===1&&bonus?bonus:t<=p.kinderJahre?F:G; let sZ=0,sErst=0,sEst=0,sNetto=0; // F: mit Kindergeld, G: danach
-  const mix=(q,k)=>q*p.rAktien+(1-q)*p.rSicher-k;
+  // Beide Depots erleben denselben Aktiencrash nach der zweiten Entnahme.
+  let aktienrendite=p.rAktien;
+  const mix=(q,k)=>q*aktienrendite+(1-q)*p.rSicher-k;
   // je Vertrag: gefördertes und ungefördertes Guthaben, dazu das normale ETF-Depot mit gleichem Aktienanteil
   const V=vertraege(p).map(v=>Object.assign(v,{g:zusage(v.anlage),Kf:0,Ku:0,E:0}));
   // Wertentwicklung eines Vertrags in einem Jahr, nach Prozent- und Festkosten
-  const faktor=(v,y,t,basis)=>{const [k,fix,mind]=kosten(p,v,t);const r=mix(anteil(v,y),k);
+  const faktor=(v,y,t,basis)=>{const [k,fix,mind]=kosten(p,v,t);const r=mix(anteil(v,y),k+(p.zusatzkosten||0));
     const extra=basis>0?Math.max(fix,mind?mind-.0035*basis:0):0;return [r,extra];};
   const zieheAb=(v,x)=>{const K=v.Kf+v.Ku;if(x>0&&K>0){const q=Math.max(0,1-x/K);v.Kf*=q;v.Ku*=q;}};
   const sum=k=>V.reduce((x,v)=>x+v[k],0);
@@ -813,10 +846,11 @@ function rechne(p){
   // Verkauf im normalen ETF-Depot: pe ist die Entnahme, qe der Aktienanteil im Mittel
   const etfNetto=(pe,E,qe)=>{const ge=E>0?Math.max(0,pe*(1-BE/E)):0;
     const st=Math.max(0,ge*(1-0.3*qe)-(p.pausch?1000*(p.split?2:1):0))*kapsatz;
-    if(E>0)BE*=1-pe/E; return pe-st-p.kv*ge;};
+    if(E>0)BE*=1-pe/E; return pe-st-kvBeitrag(p,ge);};
   let sumA=0,sumE=0,m1=0,bruttoM1=0,lumpNet=0,rueck=0;
   const rf=sum('Kf')*(1-p.teil)*p.rf/1e4*12, ru=sum('Ku')*(1-p.teil)*p.rf/1e4*12;
   for(let i=0;i<N;i++){
+    aktienrendite=p.crashImPlan&&i===1?-.4:p.rAktien;
     const rest=N-i, Kf=sum('Kf'),Ku=sum('Ku'),E=sum('E'), qe=E>0?V.reduce((x,v)=>x+v.E*anteil(v,0),0)/E:0;
     const quote=(i===0?p.teil:0)+(1-(i===0?p.teil:0))/rest; // entnommener Anteil in diesem Jahr
     let nA=0,nE=0;
@@ -825,7 +859,7 @@ function rechne(p){
       if(i===0){
         rueck=sZ+sEst;
         const g0=Math.max(0,Kf-sZ-Bf)+Math.max(0,Ku-Bu);
-        nA=K0-rueck-steuer(g0*halb(0))-p.kv*g0; lumpNet=nA; nE=etfNetto(E,E,qe);
+        nA=K0-rueck-steuer(g0*halb(0))-kvBeitrag(p,g0); lumpNet=nA; nE=etfNetto(E,E,qe);
         V.forEach(v=>{v.Kf=v.Ku=v.E=0;});
       }
     } else {
@@ -838,7 +872,7 @@ function rechne(p){
         pf=Kf*quote; pu=Ku*quote; stpf=pf+gk(pu)*halb(i); kvb=pf+gk(pu); Bu*=1-quote;
         V.forEach(v=>{const [r,extra]=faktor(v,0,s-a0+i+1,v.Kf+v.Ku);v.Kf*=(1-quote)*(1+r);v.Ku*=(1-quote)*(1+r);if(rest>1)zieheAb(v,extra);});
       }
-      nA=pf+pu-steuer(stpf)-p.kv*kvb; nE=etfNetto(E*quote,E,qe);
+      nA=pf+pu-steuer(stpf)-kvBeitrag(p,kvb); nE=etfNetto(E*quote,E,qe);
       V.forEach(v=>{v.E*=(1-quote)*(1+mix(anteil(v,0),p.kEtf));});
       if(i===0){const lauf=pf+pu-lf-lu, q=(pf+pu)>0?lauf/(pf+pu):0; bruttoM1=lauf/12; m1=nA*q/12; lumpNet=nA*(1-q);}
     }
@@ -848,6 +882,21 @@ function rechne(p){
   const q0=V.reduce((x,v)=>x+v.w*anteil(v,s-a0),0), q1=K0>0?V.reduce((x,v)=>x+v.wert*anteil(v,0),0)/K0:0;
   return {F,n,K0,E0,N,V,q0,q1,reihe,sumA,sumE,m1,bruttoM1,lumpNet,boden:sum('boden'),crash:sum('crash'),rueck,
     G,bonus,sC:n*F.C,sZ,sFoerd:sZ+sErst,eigen:sNetto, plus:sumA-sumE, irrA:irr(cfA), irrE:irr(cfE)};
+}
+// Letzten Gleichstand oder Rückstand finden, damit ein früher Vorsprung nicht täuscht.
+const VERGLEICH_BIS=110;
+function rentenvergleich(p){
+  const teil=p.auszahlung==='alles'?0:p.teil;
+  const plan=rechne({...p,teil,auszahlung:'plan'}).reihe.filter(j=>j.phase==='aus');
+  const rente=rechne({...p,teil,auszahlung:'rente',ende:VERGLEICH_BIS}).reihe.filter(j=>j.phase==='aus');
+  let sumPlan=0,sumRente=0,ab=null;
+  rente.forEach((j,i)=>{
+    sumPlan+=plan[i]?.nettoA??0;
+    sumRente+=j.nettoA;
+    if(sumRente<=sumPlan)ab=null;
+    else if(ab===null)ab=j.alter;
+  });
+  return {teil,ab};
 }
 const MAXQ={gleit:1,eigen:1,man:1,g80:.8,g100:.4}; // Annahme: mehr Aktien vertragen sich kaum mit der Zusage
 // Kosten als Unterschied zu 0 % Kosten: beim Depotwert zu Beginn der Auszahlung (vor Steuern) und bei allen Auszahlungen (nach Steuern)
@@ -864,7 +913,7 @@ const einzeln=(p,a,q)=>Object.assign({},p,{kombi:false,anlage:a,anteil:Object.as
 const rfAuto=s=>33+(s-67); // Euro Monatsrente je 10.000 Euro
 const BASIS={split:false,zvePartner:0,kist:0,kinder:0,kinderJahre:15,beitrag:1800,start:67,ende:85,teil:0,
   anlage:'gleit',anteil:{gleit:1,eigen:.6,man:.6,g80:.45,g100:.2},
-  kombi:false,anlage2:'g100',anteil2:{gleit:1,eigen:1,man:.6,g80:.45,g100:.2},teilung:.5,anbieter:{gleit:'',eigen:'',man:'',g80:'',g100:''},anbieter2:{gleit:'',eigen:'',man:'',g80:'',g100:''},auszahlung:'plan',rf:33,kMan:0.0125,kGar:0.0125,rAktien:0.06,rSicher:0.02,kAvd:0.002,kEtf:0.002,kv:0,pausch:false};
+  kombi:false,anlage2:'g100',anteil2:{gleit:1,eigen:1,man:.6,g80:.45,g100:.2},teilung:.5,anbieter:{gleit:'',eigen:'',man:'',g80:'',g100:''},anbieter2:{gleit:'',eigen:'',man:'',g80:'',g100:''},auszahlung:'plan',rf:33,kMan:0.0125,kGar:0.0125,rAktien:0.06,rSicher:0.02,kAvd:0.002,kEtf:0.002,kv:0,kvAndere:0,pausch:false};
 const PROFILE={
   person1:Object.assign({},BASIS,{name:'Angestellt',alter:57,status:'angestellt',einkommen:85000,zve:schaetzeZvE('angestellt',85000),kinder:1,kinderJahre:5,zveAlter:28000}),
   person2:Object.assign({},BASIS,{name:'Freiberuflich',alter:50,status:'selbst',einkommen:120000,zve:schaetzeZvE('selbst',120000),zveAlter:32000}),
@@ -900,11 +949,26 @@ function fuelle(){
   $('start').innerHTML='';for(let a=min;a<=70;a++){const o=document.createElement('option');o.value=a;o.textContent=a;$('start').append(o);}
   $('alter').value=p.alter;$('status').value=p.status;$('split').value=p.split?'1':'0';$('kist').value=String(p.kist);
   $('kinder').value=String(p.kinder);$('kinderJahre').value=p.kinderJahre;$('mehrperson').open=p.split||p.kinder>0||p.kist>0;$('beitrag').value=p.beitrag;$('anlage').value=p.anlage;$('auszahlung').value=p.auszahlung;$('rf').value=p.rf;$('anlage2').value=p.anlage2;$('teilung').value=Math.round(p.teilung*100);
-  $('start').value=p.start;$('ende').value=p.ende;$('teil').value=Math.round(p.teil*100);$('kv').value=String(p.kv);
+  $('start').value=p.start;$('ende').value=p.ende;$('teil').value=Math.round(p.teil*100);$('kv').value=String(p.kv);$('kvAndere').value=p.kvAndere?nf.format(p.kvAndere):'';
   $('pausch').checked=p.pausch;
   ['einkommen','zve','zvePartner','zveAlter'].forEach(k=>$(k).value=nf.format(p[k]));
   ['rAktien','rSicher','kAvd','kEtf','kMan','kGar'].forEach(k=>$(k).value=+(p[k]*100).toFixed(3));
   zeige();
+}
+function szenarien(p,r){
+  return [
+    ['Deine Eingaben',r],
+    ...[-.02,.02].map(d=>{
+      const rAktien=p.rAktien+d;
+      return ['Aktienrendite '+pct(rAktien),rechne({...p,rAktien})];
+    }),
+    ['Kosten +0,3 Prozentpunkte',rechne({...p,zusatzkosten:.003})]
+  ];
+}
+function zeigeSzenarien(p,r){
+  $('szenario-hinweis').textContent='Aktienrendite bisher '+pct(p.rAktien)+' pro Jahr. Die Differenz zeigt, wie viel bis '+p.ende+' nach Steuern gegenüber dem normalen ETF-Depot mehr (+) oder weniger (−) ausgezahlt wird.';
+  $('szenario-tabelle').innerHTML='<thead><tr><th scope="col">Annahme pro Jahr</th><th scope="col" class="n">Differenz</th></tr></thead><tbody>'+
+    szenarien(p,r).map(([name,x],i)=>`<tr class="${i?'':'sum'}"><th scope="row">${name}</th><td class="n">${Math.round(x.plus)===0?'':x.plus>0?'+':'−'}${eur(Math.abs(x.plus))}</td></tr>`).join('')+'</tbody>';
 }
 function zeige(){
   const p=P();
@@ -921,7 +985,7 @@ function zeige(){
   [['',p.anlage,p.anteil],['2',p.anlage2,p.anteil2]].forEach(([k,a,q])=>{
     const e=$('aktien'+k);e.max=MAXQ[a]*100;e.value=Math.round(q[a]*100);
     $('o-aktien'+k).textContent=Math.round(q[a]*100)+' %'+(a==='gleit'?' zu Beginn':'');
-    $('h-aktien'+k).textContent=a==='gleit'?'Sinkt fünf Jahre vor der Auszahlung auf höchstens 50 %, zwei Jahre vorher auf höchstens 30 %.':a==='eigen'?'Bleibt über die ganze Zeit gleich.':a==='man'?'Im Durchschnitt, je nach Risikoprofil.':`Legt der Anbieter fest, hier als Annahme. Einstellbar bis ${MAXQ[a]*100} %.`;});
+    $('h-aktien'+k).textContent=a==='gleit'?'Im Modell gelten fünf Jahre vor der Auszahlung höchstens 50 %, zwei Jahre vorher höchstens 30 %.':a==='eigen'?'Bleibt über die ganze Zeit gleich.':a==='man'?'Im Durchschnitt, je nach Risikoprofil.':`Legt der Anbieter fest, hier als Annahme. Einstellbar bis ${MAXQ[a]*100} %.`;});
   $('o-teilung').textContent=Math.round(p.teilung*100)+' % ('+eur(p.beitrag*p.teilung)+')';
   $('f-rf').hidden=p.auszahlung!=='rente';$('f-teil').hidden=p.auszahlung==='alles';
   $('l-ende').textContent=p.auszahlung==='plan'?'Auszahlplan bis':'Vergleich rechnen bis';
@@ -929,23 +993,34 @@ function zeige(){
   $('o-teil').textContent=p.teil?Math.round(p.teil*100)+' % des Depotwerts':'keiner';
   const r=rechne(p),F=r.F;
   $('fragen').innerHTML=FRAGEN.map(q=>`<li><h4>${q.f(p)}</h4><b class="antwort">${q.w(r,p)}</b><p>${q.t(r,p)}</p>${q.bar?balken(q.bar(r,p)):''}</li>${q.stand?`<li class="stand"><h4>${q.stand.f}</h4><b class="antwort">${q.stand.w(r,p)}</b><p>${q.stand.t(r,p)}</p></li>`:''}`).join('');
+  zeigeSzenarien(p,r);
+  $('crash-plan').hidden=p.auszahlung!=='plan';
+  if(p.auszahlung==='plan'){
+    const rate=x=>x.reihe[p.start-p.alter+2].nettoA/12;
+    const normal=rate(r),crash=rate(rechne({...p,crashImPlan:true}));
+    $('crash-rate').innerHTML=`Im dritten Auszahlungsjahr (ab ${p.start+2}) beträgt die monatliche Nettorate im Modell <b>${eur(crash)} mit Aktiencrash</b> und <b>${eur(normal)} ohne Aktiencrash</b>.`+
+      (r.q1===0?' Ohne Aktienanteil wirkt sich der Aktiencrash nicht aus.':'');
+  }
   // Hinweise
   const h=[],bez=4130*0.015;
   if(F.erst<=0.5)h.push('Dein Steuersatz bringt keinen Vorteil über die Zulage hinaus. Es bleibt bei der Zulage.');
   if(F.u>0)h.push(`${eur(F.u)} im Jahr liegen über der Fördergrenze. Dafür gibt es weder Zulage noch Steuerabzug.`);
-  if(r.V.some(v=>v.anlage==='gleit'&&v.q>.5)&&p.start-p.alter<=5)h.push('Das Standarddepot startet hier wegen der kurzen Laufzeit direkt mit höchstens 50 % Aktienfonds.');
-  if(p.kv>0)h.push('Mit freiwilliger gesetzlicher Versicherung fallen Beiträge auf die Auszahlung an. Für Pflichtversicherte gilt das nicht.');
+  if(r.V.some(v=>v.anlage==='gleit'&&v.q>.5)&&p.start-p.alter<=5)h.push('Wegen der kurzen Laufzeit greift die Umschichtung im Modell bereits zu Beginn.');
+  $('f-kvAndere').hidden=!p.kv;
+  $('kv-grenze').textContent=eur(KV_GRENZE);
+  $('kv-hilfe').textContent='Nur deine Einnahmen ohne die hier verglichenen Auszahlungen, z. B. die gesetzliche Rente. Leer bedeutet 0 €. Beitragsbemessungsgrenze im Modell: '+eur(KV_GRENZE)+' pro Jahr.';
+  if(p.kv)h.push(kvRest(p)?'Für höchstens weitere '+eur(kvRest(p))+' pro Jahr rechnet das Modell mit rund 21 % für Kranken- und Pflegeversicherung.':'Die Beitragsbemessungsgrenze ist ausgeschöpft. Das Modell zieht keine zusätzlichen Kranken- und Pflegeversicherungsbeiträge ab.');
   if(r.boden)h.push(`Zugesagt sind mindestens ${eur(r.boden)} zu Beginn der Auszahlung.`);
   if(p.auszahlung==='alles')h.push(`Zurückzuzahlen sind ${eur(r.rueck)} Förderung. Das setzt voraus, dass der Vertrag eine Kündigung mit Auszahlung erlaubt.`);
   if(p.auszahlung==='rente')h.push('Die Rente läuft lebenslang. Beim Tod verfällt der restliche Wert, wenn keine Rentengarantiezeit vereinbart ist.');
   if(p.auszahlung!=='alles'&&(p.auszahlung==='rente'?r.K0*p.rf/1e4:r.K0/(r.N*12))<=bez)h.push(`Rechnerisch weniger als ${bez.toLocaleString('de-DE',{minimumFractionDigits:2})} € im Monat: Der Anbieter darf eine solche Kleinbetragsrente auf einmal auszahlen, sofern vereinbart.`);
   if(r.plus<0)h.push('Mit diesen Eingaben schneidet das normale ETF-Depot nach Steuern besser ab.');
   $('notes').innerHTML=h.map(t=>`<li>${t}</li>`).join('');$('notes').hidden=!h.length;
-  const real=r.m1/Math.pow(1.02,p.start-p.alter);
+
   $('kv-list').innerHTML=[
-    ['Förderung vom Staat, pro Jahr','Zulage und Steuererstattung',eur(F.gesamt)],
+    ['Förderung vom Staat, pro Jahr','Zulage und Steuerersparnis',eur(F.gesamt)],
     ['Förderung vom Staat, alle Jahre',`${r.n} Beitragsjahre`,eur(r.sFoerd)],
-    ...(p.auszahlung==='alles'?[]:[['Monatsrate, 1. Jahr, vor Steuern','',eur(r.bruttoM1)],['Monatsrate, 1. Jahr, in heutiger Kaufkraft','Nach Steuern, bei 2 % Inflation','rund '+eur(real)]]),
+    ...(p.auszahlung==='alles'?[]:[['Monatsrate, 1. Jahr, vor Steuern','',eur(r.bruttoM1)]]),
     ['Normales ETF-Depot, Depotwert mit '+p.start,'Gleich viel selbst bezahlt, gleicher Aktienanteil',eur(r.E0)],
     ['Rendite pro Jahr, nach Steuern',`Normales ETF-Depot: ${pct(r.irrE)}`,pct(r.irrA)]
   ].map(([a,b,c])=>`<dt><span>${a}${b?`<small>${b}</small>`:''}</span></dt><dd>${c}</dd>`).join('');
@@ -957,12 +1032,12 @@ function vergleich(){
   $('bsp').innerHTML='<b>Beispiele:</b> '+ps.map(p=>`<span>${kopf(p)}</span>`).join(' · ');
   $('wahl').innerHTML=PERSONEN.map(k=>{const an=S.auswahl.includes(k);return `<button type="button" data-k="${k}" aria-pressed="${an}">${kopf(S[k])}</button>`;}).join('');
   $('vergleich').innerHTML=`<thead><tr><th scope="col"></th>${ps.map(p=>`<th scope="col" class="n">${kopf(p)}${steckbrief(p).map(x=>`<small>${x}</small>`).join('')}</th>`).join('')}</tr></thead><tbody>`+
-    FRAGEN.map((q,i)=>`<tr${i===FRAGEN.length-1?' class="sum"':''}><th scope="row">${i===4&&ps.every(p=>p.start===ps[0].start)?q.f(ps[0]):q.f()}<small>${q.n}</small></th>${R.map((r,k)=>`<td class="n">${q.w(r,ps[k])}</td>`).join('')}</tr>${q.stand?`<tr class="sum stand"><th scope="row">${q.stand.f.replace('deinem','dem')}<small>${q.stand.n}</small></th>${R.map((r,k)=>`<td class="n">${q.stand.w(r,ps[k])}</td>`).join('')}</tr>`:''}`).join('')+'</tbody>';
+    FRAGEN.map((q,i)=>`<tr${i===FRAGEN.length-1?' class="sum"':''}><th scope="row">${i===4&&ps.every(p=>p.start===ps[0].start)?q.f(ps[0]):q.f()}<small>${q.n}</small></th>${R.map((r,k)=>`<td class="n">${q.w(r,ps[k])}${q.real?'<small>≈ '+kaufkraft(r,ps[k])+' heute</small>':''}</td>`).join('')}</tr>${q.stand?`<tr class="sum stand"><th scope="row">${q.stand.f.replace('deinem','dem')}<small>${q.stand.n}</small></th>${R.map((r,k)=>`<td class="n">${q.stand.w(r,ps[k])}</td>`).join('')}</tr>`:''}`).join('')+'</tbody>';
   PERSONEN.forEach(k=>{$('tab-'+k).innerHTML=`<b>${kopf(S[k])}</b>`+`<span>${steckbrief(S[k])[1]}</span>`;});
 }
 // Namen stehen nur hier. Auswahlfelder, Tabellen und Kacheln lesen sie von hier.
 const ANLAGE={gleit:'Standarddepot',eigen:'Freies Depot',man:'Gemanagtes Depot',g80:'Garantieprodukt 80 %',g100:'Garantieprodukt 100 %',haus:'Eigenheim'};
-const KURZ={gleit:'Zwei Fonds. Der Anbieter schichtet vor der Auszahlung in den sicheren Fonds um.',eigen:'Du suchst die Fonds selbst aus und bestimmst den Aktienanteil.',man:'Der Anbieter wählt die Fonds und steuert den Aktienanteil. Kostet mehr.',g80:'Mindestens 80 % von Beiträgen und Zulagen sind zugesagt.',g100:'Mindestens alle Beiträge und Zulagen sind zugesagt.'};
+const KURZ={gleit:'Laut Bundesfinanzministerium noch nicht zum 1. Januar 2027 verfügbar. Die automatische Umschichtung lässt sich im Vertrag ändern.',eigen:'Du suchst die Fonds selbst aus und bestimmst den Aktienanteil.',man:'Der Anbieter wählt die Fonds und steuert den Aktienanteil. Kostet mehr.',g80:'Mindestens 80 % von Beiträgen und Zulagen sind zugesagt.',g100:'Mindestens alle Beiträge und Zulagen sind zugesagt.'};
 const AUSZAHLUNG={plan:'Auszahlplan',rente:'Lebenslange Rente',alles:'Alles auf einmal'};
 function namen(){
   document.querySelectorAll('#anlage option,#anlage2 option').forEach(o=>{o.textContent=ANLAGE[o.value];});
@@ -980,31 +1055,32 @@ const pz=x=>x.toLocaleString('de-DE',{minimumFractionDigits:0,maximumFractionDig
 // Die acht Fragen stehen nur hier. Vergleichstabelle oben und Ergebnis im Rechner lesen sie von hier.
 const balken=t=>{const u=t.filter(x=>x[1]>.5);return `<div class="bar">${u.map(x=>`<i style="flex:${x[1]} 1 0;background:var(${x[2]})" title="${x[0]}: ${eur(x[1])}"></i>`).join('')}</div><div class="keys">${u.map(x=>`<span><i class="sw" style="background:var(${x[2]})"></i>${x[0]} <b>${eur(x[1])}</b></span>`).join('')}</div>`;};
 const grenzText=p=>{const g=grenzkosten(p);return g===null?`Bis ${p.ende} wäre das normale ETF-Depot auch dann besser, wenn der Anbieter nichts kosten würde.`:g>=.05?'Selbst mit 5\u00a0% Anbieterkosten im Jahr bliebe ein Vorteil.':`Erst ab rund ${(g*100).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})}\u00a0% Anbieterkosten im Jahr wäre das normale ETF-Depot besser.`;};
+const kaufkraft=(r,p)=>eur((p.auszahlung==='alles'?r.lumpNet:r.m1)/1.02**(p.start-p.alter));
 const FRAGEN=[
   {f:()=>'Was zahle ich ein?',n:'Beitrag pro Jahr',w:r=>eur(r.F.C),
    t:(r,p)=>`Dein Beitrag pro Jahr. Das sind ${eur(p.beitrag/12)} im Monat.`},
   {f:()=>'Was zahlt der Staat ins Depot?',n:'Zulage pro Jahr',w:r=>eur(r.F.z),
    t:(r,p)=>`Die Zulage pro Jahr. Sie geht direkt ins Depot. Zusammen mit deinem Beitrag werden ${eur(r.F.C+r.F.z)} angelegt.${p.kinder?` Darin stecken ${eur(r.F.z-r.G.z)} Kinderzulage. Endet das Kindergeld, sind es noch ${eur(r.G.z)}.`:''}${r.bonus&&r.F.f>=120?' Im ersten Jahr kommen einmalig 200\u00a0€ dazu, weil du unter 25 bist.':''}`},
-  {f:()=>'Was bekomme ich über die Steuer zurück?',n:'Steuererstattung pro Jahr',w:r=>eur(r.F.erst),
-   t:(r,p)=>r.F.erst>.5?'Die Steuererstattung pro Jahr. Sie kommt nach der Steuererklärung vom Finanzamt auf dein Girokonto.'+(p.kinder&&r.G.erst>r.F.erst+.5?` Endet das Kindergeld, sind es ${eur(r.G.erst)}.`:''):p.kinder&&r.G.erst>.5?`Solange es Kinderzulage gibt, ist die Zulage höher als der Steuervorteil. Danach sind es ${eur(r.G.erst)} im Jahr.`:'Bei deinem Steuersatz gibt es über die Zulage hinaus keine Steuererstattung.',
-   stand:{f:'Zwischenstand: So viel wird aus deinem Beitrag',n:'Beitrag, Zulage und Steuererstattung pro Jahr',w:r=>eur(r.F.C+r.F.z+r.F.erst),
-    t:r=>`${eur(r.F.C)} + ${eur(r.F.z)} + ${eur(r.F.erst)}. Davon ${r.F.erst>.5?`liegen ${eur(r.F.C+r.F.z)} im Depot und ${eur(r.F.erst)} auf deinem Girokonto`:'liegt alles im Depot'}.`}},
-  {f:()=>'Was kostet es mich wirklich?',n:'Selbst bezahlt pro Jahr',w:r=>eur(r.F.netto),
-   t:r=>r.F.erst>.5?`${eur(r.F.C)} Beitrag minus ${eur(r.F.erst)} Steuererstattung. Du hast also ${eur(r.F.netto)} selbst bezahlt, und im Depot liegen ${eur(r.F.C+r.F.z)}. Das sind ${eur(r.F.gesamt)} mehr, und die kommen vom Staat.`:`So viel wie dein Beitrag, weil es keine Steuererstattung gibt. Im Depot liegen ${eur(r.F.C+r.F.z)}, davon kommen ${eur(r.F.z)} vom Staat.`},
+  {f:()=>'Wie viel Steuer spare ich zusätzlich?',n:'Steuerersparnis pro Jahr',w:r=>eur(r.F.erst),
+   t:(r,p)=>r.F.erst>.5?'Die Steuerersparnis kann deine Erstattung erhöhen oder eine Nachzahlung verringern.'+(p.kinder&&r.G.erst>r.F.erst+.5?` Endet das Kindergeld, sind es ${eur(r.G.erst)}.`:''):p.kinder&&r.G.erst>.5?`Solange es Kinderzulage gibt, ist die Zulage höher als der Steuervorteil. Danach sind es ${eur(r.G.erst)} im Jahr.`:'Bei deinem Steuersatz gibt es über die Zulage hinaus keine Steuerersparnis.',
+   stand:{f:'Zwischenstand: So viel wird aus deinem Beitrag',n:'Beitrag, Zulage und Steuerersparnis pro Jahr',w:r=>eur(r.F.C+r.F.z+r.F.erst),
+    t:r=>`${eur(r.F.C)} + ${eur(r.F.z)} + ${eur(r.F.erst)}. Davon ${r.F.erst>.5?`liegen ${eur(r.F.C+r.F.z)} im Depot und ${eur(r.F.erst)} sind die Steuerersparnis`:'liegt alles im Depot'}.`}},
+  {f:()=>'Wie viel zahle ich selbst?',n:'Selbst bezahlt pro Jahr',w:r=>eur(r.F.netto),
+   t:r=>r.F.erst>.5?`${eur(r.F.C)} Beitrag minus ${eur(r.F.erst)} Steuerersparnis. Du hast also ${eur(r.F.netto)} selbst bezahlt, und im Depot liegen ${eur(r.F.C+r.F.z)}. Das sind ${eur(r.F.gesamt)} mehr, und die kommen vom Staat.`:`So viel wie dein Beitrag, weil es keine Steuerersparnis gibt. Im Depot liegen ${eur(r.F.C+r.F.z)}, davon kommen ${eur(r.F.z)} vom Staat.`},
   {f:p=>`Wie viel ist ${p?'mit '+p.start:'zu Beginn der Auszahlung'} im Depot?`,n:'Depotwert zu Beginn der Auszahlung',w:r=>eur(r.K0),
    t:(r,p)=>{const g=r.K0-r.sC-r.sZ;return `Der Depotwert nach ${r.n} ${r.n===1?'Beitragsjahr':'Beitragsjahren'}, vor Steuern. ${g>=0?'Der Wertzuwachs ist eine Annahme und nicht sicher.':`Durch Kosten oder schwache Kurse fehlen ${eur(-g)}.`}`;},
    bar:r=>[['Beiträge',r.sC,'--own'],['Zulagen',r.sZ,'--zul'],['Wertzuwachs',r.K0-r.sC-r.sZ,'--tax']]},
   {f:()=>'Was kostet mich der Anbieter?',n:'Kosten bis zum Ende der Auszahlung, nach Steuern',w:(r,p)=>eur(kostenBis(p,r).ende),
    t:(r,p)=>`${r.V.map((v,i)=>{const x=findeAnbieter(v.anlage,v.anbieter),vor=p.kombi?`Vertrag ${i+1}: `:'';return vor+(x?`${x.n}, ${x.offen?`Kosten offen, gerechnet mit ${pz(x.s[0][1])}`:x.t}`:`Noch kein Anbieter gewählt, gerechnet mit ${pz(kosten(p,v,1)[0]*100)} im Jahr`)+'.';}).join(' ')} So viel mehr würdest du ohne Kosten bis ${p.ende} ausgezahlt bekommen, nach Steuern. Bis ${p.start} fehlen dadurch ${eur(kostenBis(p,r).start)} im Depot.`},
-  {f:()=>'Was bekomme ich ausgezahlt?',n:'Nach Steuern',w:(r,p)=>p.auszahlung==='alles'?eur(r.lumpNet)+' einmalig':eur(r.m1)+' im Monat',
-   t:(r,p)=>p.auszahlung==='alles'?'Alles auf einmal, nach Steuern und nach Rückzahlung der Förderung.'
-     :`Die Monatsrate im 1. Jahr, nach Steuern.${p.teil?` Dazu kommt ein Sofortbetrag von ${eur(r.lumpNet)}.`:''} ${p.auszahlung==='rente'?`Sie läuft lebenslang. Bis ${p.ende} sind es`:`Bis ${p.ende} sind es`} zusammen ${eur(r.sumA)}.`},
-  {f:()=>'Wie viel ist das im Vergleich?',n:'Vorteil gegenüber normalem ETF-Depot, nach Steuern',w:r=>r.plus>=0?eur(r.plus)+' mehr':eur(-r.plus)+' weniger',
+  {f:()=>'Welche Auszahlung ergibt das Modell?',real:true,n:'Nach Steuern',w:(r,p)=>p.auszahlung==='alles'?eur(r.lumpNet)+' einmalig':eur(r.m1)+' im Monat',
+   t:(r,p)=>p.auszahlung==='alles'?'In heutiger Kaufkraft rund '+kaufkraft(r,p)+' bei 2 % Inflation pro Jahr. Nach Steuern und Rückzahlung der Förderung.'
+     :`<b>Rund ${kaufkraft(r,p)} in heutiger Kaufkraft</b> bei 2 % Inflation pro Jahr. Monatsrate im ersten Jahr nach Steuern.${p.auszahlung==='plan'?' Spätere Raten können sinken.':''}${p.teil?` Dazu kommt ein Sofortbetrag von ${eur(r.lumpNet)}.`:''} ${p.auszahlung==='rente'?`Sie läuft lebenslang. Bis ${p.ende} sind es`:`Bis ${p.ende} sind es`} zusammen ${eur(r.sumA)}.`},
+  {f:()=>'Wie viel ist das im Vergleich?',n:'Differenz zum normalen ETF-Depot nach Steuern',w:r=>r.plus>=0?eur(r.plus)+' mehr':eur(-r.plus)+' weniger',
    t:(r,p)=>`Verglichen mit einem normalen ETF-Depot ohne Förderung, in das du gleich viel selbst bezahlst. Dort wären es bis ${p.ende} nach Steuern und ${pz(p.kEtf*100)} Kosten im Jahr ${eur(r.sumE)} statt ${eur(r.sumA)}. ${grenzText(p)}`}
 ];
 function lage(r,p){
-  const z=(t,q)=>{const a=Math.round(q*100);return `<div class="lz"><span>${t}: <b>${a} % Aktien</b>, ${100-a} % sicherer Fonds</span><div class="lb">${a?`<i class="ak" style="flex:${a}"></i>`:''}${a<100?`<i class="si" style="flex:${100-a}"></i>`:''}</div></div>`;};
-  $('lage').innerHTML=`<b>${p.kombi?'Beide Verträge zusammen':'So liegt dein Geld'}</b>${z('Zu Beginn mit '+p.alter,r.q0)}${z('Bei Auszahlung mit '+p.start,r.q1)}<div class="keys"><span><i class="sw ak"></i>Aktien</span><span><i class="sw si"></i>Sicherer Fonds</span></div>`;
+  const z=(t,q)=>{const a=Math.round(q*100);return `<div class="lz"><span>${t}: <b>${a} % Aktien</b>, ${100-a} % risikoärmerer Fonds</span><div class="lb">${a?`<i class="ak" style="flex:${a}"></i>`:''}${a<100?`<i class="si" style="flex:${100-a}"></i>`:''}</div></div>`;};
+  $('lage').innerHTML=`<b>${p.kombi?'Beide Verträge zusammen':'So liegt dein Geld'}</b>${z('Zu Beginn mit '+p.alter,r.q0)}${z('Bei Auszahlung mit '+p.start,r.q1)}<div class="keys"><span><i class="sw ak"></i>Aktien</span><span><i class="sw si"></i>Risikoärmerer Fonds</span></div>`;
 }
 function mischung(r,p){
   $('mix').hidden=!p.kombi;if(!p.kombi)return;
@@ -1025,6 +1101,9 @@ function formen(){
   $('cap-z').textContent=`${wer}. Anlageform: ${ANLAGE[p.anlage]}${p.kombi?' und '+ANLAGE[p.anlage2]:''}. Beträge nach Steuern.`;
   const zeile=(t,i,on,zellen,name)=>`<tr${on?' class="on"':''}><th scope="row"><button type="button" class="pick" data-${name}="${i}" aria-pressed="${on}">${t}</button></th>${zellen.map(c=>`<td class="n">${c}</td>`).join('')}</tr>`;
   const kopfzeile=a=>`<thead><tr>${a.map((t,i)=>`<th scope="col"${i?' class="n"':''}>${t}</th>`).join('')}</tr></thead>`;
+  const rv=rentenvergleich(p);
+  $('rentenvergleich').innerHTML=(rv.ab?`<b>Ab dem ${rv.ab}. Geburtstag</b> liegt die lebenslange Rente im Modell dauerhaft vorn.`:`<b>Bis zum ${VERGLEICH_BIS}. Geburtstag</b> ergibt sich im Modell kein dauerhafter Vorsprung der lebenslangen Rente.`)+
+    ` Beide starten mit ${p.start}${rv.teil?' und '+pct(rv.teil,0)+' Sofortbetrag':' ohne Sofortbetrag'}. Der Auszahlplan läuft bis ${p.ende}. Der Rentenfaktor beträgt ${eur(p.rf)} monatlich je 10.000 € Depotwert.`;
   const e2=Math.min(105,p.ende+10);
   const st=STUFEN.slice();
   vertraege(p).forEach(v=>{if(!st.some(x=>Math.abs(x-v.q)<.001))st.push(v.q);});st.sort((a,b)=>a-b);
@@ -1050,7 +1129,7 @@ function kasten(){
   const p=P(),F=rechne(p).F,z=(b,t,k='',c='')=>`<div${c?` class="${c}"`:''}>${k?`<i aria-hidden="true">${k}</i>`:''}<b>${b}</b><span>${t}</span></div>`;
   $('flow-t').innerHTML=`<b>Beispiel für ein Jahr: ${kopf(p)}.</b> Der Kasten folgt der Auswahl im Rechner.`;
   $('flow').innerHTML=z(eur(F.C),`zahlst du ein, das sind ${eur(F.C/12)} im Monat`)+z(eur(F.z),`legt der Staat ins Depot dazu, das ist die Zulage${p.kinder?' mit Kinderzulage':''}`,'+')+z(eur(F.C+F.z),'werden für dich angelegt','=')
-    +z(eur(F.erst),F.erst>.5?'bekommst du als Steuererstattung zurück, aufs Girokonto':'Steuererstattung, weil die Zulage schon mehr bringt als der Steuervorteil','','back');
+    +z(eur(F.erst),F.erst>.5?'beträgt die zusätzliche Steuerersparnis':'Steuerersparnis, weil die Zulage schon mehr bringt als der Steuervorteil','','back');
 }
 const grund=(p,x)=>x.max&&p.alter>x.max?`Abschluss nur bis ${x.max} Jahre`:`Mindestens ${x.min} Jahre bis zur Auszahlung`;
 function anbieterTabelle(){
@@ -1062,7 +1141,7 @@ function anbieterTabelle(){
   const vorteil=x=>(x>=0?'+ ':'– ')+eur(Math.abs(x)),e0=zeilen[0].r,ek=etfKostenBis(einzeln(p,a,q),e0);
   $('grenze').textContent=grenzText(einzeln(p,a,q));
   const etf=`<tr class="ref"><th scope="row">Normales ETF-Depot</th><td>${pz(p.kEtf*100)}<small>Zum Vergleich: ohne Förderung, gleich viel selbst bezahlt</small></td><td class="n">${eur(ek.start)}</td><td class="n">${eur(ek.ende)}</td><td class="n">${eur(e0.sumE)}</td><td class="n">–</td></tr>`;
-  $('t-anbieter').innerHTML=`<thead><tr><th scope="col">Anbieter</th><th scope="col">Kosten im Jahr</th><th scope="col" class="n">Kosten bis ${p.start}</th><th scope="col" class="n">Kosten bis ${p.ende}</th><th scope="col" class="n">Ausgezahlt bis ${p.ende}</th><th scope="col" class="n">Vorteil</th></tr></thead><tbody>${etf}`+zeilen.map(({x,r,k,ok})=>{
+  $('t-anbieter').innerHTML=`<thead><tr><th scope="col">Anbieter</th><th scope="col">Kosten im Jahr</th><th scope="col" class="n">Kosten bis ${p.start}</th><th scope="col" class="n">Kosten bis ${p.ende}</th><th scope="col" class="n">Ausgezahlt bis ${p.ende}</th><th scope="col" class="n">Differenz</th></tr></thead><tbody>${etf}`+zeilen.map(({x,r,k,ok})=>{
     const an=aktiv===a&&wahl===x.n,text=x.offen?`Offen, gerechnet mit ${pz(x.s[0][1])}`:x.t,vor=x.offen?(a==='gleit'?'bis ':'ca. '):'';
     return `<tr class="${an?'on':''}${ok?'':' aus'}"><th scope="row">${ok?`<button type="button" class="pick" data-n="${x.n}" aria-pressed="${an}">${x.n}</button>`:x.n}</th><td>${text} <button type="button" class="aendern" data-n="${x.n}" aria-label="Kosten von ${x.n} ändern">ändern</button>${x.h?`<small>${x.h}</small>`:''}${SEITEN[x.n]||x.neu||x.geaendert?'':'<small>Nicht auf der Anbieterseite geprüft</small>'}${ok?'':`<small><b>Nicht möglich:</b> ${grund(p,x)}</small>`}</td>${ok?`<td class="n">${vor}${eur(k.start)}</td><td class="n">${vor}${eur(k.ende)}</td><td class="n">${eur(r.sumA)}</td><td class="n">${vorteil(r.plus)}</td>`:'<td class="n">–</td>'.repeat(4)}</tr>`;}).join('')+'</tbody>';
 }
@@ -1074,7 +1153,7 @@ function kacheln(){
     const t=e.closest('.tile');t.classList.toggle('on',an);const b=t.querySelector('.use');b.textContent=an?'Im Rechner ausgewählt':'In den Rechner übernehmen';b.setAttribute('aria-pressed',String(an));});
 }
 function tabelle(r){
-  $('jahre').innerHTML='<thead><tr><th scope="col">Alter (Jahresende)</th><th scope="col" class="n">Beitrag</th><th scope="col" class="n">Zulage</th><th scope="col" class="n">Steuererstattung</th><th scope="col" class="n">Ausgezahlt, nach Steuern</th><th scope="col" class="n">Depotwert</th><th scope="col" class="n">Normales ETF-Depot</th></tr></thead><tbody>'+
+  $('jahre').innerHTML='<thead><tr><th scope="col">Alter (Jahresende)</th><th scope="col" class="n">Beitrag</th><th scope="col" class="n">Zulage</th><th scope="col" class="n">Steuerersparnis</th><th scope="col" class="n">Ausgezahlt, nach Steuern</th><th scope="col" class="n">Depotwert</th><th scope="col" class="n">Normales ETF-Depot</th></tr></thead><tbody>'+
    r.reihe.map(z=>`<tr><th scope="row">${z.alter}</th><td class="n">${z.phase==='an'?eur(z.ein):'–'}</td><td class="n">${z.phase==='an'?eur(z.z):'–'}</td><td class="n">${z.phase==='an'?eur(z.erst):'–'}</td><td class="n">${z.phase==='aus'?eur(z.nettoA):'–'}</td><td class="n">${eur(z.avd)}</td><td class="n">${eur(z.etf)}</td></tr>`).join('')+'</tbody>';
 }
 let letzte=null;
@@ -1155,7 +1234,7 @@ $('form').addEventListener('submit',e=>e.preventDefault());
 PERSONEN.forEach(k=>$('tab-'+k).addEventListener('click',()=>{S.person=k;bForm=null;fuelle();}));
 $('reset').addEventListener('click',()=>{S[S.person]=kopie(PROFILE[S.person]);fuelle();});
 const schaetze=()=>{const p=P();p.zve=schaetzeZvE(p.status,p.einkommen);$('zve').value=nf.format(p.zve);};
-['einkommen','zve','zvePartner','zveAlter'].forEach(k=>{
+['einkommen','zve','zvePartner','zveAlter','kvAndere'].forEach(k=>{
   $(k).addEventListener('input',()=>{P()[k]=zahl($(k).value);if(k==='einkommen')schaetze();zeige();});
   $(k).addEventListener('change',()=>{$(k).value=nf.format(P()[k]);});
 });
@@ -1224,7 +1303,7 @@ $('e-weg-wahl').addEventListener('click',e=>{const b=e.target.closest('button');
   $('zu-liste'+k).addEventListener('click',e=>{e.preventDefault();stelle();rolle('anbieter-vergleich','start');});
   $('zu-neu'+k).addEventListener('click',e=>{e.preventDefault();stelle();zumFormular('neu','');});
   $('zu-aendern'+k).addEventListener('click',e=>{e.preventDefault();stelle();zumFormular('alt',$('anbieter'+k).value);});});
-$('q-seiten').innerHTML='Anbieterseiten, abgerufen am 22. Dezember 2026: '+Object.keys(SEITEN).sort((u,v)=>u.localeCompare(v,'de')).map(n=>`<a href="${SEITEN[n]}">${n}</a>`).join(', ');
+$('q-seiten').innerHTML='Anbieterseiten, abgerufen am 23. Dezember 2026: '+Object.keys(SEITEN).sort((u,v)=>u.localeCompare(v,'de')).map(n=>`<a href="${SEITEN[n]}">${n}</a>`).join(', ');
 try{setzeEigen(JSON.parse(localStorage.getItem(EKEY)));}catch(e){setzeEigen(null);}
 namen();
 fuelle();
