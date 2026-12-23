@@ -146,8 +146,9 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
 .mit{font-weight:600}.mit span{color:var(--herz)}
 .titel hgroup{flex:1 1 32rem;min-width:0;margin:0;line-height:1.15}
 .titel h1{display:inline}
-@media (min-width:600px){.titel .jahr{display:none}}
-.titel p{display:inline-block;vertical-align:baseline;color:var(--muted);font:400 clamp(1rem,2.25vw,1.3rem)/1.35 var(--disp)}
+@media (min-width:970px){.titel .jahr{display:none}}
+.titel p::before{content:"";display:inline-block;width:.21em;height:.21em;border-radius:50%;background:currentColor;margin:0 .65em;vertical-align:.24em}
+.titel p{display:inline-block;vertical-align:clamp(.31rem,.83vw,.46rem);color:var(--muted);font:400 clamp(1rem,2.25vw,1.3rem)/1.35 var(--disp)}
 .titel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
 #ansicht{font:600 .94rem/1.2 var(--body);min-height:40px;padding:.4rem .85rem;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
 .fuss{border-top:1px solid var(--line);padding-top:1.25rem;display:grid;gap:.4rem}
@@ -234,7 +235,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
 <body>
 <main class="wrap">
 <section>
-  <div class="titel"><hgroup><h1>Altersvorsorgedepot<br class="jahr"> 2027</h1>&emsp;<p>Eine Orientierungshilfe</p></hgroup><button type="button" id="ansicht">Dunkle Ansicht</button></div>
+  <div class="titel"><hgroup><h1>Altersvorsorgedepot<br class="jahr"> 2027</h1><p>Eine Orientierungshilfe</p></hgroup><button type="button" id="ansicht">Dunkle Ansicht</button></div>
   <div class="hinweis" role="note"><details open><summary><h2>Bitte zuerst lesen</h2></summary>
     <ul>
       <li><b>Keine Anlage- oder Steuerberatung.</b> Die Modellrechnung dient der Orientierung. Sie ist keine Prognose. Höhere Auszahlungen im Modell sagen nichts darüber aus, ob ein Produkt zu dir passt.</li>
