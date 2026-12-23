@@ -15,8 +15,25 @@ const fremd = [...new Set(t.match(/#[0-9a-f]{6}\b/gi).map(f => f.toUpperCase()))
 pruefe(fremd.length === 0, 'nur Farben der Palette' + (fremd.length ? ': ' + fremd : ''));
 pruefe(!/prefers-color-scheme/.test(t) && t.includes('id="ansicht"'), 'startet immer hell, dunkel nur über den Knopf');
 pruefe(!/EMPFEHLUNG|Empfehlung für das|Passt, wenn|Lohnt sich das|sind sinnvoll|ist besser<|beste Einstieg|Nichts überstürzen/.test(t), 'keine Empfehlungen und keine Ratschläge');
-pruefe(!/<(script|link|img|iframe)[^>]+(src|href)=/.test(t) && !/url\(\s*["']?https?:|@import|fetch\(/.test(t), 'lädt nichts von fremden Servern');
+const zaehlaufruf="fetch('https://www.mhbc.eu/avd/'+art,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true})";
+pruefe(t.includes(zaehlaufruf) && !/<(script|link|img|iframe)[^>]+(src|href)=/.test(t) && !/url\(\s*["']?https?:|@import|fetch\(|sendBeacon|XMLHttpRequest/.test(t.replace(zaehlaufruf,'')), 'nur leere Zählanfrage ohne Cookies, keine externen Ressourcen');
 const js = s.slice(s.lastIndexOf('<script>') + 8, s.lastIndexOf('</script>')), kern = js.slice(0, js.indexOf('// ---------- Oberfläche'));
+const zaehlcode=js.slice(js.indexOf('// Nur die öffentliche Fassung'));
+function messung(origin,referrer){
+  const events=[];
+  let klick;
+  new Function('location','document','fetch','$',zaehlcode)(
+    {origin,pathname:'/altersvorsorgedepot/'},{referrer},
+    url=>{events.push(url.split('/').pop());return Promise.resolve();},
+    ()=>({querySelector:()=>({addEventListener:(_,fn)=>{klick=fn;}})}));
+  klick?.();
+  return events.join(',');
+}
+const live='https://mhbc-eu.github.io';
+pruefe(messung(live,'https://www.linkedin.com/feed/')==='linkedin,download' &&
+  messung(live,'https://notlinkedin.com/')==='aufruf,download' &&
+  messung(live,'')==='aufruf,download' && messung('null','')==='' &&
+  messung('https://localhost','')==='', 'nur Onlinefassung zählt, LinkedIn nur bei erkennbarer Herkunft');
 const N = new Function(kern + ';return {rechne,heutigerWert,rentenvergleich,kvBeitrag,PROFILE,ANBIETER,zulage,kostenBis,setzeEigen,findeAnbieter,liste:()=>LISTE,einzeln}')();
 pruefe(N.zulage(1800, 0) === 540 && N.zulage(1800, 2) === 1140 && N.zulage(119, 0) === 0, 'Zulage nach §§ 84 bis 86 EStG');
 let z = 0; for (const p of Object.values(N.PROFILE)) for (const a of ['plan', 'rente', 'alles']) for (const k of [false, true]) { const r = N.rechne({ ...p, auszahlung: a, kombi: k }); if (![r.K0, r.sumA, r.sumE, r.plus].every(Number.isFinite)) z++; }

@@ -661,7 +661,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
   </ul>
 </section>
 <footer class="fuss"><p><a href="https://www.mhbc.eu/impressum">Impressum</a> · <a href="https://www.mhbc.eu/datenschutz">Datenschutz</a></p>
-  <p class="small">Die Seite liegt bei GitHub Pages. GitHub verarbeitet beim Aufruf technische Daten wie die IP-Adresse. Die Seite selbst setzt keine Cookies und hat keine Besucherstatistik. Eingaben im Rechner bleiben nur im eigenen Browser gespeichert.</p>
+  <p class="small">Die Seite liegt bei GitHub Pages. GitHub verarbeitet beim Aufruf technische Daten wie die IP-Adresse. Die Seite setzt keine Cookies. Ein eigener Server bei IONOS zählt pro Tag Onlineaufrufe, davon erkennbare Aufrufe über LinkedIn, und Klicks auf „Seite herunterladen“. Gespeichert werden nur Tagessummen, keine IP-Adressen. Die heruntergeladene Datei zählt keine Aufrufe. Eingaben im Rechner bleiben nur im eigenen Browser gespeichert.</p>
   <p class="small">Fehler gefunden? Bitte über <a href="https://github.com/mhbc-eu/altersvorsorgedepot/issues">GitHub</a> oder die Kontaktdaten im Impressum melden.</p>
   <p class="mit" lang="en">Made with <span role="img" aria-label="love">&#9829;&#65038;</span> and AI (Claude)</p></footer>
 </main>
@@ -1335,6 +1335,17 @@ $('q-seiten').innerHTML='Anbieterseiten, abgerufen am 23. Dezember 2026: '+Objec
 try{setzeEigen(JSON.parse(localStorage.getItem(EKEY)));}catch(e){setzeEigen(null);}
 namen();
 fuelle();
+// Nur die öffentliche Fassung sendet leere Anfragen ohne Cookies oder Referrer.
+if(location.origin==='https://mhbc-eu.github.io' && ['/altersvorsorgedepot/','/altersvorsorgedepot/index.html'].includes(location.pathname)){
+  const zaehle=art=>{
+    if(!['aufruf','linkedin','download'].includes(art))return;
+    fetch('https://www.mhbc.eu/avd/'+art,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true}).catch(()=>{});
+  };
+  let linkedin=false;
+  try{linkedin=/(^|\.)linkedin\.com$|^lnkd\.in$/.test(new URL(document.referrer).hostname);}catch{}
+  zaehle(linkedin?'linkedin':'aufruf');
+  $('laden').querySelector('a').addEventListener('click',()=>zaehle('download'));
+}
 </script>
 
 </body>

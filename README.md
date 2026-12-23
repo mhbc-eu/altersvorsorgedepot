@@ -16,6 +16,8 @@ Förderung, Kosten und Auszahlung des Altersvorsorgedepots einfach erklärt, mit
 > - **Eigene Angaben ohne Gewähr.** Kosten lassen sich ändern und Anbieter hinzufügen. Diese Werte bleiben nur im eigenen Browser und werden nicht geprüft.
 > - **Verluste sind möglich.** Renditen, Kosten, Steuern und Sozialabgaben können sich ändern. Die tatsächlichen Auszahlungen können deutlich niedriger ausfallen.
 
+Nur die Onlinefassung zählt Aufrufe, davon erkennbare Aufrufe über LinkedIn, und Klicks auf „Seite herunterladen“. Der eigene Server bei IONOS speichert dafür nur Tagessummen. Die heruntergeladene Datei funktioniert ohne Verbindung zum Zähler.
+
 ![Rechner mit Beispielauswahl links und Ergebnis in acht Fragen rechts](bilder/rechner.png)
 
 ## Herunterladen und öffnen
