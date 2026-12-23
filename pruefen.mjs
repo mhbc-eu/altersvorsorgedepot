@@ -17,7 +17,7 @@ pruefe(!/prefers-color-scheme/.test(t) && t.includes('id="ansicht"'), 'startet i
 pruefe(!/EMPFEHLUNG|Empfehlung für das|Passt, wenn|Lohnt sich das|sind sinnvoll|ist besser<|beste Einstieg|Nichts überstürzen/.test(t), 'keine Empfehlungen und keine Ratschläge');
 pruefe(!/<(script|link|img|iframe)[^>]+(src|href)=/.test(t) && !/url\(\s*["']?https?:|@import|fetch\(/.test(t), 'lädt nichts von fremden Servern');
 const js = s.slice(s.lastIndexOf('<script>') + 8, s.lastIndexOf('</script>')), kern = js.slice(0, js.indexOf('// ---------- Oberfläche'));
-const N = new Function(kern + ';return {rechne,rentenvergleich,kvBeitrag,PROFILE,ANBIETER,zulage,kostenBis,setzeEigen,findeAnbieter,liste:()=>LISTE,einzeln}')();
+const N = new Function(kern + ';return {rechne,heutigerWert,rentenvergleich,kvBeitrag,PROFILE,ANBIETER,zulage,kostenBis,setzeEigen,findeAnbieter,liste:()=>LISTE,einzeln}')();
 pruefe(N.zulage(1800, 0) === 540 && N.zulage(1800, 2) === 1140 && N.zulage(119, 0) === 0, 'Zulage nach §§ 84 bis 86 EStG');
 let z = 0; for (const p of Object.values(N.PROFILE)) for (const a of ['plan', 'rente', 'alles']) for (const k of [false, true]) { const r = N.rechne({ ...p, auszahlung: a, kombi: k }); if (![r.K0, r.sumA, r.sumE, r.plus].every(Number.isFinite)) z++; }
 pruefe(z === 0, 'alle Beispiele rechnen ohne Fehler');
@@ -40,6 +40,10 @@ for (const profil of Object.values(N.PROFILE)) for (const auszahlung of ['plan',
     rows[0][1] === r && rows[3][1].sumE === r.sumE && rows[3][1].sumA <= r.sumA && JSON.stringify(p) === vor;
 }
 pruefe(korrekt, 'Szenarien für alle Beispiele, Auszahlungsarten und Vertragszahlen ohne Änderung der Eingaben');
+const kaufProbe={m1:121,lumpNet:242}, kurz={alter:65,start:67,inflation:.1};
+pruefe(Math.abs(N.heutigerWert(kaufProbe,kurz)-100)<1e-8 && N.heutigerWert(kaufProbe,kurz,0)===121 &&
+  Math.abs(N.heutigerWert(kaufProbe,{...kurz,auszahlung:'alles'})-200)<1e-8 &&
+  N.rechne({...P1,inflation:.05}).sumA===N.rechne(P1).sumA,'Inflation ändert nur die Kaufkraft von Monatsrate und Einmalzahlung');
 const freiwillig = {...N.PROFILE.person2,kv:.21,kvAndere:75500};
 pruefe(N.kvBeitrag(freiwillig,2000)===210 && N.kvBeitrag(freiwillig,500)===105 &&
   N.kvBeitrag({...freiwillig,kvAndere:80000},2000)===0, 'Beiträge nur bis zur verbleibenden Beitragsbemessungsgrenze');

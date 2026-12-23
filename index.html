@@ -249,7 +249,7 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
   <p>Wähle zwei oder drei Beispiele für die Tabelle. Klickst du ein viertes an, fällt das zuerst gewählte weg.</p>
   <div class="chips" id="wahl" role="group" aria-label="Beispiele für die Tabelle"></div>
   <div class="scroll rand"><table id="vergleich"></table></div>
-  <p class="small">Modellrechnung in künftigen Euro. „Heute“ zeigt die Kaufkraft bei 2 % Inflation pro Jahr. Beim Familienvater ist nur sein eigener Vertrag gerechnet, seine Frau verdient 20.000 € brutto. Alle Angaben lassen sich im Rechner ändern, die Tabelle rechnet mit. Ein normales ETF-Depot ist das gewöhnliche Wertpapierdepot ohne Förderung. Stand der Recherche: 23. Dezember 2026.</p>
+  <p class="small">Modellrechnung in künftigen Euro. „Heute“ zeigt die Kaufkraft bei der jeweils eingestellten Inflation. Beim Familienvater ist nur sein eigener Vertrag gerechnet, seine Frau verdient 20.000 € brutto. Alle Angaben lassen sich im Rechner ändern, die Tabelle rechnet mit. Ein normales ETF-Depot ist das gewöhnliche Wertpapierdepot ohne Förderung. Stand der Recherche: 23. Dezember 2026.</p>
 </section>
 
 <section aria-labelledby="h-rechner">
@@ -318,11 +318,12 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
           <span class="hint" id="kv-hilfe"></span>
         </div>
       </fieldset>
-      <details id="mehr"><summary>Rendite und Kosten</summary><div class="in">
+      <details id="mehr"><summary>Rendite, Inflation und Kosten</summary><div class="in">
         <p class="small">Die Kosten hier gelten, solange in Schritt 3 kein Anbieter gewählt ist.</p>
         <div class="grid2">
           <div class="f"><label for="rAktien">Aktien-ETF, % pro Jahr</label><input id="rAktien" type="number" step="0.5" min="-5" max="12"></div>
           <div class="f"><label for="rSicher">Risikoärmerer Fonds, % pro Jahr</label><input id="rSicher" type="number" step="0.25" min="-2" max="6"></div>
+          <div class="f" style="grid-column:1/-1"><label for="inflation">Inflation, % pro Jahr</label><input id="inflation" type="number" step="0.1" min="-5" max="30" aria-describedby="inflation-info"><span id="inflation-info" class="hint">Durchschnitt bis zur ersten Auszahlung. Die Inflation kann von Jahr zu Jahr schwanken. Sie verändert hier nur die heutige Kaufkraft.</span></div>
           <div class="f"><label for="kAvd">Kosten Standarddepot und Freies Depot, %</label><input id="kAvd" type="number" step="0.05" min="0" max="2"></div>
           <div class="f"><label for="kMan">Kosten Gemanagtes Depot, %</label><input id="kMan" type="number" step="0.05" min="0" max="3"></div>
           <div class="f"><label for="kGar">Kosten Garantieprodukt 80 % und 100 %, %</label><input id="kGar" type="number" step="0.05" min="0" max="3"></div>
@@ -334,10 +335,13 @@ ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.4rem}
     </form>
     <div class="res" id="res" aria-live="off">
       <div><h3 class="big">Deine Modellrechnung in acht Fragen</h3><ol class="fragen" id="fragen"></ol></div>
-      <details id="szenarien"><summary>Wie wirken sich andere Renditen und Kosten aus?</summary>
+      <details id="szenarien"><summary>Wie wirken sich Rendite, Inflation und Kosten aus?</summary>
         <div class="in"><p class="small" id="szenario-hinweis"></p>
           <div class="scroll"><table id="szenario-tabelle"></table></div>
           <p class="small">Jede Zeile ändert nur eine Annahme. Eine andere Aktienrendite gilt für beide Depots. Die zusätzlichen Kosten gelten nur für das Altersvorsorgedepot, bei zwei Verträgen für beide. Die Szenarien zeigen keine Eintrittswahrscheinlichkeiten.</p>
+          <h4>Wie viel ist die Auszahlung heute wert?</h4>
+          <p class="small" id="kaufkraft-info"></p>
+          <div class="scroll"><table id="kaufkraft-tabelle"></table></div>
         </div>
       </details>
       <details id="crash-plan" hidden><summary>Was passiert bei einem Aktiencrash im zweiten Auszahlungsjahr?</summary>
@@ -911,9 +915,10 @@ function grenzkosten(p){
 }
 const einzeln=(p,a,q)=>Object.assign({},p,{kombi:false,anlage:a,anteil:Object.assign({},p.anteil,{[a]:q})});
 const rfAuto=s=>33+(s-67); // Euro Monatsrente je 10.000 Euro
+const heutigerWert=(r,p,rate=p.inflation)=>(p.auszahlung==='alles'?r.lumpNet:r.m1)/(1+rate)**(p.start-p.alter);
 const BASIS={split:false,zvePartner:0,kist:0,kinder:0,kinderJahre:15,beitrag:1800,start:67,ende:85,teil:0,
   anlage:'gleit',anteil:{gleit:1,eigen:.6,man:.6,g80:.45,g100:.2},
-  kombi:false,anlage2:'g100',anteil2:{gleit:1,eigen:1,man:.6,g80:.45,g100:.2},teilung:.5,anbieter:{gleit:'',eigen:'',man:'',g80:'',g100:''},anbieter2:{gleit:'',eigen:'',man:'',g80:'',g100:''},auszahlung:'plan',rf:33,kMan:0.0125,kGar:0.0125,rAktien:0.06,rSicher:0.02,kAvd:0.002,kEtf:0.002,kv:0,kvAndere:0,pausch:false};
+  kombi:false,anlage2:'g100',anteil2:{gleit:1,eigen:1,man:.6,g80:.45,g100:.2},teilung:.5,anbieter:{gleit:'',eigen:'',man:'',g80:'',g100:''},anbieter2:{gleit:'',eigen:'',man:'',g80:'',g100:''},auszahlung:'plan',rf:33,kMan:0.0125,kGar:0.0125,rAktien:0.06,rSicher:0.02,inflation:0.02,kAvd:0.002,kEtf:0.002,kv:0,kvAndere:0,pausch:false};
 const PROFILE={
   person1:Object.assign({},BASIS,{name:'Angestellt',alter:57,status:'angestellt',einkommen:85000,zve:schaetzeZvE('angestellt',85000),kinder:1,kinderJahre:5,zveAlter:28000}),
   person2:Object.assign({},BASIS,{name:'Freiberuflich',alter:50,status:'selbst',einkommen:120000,zve:schaetzeZvE('selbst',120000),zveAlter:32000}),
@@ -952,7 +957,7 @@ function fuelle(){
   $('start').value=p.start;$('ende').value=p.ende;$('teil').value=Math.round(p.teil*100);$('kv').value=String(p.kv);$('kvAndere').value=p.kvAndere?nf.format(p.kvAndere):'';
   $('pausch').checked=p.pausch;
   ['einkommen','zve','zvePartner','zveAlter'].forEach(k=>$(k).value=nf.format(p[k]));
-  ['rAktien','rSicher','kAvd','kEtf','kMan','kGar'].forEach(k=>$(k).value=+(p[k]*100).toFixed(3));
+  ['rAktien','rSicher','inflation','kAvd','kEtf','kMan','kGar'].forEach(k=>$(k).value=+(p[k]*100).toFixed(3));
   zeige();
 }
 function szenarien(p,r){
@@ -966,6 +971,11 @@ function szenarien(p,r){
   ];
 }
 function zeigeSzenarien(p,r){
+  const einmal=p.auszahlung==='alles';
+  $('kaufkraft-info').textContent=(einmal?'Einmalzahlung von '+eur(r.lumpNet):'Monatsrate von '+eur(r.m1)+' im ersten Jahr')+' nach Steuern mit '+p.start+'.';
+  const raten=[...new Set([.01,.02,.03,.04,.05,p.inflation])].sort((a,b)=>a-b);
+  $('kaufkraft-tabelle').innerHTML='<thead><tr><th scope="col">Inflation pro Jahr</th><th scope="col" class="n">Kaufkraft heute</th></tr></thead><tbody>'+
+    raten.map(rate=>`<tr class="${rate===p.inflation?'sum':''}"><th scope="row">${pz(rate*100)}${rate===p.inflation?' (gewählt)':''}</th><td class="n">${eur(heutigerWert(r,p,rate))}</td></tr>`).join('')+'</tbody>';
   $('szenario-hinweis').textContent='Aktienrendite bisher '+pct(p.rAktien)+' pro Jahr. Die Differenz zeigt, wie viel bis '+p.ende+' nach Steuern gegenüber dem normalen ETF-Depot mehr (+) oder weniger (−) ausgezahlt wird.';
   $('szenario-tabelle').innerHTML='<thead><tr><th scope="col">Annahme pro Jahr</th><th scope="col" class="n">Differenz</th></tr></thead><tbody>'+
     szenarien(p,r).map(([name,x],i)=>`<tr class="${i?'':'sum'}"><th scope="row">${name}</th><td class="n">${Math.round(x.plus)===0?'':x.plus>0?'+':'−'}${eur(Math.abs(x.plus))}</td></tr>`).join('')+'</tbody>';
@@ -1032,7 +1042,7 @@ function vergleich(){
   $('bsp').innerHTML='<b>Beispiele:</b> '+ps.map(p=>`<span>${kopf(p)}</span>`).join(' · ');
   $('wahl').innerHTML=PERSONEN.map(k=>{const an=S.auswahl.includes(k);return `<button type="button" data-k="${k}" aria-pressed="${an}">${kopf(S[k])}</button>`;}).join('');
   $('vergleich').innerHTML=`<thead><tr><th scope="col"></th>${ps.map(p=>`<th scope="col" class="n">${kopf(p)}${steckbrief(p).map(x=>`<small>${x}</small>`).join('')}</th>`).join('')}</tr></thead><tbody>`+
-    FRAGEN.map((q,i)=>`<tr${i===FRAGEN.length-1?' class="sum"':''}><th scope="row">${i===4&&ps.every(p=>p.start===ps[0].start)?q.f(ps[0]):q.f()}<small>${q.n}</small></th>${R.map((r,k)=>`<td class="n">${q.w(r,ps[k])}${q.real?'<small>≈ '+kaufkraft(r,ps[k])+' heute</small>':''}</td>`).join('')}</tr>${q.stand?`<tr class="sum stand"><th scope="row">${q.stand.f.replace('deinem','dem')}<small>${q.stand.n}</small></th>${R.map((r,k)=>`<td class="n">${q.stand.w(r,ps[k])}</td>`).join('')}</tr>`:''}`).join('')+'</tbody>';
+    FRAGEN.map((q,i)=>`<tr${i===FRAGEN.length-1?' class="sum"':''}><th scope="row">${i===4&&ps.every(p=>p.start===ps[0].start)?q.f(ps[0]):q.f()}<small>${q.n}</small></th>${R.map((r,k)=>`<td class="n">${q.w(r,ps[k])}${q.real?'<small>≈ '+kaufkraft(r,ps[k])+' heute bei '+pz(ps[k].inflation*100)+'</small>':''}</td>`).join('')}</tr>${q.stand?`<tr class="sum stand"><th scope="row">${q.stand.f.replace('deinem','dem')}<small>${q.stand.n}</small></th>${R.map((r,k)=>`<td class="n">${q.stand.w(r,ps[k])}</td>`).join('')}</tr>`:''}`).join('')+'</tbody>';
   PERSONEN.forEach(k=>{$('tab-'+k).innerHTML=`<b>${kopf(S[k])}</b>`+`<span>${steckbrief(S[k])[1]}</span>`;});
 }
 // Namen stehen nur hier. Auswahlfelder, Tabellen und Kacheln lesen sie von hier.
@@ -1055,7 +1065,7 @@ const pz=x=>x.toLocaleString('de-DE',{minimumFractionDigits:0,maximumFractionDig
 // Die acht Fragen stehen nur hier. Vergleichstabelle oben und Ergebnis im Rechner lesen sie von hier.
 const balken=t=>{const u=t.filter(x=>x[1]>.5);return `<div class="bar">${u.map(x=>`<i style="flex:${x[1]} 1 0;background:var(${x[2]})" title="${x[0]}: ${eur(x[1])}"></i>`).join('')}</div><div class="keys">${u.map(x=>`<span><i class="sw" style="background:var(${x[2]})"></i>${x[0]} <b>${eur(x[1])}</b></span>`).join('')}</div>`;};
 const grenzText=p=>{const g=grenzkosten(p);return g===null?`Bis ${p.ende} wäre das normale ETF-Depot auch dann besser, wenn der Anbieter nichts kosten würde.`:g>=.05?'Selbst mit 5\u00a0% Anbieterkosten im Jahr bliebe ein Vorteil.':`Erst ab rund ${(g*100).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})}\u00a0% Anbieterkosten im Jahr wäre das normale ETF-Depot besser.`;};
-const kaufkraft=(r,p)=>eur((p.auszahlung==='alles'?r.lumpNet:r.m1)/1.02**(p.start-p.alter));
+const kaufkraft=(r,p)=>eur(heutigerWert(r,p));
 const FRAGEN=[
   {f:()=>'Was zahle ich ein?',n:'Beitrag pro Jahr',w:r=>eur(r.F.C),
    t:(r,p)=>`Dein Beitrag pro Jahr. Das sind ${eur(p.beitrag/12)} im Monat.`},
@@ -1073,8 +1083,8 @@ const FRAGEN=[
   {f:()=>'Was kostet mich der Anbieter?',n:'Kosten bis zum Ende der Auszahlung, nach Steuern',w:(r,p)=>eur(kostenBis(p,r).ende),
    t:(r,p)=>`${r.V.map((v,i)=>{const x=findeAnbieter(v.anlage,v.anbieter),vor=p.kombi?`Vertrag ${i+1}: `:'';return vor+(x?`${x.n}, ${x.offen?`Kosten offen, gerechnet mit ${pz(x.s[0][1])}`:x.t}`:`Noch kein Anbieter gewählt, gerechnet mit ${pz(kosten(p,v,1)[0]*100)} im Jahr`)+'.';}).join(' ')} So viel mehr würdest du ohne Kosten bis ${p.ende} ausgezahlt bekommen, nach Steuern. Bis ${p.start} fehlen dadurch ${eur(kostenBis(p,r).start)} im Depot.`},
   {f:()=>'Welche Auszahlung ergibt das Modell?',real:true,n:'Nach Steuern',w:(r,p)=>p.auszahlung==='alles'?eur(r.lumpNet)+' einmalig':eur(r.m1)+' im Monat',
-   t:(r,p)=>p.auszahlung==='alles'?'In heutiger Kaufkraft rund '+kaufkraft(r,p)+' bei 2 % Inflation pro Jahr. Nach Steuern und Rückzahlung der Förderung.'
-     :`<b>Rund ${kaufkraft(r,p)} in heutiger Kaufkraft</b> bei 2 % Inflation pro Jahr. Monatsrate im ersten Jahr nach Steuern.${p.auszahlung==='plan'?' Spätere Raten können sinken.':''}${p.teil?` Dazu kommt ein Sofortbetrag von ${eur(r.lumpNet)}.`:''} ${p.auszahlung==='rente'?`Sie läuft lebenslang. Bis ${p.ende} sind es`:`Bis ${p.ende} sind es`} zusammen ${eur(r.sumA)}.`},
+   t:(r,p)=>p.auszahlung==='alles'?'In heutiger Kaufkraft rund '+kaufkraft(r,p)+' bei '+pz(p.inflation*100)+' Inflation pro Jahr. Nach Steuern und Rückzahlung der Förderung.'
+     :`<b>Rund ${kaufkraft(r,p)} in heutiger Kaufkraft</b> bei ${pz(p.inflation*100)} Inflation pro Jahr. Monatsrate im ersten Jahr nach Steuern.${p.auszahlung==='plan'?' Spätere Raten können sinken.':''}${p.teil?` Dazu kommt ein Sofortbetrag von ${eur(r.lumpNet)}.`:''} ${p.auszahlung==='rente'?`Sie läuft lebenslang. Bis ${p.ende} sind es`:`Bis ${p.ende} sind es`} zusammen ${eur(r.sumA)}.`},
   {f:()=>'Wie viel ist das im Vergleich?',n:'Differenz zum normalen ETF-Depot nach Steuern',w:r=>r.plus>=0?eur(r.plus)+' mehr':eur(-r.plus)+' weniger',
    t:(r,p)=>`Verglichen mit einem normalen ETF-Depot ohne Förderung, in das du gleich viel selbst bezahlst. Dort wären es bis ${p.ende} nach Steuern und ${pz(p.kEtf*100)} Kosten im Jahr ${eur(r.sumE)} statt ${eur(r.sumA)}. ${grenzText(p)}`}
 ];
@@ -1245,8 +1255,9 @@ $('anlage').addEventListener('change',()=>{P().anlage=$('anlage').value;bForm=nu
 $('pausch').addEventListener('change',()=>{P().pausch=$('pausch').checked;zeige();});
 [['kist',1],['kinder',1],['beitrag',1],['start',1],['ende',1],['kv',1],['teilung',.01],['teil',.01]].forEach(([k,m])=>
   $(k).addEventListener('input',()=>{P()[k]=+$(k).value*m;zeige();}));
-[['kMan',0,3],['kGar',0,3],['rAktien',-5,12],['rSicher',-2,6],['kAvd',0,2],['kEtf',0,2]].forEach(([k,a,b])=>
+[['kMan',0,3],['kGar',0,3],['rAktien',-5,12],['rSicher',-2,6],['inflation',-5,30],['kAvd',0,2],['kEtf',0,2]].forEach(([k,a,b])=>
   $(k).addEventListener('input',()=>{const v=parseFloat($(k).value);if(isFinite(v)){P()[k]=klemm(v,a,b)/100;zeige();}}));
+$('inflation').addEventListener('change',()=>{$('inflation').value=+(P().inflation*100).toFixed(2);});
 let rw=0;new ResizeObserver(()=>{const w=$('svg').clientWidth;if(w!==rw&&letzte){rw=w;zeichne(...letzte);}}).observe($('svg'));
 $('laden').hidden=!/^https?:$/.test(location.protocol); // in der heruntergeladenen Datei ausblenden
 // Helle Ansicht ist der Standard, dunkel nur auf Wunsch. Die Wahl bleibt im Browser gespeichert.
